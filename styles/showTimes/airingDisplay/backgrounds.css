@@ -1,0 +1,78 @@
+.airing-page {
+    background-image: url(../../../images/showTimesImg/timeOfDayBackgrounds/morning.jpg);
+    background-color: rgba(0, 0, 0, 0.492);
+    background-blend-mode: darken;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    padding: 30PX 50PX;
+    min-height: 1800px;
+}
+
+.time-of-day-chosen {
+    display: flex;
+
+}
+
+.time-of-day-chosen p {
+    font-size: 120%;
+    margin: 20px;
+}
+
+.airing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    max-width: 2000px;
+    gap: 70px;
+    padding: 30px;
+}
+
+.airing-info-background {
+    background-color: rgb(0, 0, 0);
+    border-radius: 30px 90px 90px;
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    height: 500px;
+}
+
+.airing-show-image {
+    height: 50%;
+    background-size: contain;
+    background-position: center;
+    border-radius: 30px;
+}
+
+.info-on-airing-show-container {
+    height: 50%;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: rgb(223, 136, 223);
+    ;
+}
+
+
+.title-of-airing-show {
+    font-size: 1.8rem;
+}
+
+.ff-text-container {
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    font-size: 140%;
+    padding-bottom: 0;
+    margin-top: 20px;
+}
+
+.ff-text-container p{
+    background-color: rgba(0, 0, 0, 0.619);
+    border-radius: 20px;
+    padding: 10px;
+}

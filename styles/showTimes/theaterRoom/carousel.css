@@ -1,0 +1,43 @@
+/* ----------------------------
+   Carousel Styling
+------------------------------- */
+
+/* Carousel wrapper */
+.airing-in-theater-room-carousel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.carousel-theater-room {
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-inner-theater-room {
+  width: 100vh;
+  max-width: 900px;
+  height: 60vh;
+  max-height: 500px;
+  padding: 0;
+}
+
+/* Carousel inner items and images */
+.carousel-theater-room .carousel-inner,
+.carousel-theater-room .carousel-item,
+.carousel-theater-room img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* crops but keeps aspect ratio */
+  border-radius: 15px; /* rounded edges */
+}
+
+/* Carousel controls hover effect */
+.carousel-control-prev-theater-room:hover,
+.carousel-control-next-theater-room:hover {
+  background-color: rgba(182, 197, 210, 0.408);
+}
+
+   

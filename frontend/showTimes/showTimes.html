@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Show Times</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../styles/showTimes/fanFavoritCarousel.css">
+  <link rel="stylesheet" href="../../styles/showTimes/navBar.css">
+  <link rel="stylesheet" href="../../styles/showTimes/backgrounds.css">
+  <link rel="stylesheet" href="../../styles/showTimes/theaterRoom/theaterRoomDisplayAndTitle.css">
+  <link rel="stylesheet" href="../../styles/showTimes/theaterRoom/carousel.css">
+  <link rel="stylesheet" href="../../styles/showTimes/theaterRoom/general.css">
+  <link rel="stylesheet" href="../../styles/showTimes/timeAndDateContainer/dateButton.css">
+  <link rel="stylesheet" href="../../styles/showTimes/timeAndDateContainer/timeAndDateGeneral.css">
+  <link rel="stylesheet" href="../../styles/showTimes/timeAndDateContainer/timeOfDayButton.css">
+  <link rel="stylesheet" href="../../styles/showTimes/airingDisplay/backgrounds.css">
+
+  <style>
+    
+
+
+
+
+
+
+  </style>
+
+
+</head>
+
+<body>
+  <!-- ------------------ -->
+  <!-- first part of page -->
+  <!-- ------------------ -->
+  <div class="show-times-page">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
+            <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
+            <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
+          </svg>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+          <ul class="navbar-nav">
+            <li class="nav-item"> 
+              <!-- donr forget to add the active back -->
+              <a class="nav-link " aria-current="page" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../showTimes/showTimes.html">All</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../showTimes/shows-showTimes.html">Shows</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../showTimes/movies-showTimes.html">Movies</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Menu
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                <li><a class="dropdown-item" href="#">About Us</a></li>
+                <li><a class="dropdown-item" href="#">Menu</a></li>
+                <li><a class="dropdown-item" href="#">...</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- --------- Fan Favorites Carousel --------- -->
+     <div class="ff-text-container">
+        <p class="fan-favorit-text">Fan Favorites!!</p>
+      </div>
+    <div class="fan-favorites-carasoul-container">
+      <div id="carouselFanFavorites" class="carousel slide">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselFanFavorites" data-bs-slide-to="0" class="active"
+            aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#carouselFanFavorites" data-bs-slide-to="1"
+            aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#carouselFanFavorites" data-bs-slide-to="2"
+            aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="../../images/showTimesImg/fanFavoritsCarasoul/AdventureTimeFF.jpg" class="d-block w-100" alt="...">
+          </div>
+          <div class="carousel-item">
+            <img src="../../images/showTimesImg/fanFavoritsCarasoul/AmazingWorldOfGumball.jpg" class="d-block w-100"
+              alt="...">
+          </div>
+          <div class="carousel-item">
+            <img src="../../images/showTimesImg/fanFavoritsCarasoul/regularShow.jpg" class="d-block w-100" alt="...">
+          </div>
+        </div>
+        <button class="carousel-control-prev " type="button" data-bs-target="#carouselFanFavorites"
+          data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselFanFavorites" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ------------ Theater room ------------- -->
+    <div class="airing-in-theater-room-container">
+      <div class="airing-in-theater-room-garfield-background">
+        <p class="airing-in-theater-room">Airing in Theater <br> Room Today</p>
+      </div>
+
+      <div class="airing-in-theater-room-shows-and-movies-container">
+
+        <!-- -------- Shows Carousel -------- -->
+        <div class="show-theater-room-info-container">
+          <div class="shows-theater-room-container theater-room-container">
+            <p class="shows-theater-room">Shows</p>
+          </div>
+          <div class="shows-carousel-container">
+            <div class="show-info-and-carousel-container">
+              <div class="show-info">
+                <div class="title-carousel">Amazing World of Gumball</div>
+                <div class="airingTime-carousel">2:00pm - 3.59pm</div>
+                <div class="airingTime-carousel">6:00pm - 7:59pm</div>
+              </div>
+
+              <!-- Theater Room Shows Carousel -->
+              <div class="airing-in-theater-room-carousel">
+                <div id="carouselTheaterShows" class="carousel carousel-theater-room slide">
+                  <div class="carousel-indicators carousel-indicators-theater-room">
+                    <button type="button" data-bs-target="#carouselTheaterShows" data-bs-slide-to="0"
+                      class="active theater-room" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carouselTheaterShows" data-bs-slide-to="1"
+                      class="theater-room" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#carouselTheaterShows" data-bs-slide-to="2"
+                      class="theater-room" aria-label="Slide 3"></button>
+                  </div>
+                  <div class="carousel-inner carousel-inner-theater-room">
+                    <div class="carousel-item carousel-item-theater-room active">
+                      <img src="../../images/showTimesImg/theaterRoomShowsCarousel/AdventureTime.jpg"
+                        class="d-block w-100 theater-room" alt="...">
+                    </div>
+                    <div class="carousel-item carousel-item-theater-room">
+                      <img src="../../images/showTimesImg/theaterRoomShowsCarousel/AmazingWorldOfGumball.jpg"
+                        class="d-block w-100 theater-room" alt="...">
+                    </div>
+                    <div class="carousel-item carousel-item-theater-room">
+                      <img src="../../images/showTimesImg/theaterRoomShowsCarousel/OverTheGardenWall.jpg"
+                        class="d-block w-100 theater-room" alt="...">
+                    </div>
+                  </div>
+                  <button class="carousel-control-prev carousel-control-prev-theater-room" type="button"
+                    data-bs-target="#carouselTheaterShows" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon carousel-control-prev-icon-theater-room"
+                      aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                  </button>
+                  <button class="carousel-control-next carousel-control-next-theater-room" type="button"
+                    data-bs-target="#carouselTheaterShows" data-bs-slide="next">
+                    <span class="carousel-control-next-icon carousel-control-next-icon-theater-room"
+                      aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- -------- Movies Carousel -------- -->
+        <div class="movie-theater-room-info-container">
+          <div class="movies-theater-room-container theater-room-container">
+            <p class="movies-theater-room">Movies</p>
+          </div>
+          <div class="movies-carousel-container">
+            <div class="movie-info-and-carousel-container">
+              <div class="show-info">
+                <div class="title-carousel">Amazing World of Gumball</div>
+                <div class="airingTime-carousel">2:00pm - 3.59pm</div>
+                <div class="airingTime-carousel">6:00pm - 7:59pm</div>
+              </div>
+
+              <!-- Theater Room Shows Carousel -->
+              <div class="airing-in-theater-room-carousel">
+                <div id="carouselTheaterMovies" class="carousel carousel-theater-room slide">
+                  <div class="carousel-indicators carousel-indicators-theater-room">
+                    <button type="button" data-bs-target="#carouselTheaterMovies" data-bs-slide-to="0"
+                      class="active theater-room" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carouselTheaterMovies" data-bs-slide-to="1"
+                      class="theater-room" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#carouselTheaterMovies" data-bs-slide-to="2"
+                      class="theater-room" aria-label="Slide 3"></button>
+                  </div>
+                  <div class="carousel-inner carousel-inner-theater-room">
+                    <div class="carousel-item carousel-item-theater-room active">
+                      <img src="../../images/showTimesImg/theaterRoomMoviesCarousel/BigHero6.jpg"
+                        class="d-block w-100 theater-room" alt="...">
+                    </div>
+                    <div class="carousel-item carousel-item-theater-room">
+                      <img src="../../images/showTimesImg/theaterRoomMoviesCarousel/Incedibles2.jpg"
+                        class="d-block w-100 theater-room" alt="...">
+                    </div>
+                    <div class="carousel-item carousel-item-theater-room">
+                      <img src="../../images/showTimesImg/theaterRoomMoviesCarousel/TheIronGiant.jpg"
+                        class="d-block w-100 theater-room" alt="...">
+                    </div>
+                  </div>
+                  <button class="carousel-control-prev carousel-control-prev-theater-room" type="button"
+                    data-bs-target="#carouselTheaterMovies" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon carousel-control-prev-icon-theater-room"
+                      aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                  </button>
+                  <button class="carousel-control-next carousel-control-next-theater-room" type="button"
+                    data-bs-target="#carouselTheaterMovies" data-bs-slide="next">
+                    <span class="carousel-control-next-icon carousel-control-next-icon-theater-room"
+                      aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- --------------------- -->
+  <!-- date and time buttons -->
+  <!-- --------------------- -->
+  <div class="time-date-buttons-page">
+
+    <!-- day of the week container -->
+    <div class="day-of-the-week-button-container">
+
+      <button class="day-of-week-button">
+        <p class="name-of-the-week-day">Monday</p>
+        <div class="date-container">
+          <p class="date-name-of-the-week-day">Monday</p>
+          <p class="date">Dec.12</p>
+        </div>
+      </button>
+
+      <button class="day-of-week-button">
+        <p class="name-of-the-week-day">Tuesday</p>
+        <div class="date-container">
+          <p class="date-name-of-the-week-day">Tuesday</p>
+          <p class="date">Dec.13</p>
+        </div>
+      </button>
+
+      <button class="day-of-week-button">
+        <p class="name-of-the-week-day">Wednesday</p>
+        <div class="date-container">
+          <p class="date-name-of-the-week-day">Wednesday</p>
+          <p class="date">Dec.14</p>
+        </div>
+      </button>
+
+      <button class="day-of-week-button">
+        <p class="name-of-the-week-day">Thursday</p>
+        <div class="date-container">
+          <p class="date-name-of-the-week-day">Thursday</p>
+          <p class="date">Dec.15</p>
+        </div>
+      </button>
+
+      <button class="day-of-week-button">
+        <p class="name-of-the-week-day">Friday</p>
+        <div class="date-container">
+          <p class="date-name-of-the-week-day">Friday</p>
+          <p class="date">Dec.16</p>
+        </div>
+      </button>
+
+      <button class="day-of-week-button">
+        <p class="name-of-the-week-day">Saturday</p>
+        <div class="date-container">
+          <p class="date-name-of-the-week-day">Saturday</p>
+          <p class="date">Dec.17</p>
+        </div>
+      </button>
+
+      <button class="day-of-week-button">
+        <p class="name-of-the-week-day">Sunday</p>
+        <div class="date-container">
+          <p class="date-name-of-the-week-day">Sunday</p>
+          <p class="date">Dec.18</p>
+        </div>
+      </button>
+
+
+    </div>
+
+    <!-- time of day container -->
+    <div class="time-of-day-buttons-container">
+
+      <div class="time-of-day-button-background">
+        <button class="time-of-day-button">
+          <p class="time-of-day-name">Morning</p>
+          <p class="time-of-day-range">6am - 11:59pm</p>
+        </button>
+      </div>
+
+
+      <div class="time-of-day-button-background">
+        <button class="time-of-day-button">
+          <p class="time-of-day-name">Morning</p>
+          <p class="time-of-day-range">6am - 11:59pm</p>
+        </button>
+      </div>
+
+      <div class="time-of-day-button-background">
+        <button class="time-of-day-button">
+          <p class="time-of-day-name">Morning</p>
+          <p class="time-of-day-range">6am - 11:59pm</p>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ------------------------ -->
+  <!-- display of show and time -->
+  <!-- ------------------------ -->
+   <div class="airing-page">
+    
+    <div class="time-of-day-chosen">
+      <p class="name-of-day-chosen">
+        Morning
+      </p>
+      <p class="time-of-day-chosen">
+        6am-12pm
+      </p>
+    </div>
+
+    <div class="airing-grid">
+
+
+      <div class="airing-info-background">
+        <img class="airing-show-image" src="../../images/showTimesImg/airingShows/AdventureTime2.jpg" alt="">
+        <div class="info-on-airing-show-container">
+          <p class="title-of-airing-show">
+            Adventure Time
+          </p>
+          <p class="day-of-airing-show">
+            Today
+          </p>
+          <p class="hour-of-airing-show">
+            6:00am - 6:59am
+          </p>
+        </div>
+      </div>
+
+      <div class="airing-info-background">
+        <img class="airing-show-image" src="../../images/showTimesImg/airingShows/AdventureTime2.jpg" alt="">
+        <div class="info-on-airing-show-container">
+          <p class="title-of-airing-show">
+            Adventure Time
+          </p>
+          <p class="day-of-airing-show">
+            Today
+          </p>
+          <p class="hour-of-airing-show">
+            6:00am - 6:59am
+          </p>
+        </div>
+      </div>
+
+      <div class="airing-info-background">
+        <img class="airing-show-image" src="../../images/showTimesImg/airingShows/AdventureTime2.jpg" alt="">
+        <div class="info-on-airing-show-container">
+          <p class="title-of-airing-show">
+            Adventure Time
+          </p>
+          <p class="day-of-airing-show">
+            Today
+          </p>
+          <p class="hour-of-airing-show">
+            6:00am - 6:59am
+          </p>
+        </div>
+      </div>
+
+      <div class="airing-info-background">
+        <img class="airing-show-image" src="../../images/showTimesImg/airingShows/AdventureTime2.jpg" alt="">
+        <div class="info-on-airing-show-container">
+          <p class="title-of-airing-show">
+            Adventure Time
+          </p>
+          <p class="day-of-airing-show">
+            Today
+          </p>
+          <p class="hour-of-airing-show">
+            6:00am - 6:59am
+          </p>
+        </div>
+      </div>
+
+
+      <div class="airing-info-background">
+        <img class="airing-show-image" src="../../images/showTimesImg/airingShows/AdventureTime2.jpg" alt="">
+        <div class="info-on-airing-show-container">
+          <p class="title-of-airing-show">
+            Adventure Time
+          </p>
+          <p class="day-of-airing-show">
+            Today
+          </p>
+          <p class="hour-of-airing-show">
+            6:00am - 6:59am
+          </p>
+        </div>
+      </div>
+
+      <div class="airing-info-background">
+        <img class="airing-show-image" src="../../images/showTimesImg/airingShows/AdventureTime2.jpg" alt="">
+        <div class="info-on-airing-show-container">
+          <p class="title-of-airing-show">
+            Adventure Time
+          </p>
+          <p class="day-of-airing-show">
+            Today
+          </p>
+          <p class="hour-of-airing-show">
+            6:00am - 6:59am
+          </p>
+        </div>
+      </div>
+
+      <div class="airing-info-background">
+        <img class="airing-show-image" src="../../images/showTimesImg/airingShows/AdventureTime2.jpg" alt="">
+        <div class="info-on-airing-show-container">
+          <p class="title-of-airing-show">
+            Adventure Time
+          </p>
+          <p class="day-of-airing-show">
+            Today
+          </p>
+          <p class="hour-of-airing-show">
+            6:00am - 6:59am
+          </p>
+        </div>
+      </div>
+
+      <div class="airing-info-background">
+        <img class="airing-show-image" src="../../images/showTimesImg/airingShows/AdventureTime2.jpg" alt="">
+        <div class="info-on-airing-show-container">
+          <p class="title-of-airing-show">
+            Adventure Time
+          </p>
+          <p class="day-of-airing-show">
+            Today
+          </p>
+          <p class="hour-of-airing-show">
+            6:00am - 6:59am
+          </p>
+        </div>
+      </div>
+
+
+    </div>
+   </div>
+
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+    crossorigin="anonymous"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+
+/* ------------------------------ */
+/* Time of Day Buttons             */
+/* ------------------------------ */
+.time-of-day-button-background {
+  background-color: transparent;
+  display: flex;
+  flex: 1;
+  margin: 3px;
+  justify-content: center;
+  padding: 30px 20px;
+  border-radius: 50px;
+}
+
+.time-of-day-button {
+  background-image: url(../../../images/showTimesImg/campfireBackground.jpg);
+  background-color: rgba(0, 0, 0, 0.657);
+  background-blend-mode: darken;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0px;   /* space between texts */
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  border: none;
+  border-radius: 30px;
+}
+
+.time-of-day-button p {
+  margin: 3px;
+}
+
+.time-of-day-name {
+  font-size: 1.8rem;
+}
