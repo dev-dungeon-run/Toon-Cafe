@@ -1,85 +1,170 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Step inside Toon Café: a cozy cartoon daydream with coffee, stickers, a little theater, and room to create.">
+    <title>About Toon Café — A Cartoon Daydream</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Knewave&family=Roboto:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/aboutUs.css">
+    <link rel="stylesheet" href="styles/shared.css">
+    <script type="module" src="/frontend/shared/components/navigation.js"></script>
+    <script type="module" src="/frontend/features/about/reveal.js"></script>
+  </head>
+  <body class="toon-about">
+    <toon-navigation current="about"></toon-navigation>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Toon Café - About Us</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Kirang+Haerang&family=Knewave&family=Rampart+One&family=Roboto:wght@900&family=Rubik+Glitch&family=Rubik+Scribble&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="styles/aboutUs.css">
-  <link rel="stylesheet" href="styles/shared.css">
-  <script type="module" src="/frontend/shared/components/navigation.js"></script>
-</head>
+    <main class="about-page">
+      <section class="about-hero" aria-labelledby="about-title">
+        <div class="about-hero-inner">
+          <div class="about-hero-copy about-reveal">
+            <p class="about-eyebrow"><span aria-hidden="true">✦</span> YOUR COZIEST CARTOON CORNER</p>
+            <h1 id="about-title">Welcome to <span>Toon Café</span></h1>
+            <p class="about-tagline">Where coffee meets cartoons, and every sticker has a story.</p>
+            <p class="about-intro">A little café daydream for cartoon lovers, coffee sippers, late-night studiers, and anyone who needs a comfy place to just vibe.</p>
+            <a class="about-button" href="frontend/showTimes/showTimes.html">
+              Step into the showtimes <span aria-hidden="true">↗</span>
+            </a>
+            <p class="about-hero-note"><span aria-hidden="true">☕</span> Make-believe place. Real love for cartoons.</p>
+          </div>
 
-<body>
-  <toon-navigation current="about"></toon-navigation>
-  <div class="about-us-starterPage">
-    <!-- Title -->
-    <div class="welcom-to-toon-cafe-about-us-title-container">
-      <div class="about-us-title-inblock">
-        <p class="welcom-to-toon-cafe">Welcome to Toon Café</p>
-        <img src="images/coffee-beans-image.webp" alt="">
-      </div>
-      <p class="where-coffee-meets-cartoons">where coffee meets cartoons, and every sticker has a story.</p>
-    </div>
+          <div class="about-hero-art about-reveal">
+            <div class="hero-scene">
+              <img src="images/the-vibe-text-image.webp" alt="An illustrated little theater inside the Toon Café daydream">
+              <span class="scene-label"><span aria-hidden="true">✦</span> THE TINY THEATER</span>
+            </div>
+            <img class="hero-mug" src="images/coffee-cup-origin-story.webp" alt="A cheerful illustrated coffee cup">
+            <img class="hero-beans hero-beans-one" src="images/coffee-beans-image.webp" alt="" aria-hidden="true">
+            <img class="hero-beans hero-beans-two" src="images/coffee-beans-image.webp" alt="" aria-hidden="true">
+            <span class="hero-sticker" aria-hidden="true">STAY<br>TOONED!</span>
+          </div>
+        </div>
+        <a class="scroll-note" href="#origin">Follow the coffee trail <span aria-hidden="true">↓</span></a>
+      </section>
 
-    <!-- Sections -->
-    <div class="orgin-story-container">
-      <img src="images/coffee-cup-origin-story.webp" alt="Coffee Cup" class="coffee-cup-origin-story">
-      <div class="orgin-story-text-container">
-        <p class="origin-story">Origin Story</p>
-        <p>Brewed in Mexico — or more specifically, on my desk — this is a vacation project by a CS/software student
-          with a deep love for cartoons. Originally imagined as a sticker café, it quickly transformed into Toon Café —
-          a cozy, make-believe spot where people come to watch cartoons, sip coffee, study, or just vibe out with some
-          animated nostalgia.</p>
-      </div>
-    </div>
+      <section class="origin-section about-reveal" id="origin" aria-labelledby="origin-title">
+        <div class="origin-card">
+          <div class="origin-art">
+            <span class="paper-tape" aria-hidden="true"></span>
+            <img src="images/coffee-cup-origin-story.webp" alt="A hand-drawn cartoon coffee cup sticker tucked into the origin story">
+            <span class="origin-stamp">IDEA<br>BREWED<br>WITH LOVE</span>
+          </div>
+          <div class="origin-copy">
+            <p class="about-eyebrow"><span aria-hidden="true">✎</span> OUR ORIGIN STORY · A NOTE FROM THE SKETCHBOOK</p>
+            <h2 id="origin-title">Every daydream starts somewhere.</h2>
+            <p class="origin-story">Brewed in Mexico — or more specifically, on my desk — this is a vacation project by a CS/software student with a deep love for cartoons. Originally imagined as a sticker café, it quickly transformed into Toon Café — a cozy, make-believe spot where people come to watch cartoons, sip coffee, study, or just vibe out with some animated nostalgia.</p>
+            <p class="origin-signoff">One doodle, one cup, and a whole lot of cartoon love. <span aria-hidden="true">♥</span></p>
+          </div>
+        </div>
+      </section>
 
-    <div class="the-vibe-container">
-      <div class="the-vibe-text-container">
-        <p class="the-vibe">The Vibe</p>
-        <p>To bring joy, nostalgia, and a little caffeine-fueled chaos into your day. Toon Café is a chill space where
-          you can admire art on the walls, snack on treats, sip coffee, get work done, or just hang out watching
-          cartoons. We even have computers for studying or gaming, and other imaginative goodies sprinkled around. It’s
-          part coffee shop, part cartoon daydream, all love.</p>
-      </div>
-      <img src="images/the-vibe-text-image.webp" alt="The Vibe">
-    </div>
+      <section class="cafe-section" aria-labelledby="experience-title">
+        <div class="section-heading about-reveal">
+          <p class="about-eyebrow"><span aria-hidden="true">✦</span> COME ON IN</p>
+          <h2 id="experience-title">The Toon Café experience</h2>
+          <p>Four little corners of one big, cozy cartoon daydream.</p>
+        </div>
 
-    <div class="what-youll-find-here-container">
-      <img src="images/what-youll-find-here-image.png" alt="What You'll Find">
-      <div class="what-youll-find-here-text-container">
-        <p class="what-youll-find-here">What You’ll Find Here</p>
-        <ul class="sticker-list">
-          <li>🍩 Glossy, high-quality vinyl stickers</li>
-          <li>🎨 Themed collections full of vibes</li>
-          <li>🎭 Digital showtimes with animated sticker shorts (coming soon!)</li>
-          <li>🛍️ Cute cartoon-inspired cups</li>
-          <li>☕ Cartoon-themed coffee + sweet treats</li>
-          <li>💻 Computer room for work or play</li>
-          <li>🎬 Theater space for toony showtimes</li>
-          <li>🌈 A bunch of make-believe cartoon magic because why not?</li>
+        <div class="zone-grid">
+          <article class="zone-card zone-cafe about-reveal">
+            <div class="zone-art zone-art-cafe">
+              <img src="images/coffee-beans-image.webp" alt="" aria-hidden="true">
+              <span class="zone-doodle" aria-hidden="true">☕</span>
+            </div>
+            <p class="zone-number">01 / THE COZY CORNER</p>
+            <h3>The Café</h3>
+            <p>Coffee, sweet treats, and a cozy atmosphere made for slowing down and settling in.</p>
+            <span class="zone-scribble" aria-hidden="true">sip &amp; stay</span>
+          </article>
+
+          <article class="zone-card zone-theater about-reveal">
+            <div class="zone-art zone-art-theater">
+              <img src="images/the-vibe-text-image.webp" alt="Illustrated cartoon theater with a screen, stools, and soft seats">
+              <span class="zone-art-caption">NOW DREAMING</span>
+            </div>
+            <p class="zone-number">02 / THE BIG SCREEN</p>
+            <h3>The Theater</h3>
+            <p>A little space for cartoon entertainment, plus digital showtimes to help you find what to watch.</p>
+            <a class="zone-link" href="frontend/showTimes/showTimes.html">See the showtimes <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="zone-card zone-shop about-reveal">
+            <div class="zone-art zone-art-shop">
+              <img src="images/what-youll-find-here-image.png" alt="Colorful cartoon cityscape, like a page from an imaginative sticker collection">
+              <span class="shop-sticker" aria-hidden="true">STICKER<br>DAYDREAM</span>
+            </div>
+            <p class="zone-number">03 / THE STICKER SHELF</p>
+            <h3>The Sticker Shop</h3>
+            <p>Cartoon-inspired stickers, themed collections, and make-believe merchandise ideas to take along.</p>
+            <span class="zone-scribble" aria-hidden="true">peel. stick. smile.</span>
+          </article>
+
+          <article class="zone-card zone-computer about-reveal">
+            <div class="zone-art zone-art-computer" role="img" aria-label="A playful illustrated computer monitor with a tiny star on its screen">
+              <div class="monitor-screen"><span aria-hidden="true">✦</span><small>CREATE<br>YOUR<br>OWN QUEST</small></div>
+              <div class="monitor-stand"></div>
+              <span class="monitor-spark monitor-spark-one" aria-hidden="true">✦</span>
+              <span class="monitor-spark monitor-spark-two" aria-hidden="true">·</span>
+            </div>
+            <p class="zone-number">04 / THE MAKE-IT ROOM</p>
+            <h3>The Computer Room</h3>
+            <p>A corner for studying, working, gaming, and letting your imagination wander between tabs.</p>
+            <span class="zone-scribble" aria-hidden="true">work or play</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="vibe-section about-reveal" aria-labelledby="vibe-title">
+        <div class="vibe-image">
+          <img src="images/say-hey-coffee-cups.webp" alt="A trio of cartoon-inspired takeaway cups with playful designs">
+          <span class="vibe-image-note">A LITTLE CAFFEINE-FUELED CHAOS</span>
+        </div>
+        <div class="vibe-copy">
+          <p class="about-eyebrow"><span aria-hidden="true">♡</span> THE FEELING OF THE PLACE</p>
+          <h2 id="vibe-title">The vibe</h2>
+          <p>To bring joy, nostalgia, and a little caffeine-fueled chaos into your day. Toon Café is a chill space where you can admire art on the walls, snack on treats, sip coffee, get work done, or just hang out watching cartoons. We even have computers for studying or gaming, and other imaginative goodies sprinkled around. It’s part coffee shop, part cartoon daydream, all love.</p>
+          <span class="vibe-signoff">Come as you are. Stay for one more episode. <span aria-hidden="true">✦</span></span>
+        </div>
+      </section>
+
+      <section class="find-section" aria-labelledby="find-title">
+        <div class="find-heading about-reveal">
+          <p class="about-eyebrow"><span aria-hidden="true">✦</span> A FEW THINGS ON THE COUNTER</p>
+          <h2 id="find-title">What you’ll find here</h2>
+          <p>Little treats for the eyes, the imagination, and your next cartoon break.</p>
+        </div>
+        <ul class="treasure-list">
+          <li class="treasure-item treasure-pink about-reveal"><span aria-hidden="true">✦</span><span>Glossy, high-quality vinyl stickers</span></li>
+          <li class="treasure-item treasure-yellow about-reveal"><span aria-hidden="true">☼</span><span>Themed collections full of vibes</span></li>
+          <li class="treasure-item treasure-blue about-reveal"><span aria-hidden="true">▶</span><span>Digital showtimes with animated sticker shorts <b>(coming soon!)</b></span></li>
+          <li class="treasure-item treasure-green about-reveal"><span aria-hidden="true">☕</span><span>Cute cartoon-inspired cups</span></li>
+          <li class="treasure-item treasure-yellow about-reveal"><span aria-hidden="true">♥</span><span>Cartoon-themed coffee and sweet treats</span></li>
+          <li class="treasure-item treasure-pink about-reveal"><span aria-hidden="true">⌘</span><span>A computer room for work or play</span></li>
+          <li class="treasure-item treasure-green about-reveal"><span aria-hidden="true">▣</span><span>A theater space for toony showtimes</span></li>
+          <li class="treasure-item treasure-blue about-reveal"><span aria-hidden="true">✧</span><span>A whole lot of make-believe cartoon magic</span></li>
         </ul>
-      </div>
-    </div>
+      </section>
 
-    <div class="say-hey-support-us-container">
-      <div class="say-hey-support-us-text-container">
-        <p class="say-hey-support-us">💌 Say Hey / Support Us</p>
-        <p>Got a question? A sticker idea? A cartoon fever dream?
-          📬 Slide into our contact section — we LOVE hearing from y’all.
-          💖 Wanna support Toon Café?
-          Tell a friend, post a pic, or just enjoy the toony goodness ✨
-        </p>
-      </div>
-      <img src="images/say-hey-coffee-cups.webp" alt="">
-    </div>
-  </div>
-  <toon-footer></toon-footer>
-</body>
+      <section class="support-section about-reveal" aria-labelledby="support-title">
+        <div class="support-copy">
+          <p class="about-eyebrow"><span aria-hidden="true">♡</span> THAT’S THE WHOLE LITTLE WORLD</p>
+          <h2 id="support-title">Say hey. Spread the toony goodness.</h2>
+          <p>Got a question? A sticker idea? A cartoon fever dream? We LOVE hearing from y’all. There isn’t a contact form here just yet — so for now, tell a friend, post a pic, or just enjoy the toony goodness.</p>
+          <a class="about-button support-button" href="frontend/showTimes/showTimes.html">
+            Find your next cartoon <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="support-art">
+          <img src="images/coffee-cup-origin-story.webp" alt="" aria-hidden="true">
+          <span class="support-bubble">THANKS<br>FOR<br>VISITING!</span>
+          <span class="support-star support-star-one" aria-hidden="true">✦</span>
+          <span class="support-star support-star-two" aria-hidden="true">✧</span>
+        </div>
+      </section>
+    </main>
 
+    <toon-footer></toon-footer>
+  </body>
 </html>
