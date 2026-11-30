@@ -3,50 +3,79 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Manage your Toon Café profile and password.">
-    <title>Your Profile | Toon Café</title>
+    <meta name="description" content="Make your Toon Café member profile your own.">
+    <title>My Profile | Toon Café</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Knewave&family=Roboto:wght@900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles/shared.css">
     <link rel="stylesheet" href="/styles/auth.css">
+    <link rel="stylesheet" href="/styles/profile.css">
     <script type="module" src="/frontend/shared/components/navigation.js"></script>
     <script type="module" src="/frontend/features/profile/profile.js"></script>
   </head>
-  <body class="auth-page">
+  <body class="auth-page profile-page">
+    <a class="skip-link" href="#main">Skip to profile</a>
     <toon-navigation current="profile"></toon-navigation>
-    <main class="auth-main">
-      <section class="auth-card" aria-labelledby="profile-title">
-        <p class="auth-kicker">YOUR TOON CAFÉ ACCOUNT</p>
-        <h1 id="profile-title">Your profile</h1>
-        <p class="auth-intro" data-profile-intro>Loading your account…</p>
-        <div class="profile-sections" data-profile-content hidden>
-          <section class="profile-section" aria-labelledby="profile-details-title">
-            <h2 id="profile-details-title">Profile details</h2>
-            <form class="profile-form" data-profile-form>
+    <main class="auth-main profile-main" id="main">
+      <section class="auth-card profile-card-shell" aria-labelledby="profile-title">
+        <p class="auth-kicker">YOUR LITTLE CORNER OF THE CAFÉ</p>
+        <h1 id="profile-title">My Toon Café</h1>
+        <p class="auth-intro" data-profile-intro>Loading your profile…</p>
+
+        <div class="profile-layout" data-profile-content hidden>
+          <aside class="profile-summary" aria-label="Profile preview">
+            <div class="profile-summary-avatar" data-profile-avatar aria-hidden="true">☕</div>
+            <p class="profile-member-label">TOON CAFÉ MEMBER</p>
+            <h2 data-profile-display-name>Cartoon Fan</h2>
+            <p class="profile-username" data-profile-username>@toonfan</p>
+            <p class="profile-bio" data-profile-bio>Add a little line about your toon life.</p>
+            <p class="profile-member-since">Member since <time data-member-since>Date unavailable</time></p>
+
+            <section class="profile-discoveries" aria-labelledby="my-toon-title">
+              <h3 id="my-toon-title">My Toon Café</h3>
+              <a class="profile-discovery-link" href="/frontend/showTimes/showTimes.html?view=favorites#schedule">
+                <span aria-hidden="true">♡</span> My Favorites
+              </a>
+              <span class="profile-discovery-placeholder" aria-disabled="true">
+                <span aria-hidden="true">✦</span> Saved Stickers <small>Coming soon</small>
+              </span>
+              <span class="profile-discovery-placeholder" aria-disabled="true">
+                <span aria-hidden="true">◷</span> Recently Viewed <small>Coming soon</small>
+              </span>
+            </section>
+          </aside>
+
+          <form class="profile-form profile-editor" data-profile-form>
+            <section class="profile-section" aria-labelledby="profile-details-title">
+              <p class="profile-section-kicker">MAKE IT YOURS</p>
+              <h2 id="profile-details-title">Profile details</h2>
+              <p class="profile-section-note">These are the personal details shown on your member profile.</p>
+
+              <fieldset class="profile-avatar-fieldset">
+                <legend>Choose a cartoon avatar</legend>
+                <div class="profile-avatar-options" data-avatar-options></div>
+              </fieldset>
+
               <label class="auth-field">Display name
                 <input name="displayName" autocomplete="name" minlength="2" maxlength="80" required>
               </label>
-              <label class="auth-field">Email
-                <input name="email" type="email" autocomplete="email" maxlength="254" required>
+              <label class="auth-field">Username
+                <span class="profile-username-input">
+                  <span aria-hidden="true">@</span>
+                  <input name="username" autocomplete="username" minlength="3" maxlength="30"
+                    pattern="[A-Za-z0-9][A-Za-z0-9_]*" aria-describedby="username-hint" required>
+                </span>
               </label>
+              <p class="auth-hint" id="username-hint">3–30 letters, numbers, or underscores. Usernames are unique.</p>
+              <label class="auth-field">Bio
+                <textarea name="bio" maxlength="160" rows="3" aria-describedby="bio-count"></textarea>
+              </label>
+              <p class="auth-hint" id="bio-count"><span data-bio-count>0</span>/160 characters</p>
               <button class="auth-submit" type="submit">Save profile</button>
               <p class="auth-feedback" data-profile-feedback role="status" aria-live="polite"></p>
-            </form>
-          </section>
-          <section class="profile-section" aria-labelledby="password-title">
-            <h2 id="password-title">Change password</h2>
-            <form class="profile-form" data-password-form>
-              <label class="auth-field">Current password
-                <input name="currentPassword" type="password" autocomplete="current-password" maxlength="128" required>
-              </label>
-              <label class="auth-field">New password
-                <input name="newPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
-              </label>
-              <button class="auth-submit" type="submit">Update password</button>
-              <p class="auth-feedback" data-password-feedback role="status" aria-live="polite"></p>
-            </form>
-          </section>
+            </section>
+          </form>
         </div>
       </section>
     </main>

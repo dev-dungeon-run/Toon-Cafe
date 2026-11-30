@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const AppError = require("../src/errors/app-error");
 const requireRole = require("../src/middleware/authorize");
 const { csrfProtection } = require("../src/middleware/csrf");
-const { registrationSchema } = require("../src/validation/auth-schemas");
+const { profileSchema, registrationSchema } = require("../src/validation/auth-schemas");
 const {
   programSchema,
   schedulePatchSchema,
@@ -80,6 +80,20 @@ test("public registration normalizes email and never accepts a caller-selected r
     role: "admin"
   });
   assert.equal(privilegeEscalation.success, false);
+});
+
+test("profile updates normalize usernames and only accept configured avatar choices", () => {
+  const accepted = profileSchema.safeParse({
+    username: "  Cartoon_Fan  ",
+    bio: "Living on coffee and cartoons.",
+    avatarKey: "coffee"
+  });
+  assert.equal(accepted.success, true);
+  assert.equal(accepted.data.username, "cartoon_fan");
+
+  assert.equal(profileSchema.safeParse({ username: "not a username" }).success, false);
+  assert.equal(profileSchema.safeParse({ avatarKey: "untrusted-image-url" }).success, false);
+  assert.equal(profileSchema.safeParse({}).success, false);
 });
 
 test("schedule validation rejects inverted ranges but permits partial edits", () => {

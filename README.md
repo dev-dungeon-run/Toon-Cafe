@@ -50,7 +50,7 @@ Run the automated checks with `npm.cmd test`.
 
 Registration creates regular users only. Passwords are stored with Argon2id hashes; login state is stored in PostgreSQL-backed sessions. Write requests use a session-bound CSRF token. Admin API routes enforce the administrator role on the server; the dashboard UI is not a security boundary. The first administrator is provisioned with the CLI rather than through public registration.
 
-Users can update their profile, change their password, and save account-specific favorites. Administrators can manage programs, verified airing times, and user roles/account status. Admin self-demotion/deactivation/deletion and removal of the last active administrator are blocked.
+Users can customize their profile with a unique username, bio, and preset cartoon avatar; manage private email and password settings separately; and save account-specific program favorites. Sticker saves and recently viewed history are not implemented. Administrators can manage programs, verified airing times, and user roles/account status. Admin self-demotion/deactivation/deletion and removal of the last active administrator are blocked.
 
 ## Operational notes
 

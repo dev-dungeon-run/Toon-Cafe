@@ -1,4 +1,5 @@
 import { api } from "../api.js";
+import { AVATAR_OPTIONS } from "../avatar-options.js";
 
 const NAV_ITEMS = [
   { id: "home", label: "Home", href: "/frontend/home/home.html" },
@@ -16,7 +17,7 @@ const ACCOUNT_GROUPS = [
       { id: "profile", label: "My Profile", href: "/frontend/profile/profile.html", icon: "profile" },
       { id: "favorites", label: "My Favorites", href: NAV_ITEMS.find((item) => item.id === "favorites").href, icon: "favorites" },
       { label: "Notifications", status: "Coming soon", icon: "notifications" },
-      { label: "Settings", status: "Coming soon", icon: "settings" }
+      { id: "settings", label: "Settings", href: "/frontend/profile/settings.html", icon: "settings" }
     ]
   },
   {
@@ -73,6 +74,7 @@ function getCurrentPage(element) {
   if (path.includes("/frontend/home/")) return "home";
   if (path.includes("/frontend/showtimes/")) return "showtimes";
   if (path.includes("/frontend/menu/")) return "menu";
+  if (path.includes("/frontend/profile/settings.html")) return "settings";
   if (path.includes("/frontend/profile/")) return "profile";
   if (path.includes("/frontend/admin/")) return "admin";
   if (path === "/" || path.endsWith("/index.html")) return "about";
@@ -143,29 +145,6 @@ function createAccountGroup(group, currentPage, onLogout) {
       listItem.append(link);
     }
 
-    function createAccountLabel(item) {
-      const label = document.createElement("span");
-      label.className = "shared-account-label";
-      label.append(createAccountIcon(item.icon), document.createTextNode(item.label));
-      return label;
-    }
-
-    function createAccountIcon(name) {
-      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      icon.classList.add("shared-account-icon");
-      icon.setAttribute("viewBox", "0 0 24 24");
-      icon.setAttribute("aria-hidden", "true");
-      icon.setAttribute("focusable", "false");
-
-      for (const pathData of ACCOUNT_ICONS[name] || ACCOUNT_ICONS.about) {
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.setAttribute("d", pathData);
-        icon.append(path);
-      }
-
-      return icon;
-    }
-
     list.append(listItem);
   }
 
@@ -173,15 +152,38 @@ function createAccountGroup(group, currentPage, onLogout) {
   return section;
 }
 
-function showDefaultAvatar(avatar) {
+function createAccountLabel(item) {
+  const label = document.createElement("span");
+  label.className = "shared-account-label";
+  label.append(createAccountIcon(item.icon), document.createTextNode(item.label));
+  return label;
+}
+
+function createAccountIcon(name) {
+  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  icon.classList.add("shared-account-icon");
+  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("aria-hidden", "true");
+  icon.setAttribute("focusable", "false");
+
+  for (const pathData of ACCOUNT_ICONS[name] || ACCOUNT_ICONS.about) {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", pathData);
+    icon.append(path);
+  }
+
+  return icon;
+}
+
+function showDefaultAvatar(avatar, avatarKey = "coffee") {
   const icon = document.createElement("span");
   icon.setAttribute("aria-hidden", "true");
-  icon.textContent = "☕";
+  icon.textContent = AVATAR_OPTIONS.find((option) => option.key === avatarKey)?.emoji || "☕";
   avatar.replaceChildren(icon);
 }
 
 function setAvatar(avatar, user) {
-  showDefaultAvatar(avatar);
+  showDefaultAvatar(avatar, user.avatarKey);
   const imagePath = user.avatarUrl || user.profileImageUrl;
   if (typeof imagePath !== "string" || !imagePath.trim()) return;
 
@@ -348,8 +350,8 @@ class ToonNavigation extends HTMLElement {
     const groups = user
       ? ACCOUNT_GROUPS.map((group) => ({
         ...group,
-            items: group.items.filter((item) => !item.adminOnly || user.role === "admin")
-          })).filter((group) => !group.adminOnly || user.role === "admin")
+        items: group.items.filter((item) => !item.adminOnly || user.role === "admin")
+      })).filter((group) => !group.adminOnly || user.role === "admin")
       : GUEST_GROUPS;
 
     menu.replaceChildren(...groups

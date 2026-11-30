@@ -53,6 +53,10 @@ async function currentUser(req) {
   return {
     id: user.id,
     displayName: user.displayName,
+    username: user.username,
+    bio: user.bio,
+    avatarKey: user.avatarKey,
+    createdAt: user.createdAt,
     email: user.email,
     role: user.role
   };

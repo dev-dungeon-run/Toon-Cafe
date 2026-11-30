@@ -39,8 +39,11 @@ async function updateProfile(req, res) {
     if (!user) throw new AppError(404, "USER_NOT_FOUND", "The account was not found.");
     res.json({ user: { ...user, role: req.user.role } });
   } catch (error) {
-    if (error.code === "23505") {
+    if (error.code === "23505" && error.constraint === "users_email_lower_unique") {
       throw new AppError(409, "EMAIL_IN_USE", "An account with that email already exists.");
+    }
+    if (error.code === "23505" && error.constraint === "users_username_lower_unique") {
+      throw new AppError(409, "USERNAME_IN_USE", "That username is already taken.");
     }
     throw error;
   }

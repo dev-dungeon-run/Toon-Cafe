@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Manage your Toon Café email and password settings.">
+    <title>Account Settings | Toon Café</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Knewave&family=Roboto:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/shared.css">
+    <link rel="stylesheet" href="/styles/auth.css">
+    <link rel="stylesheet" href="/styles/profile.css">
+    <script type="module" src="/frontend/shared/components/navigation.js"></script>
+    <script type="module" src="/frontend/features/profile/settings.js"></script>
+  </head>
+  <body class="auth-page profile-page">
+    <a class="skip-link" href="#main">Skip to account settings</a>
+    <toon-navigation current="settings"></toon-navigation>
+    <main class="auth-main settings-main" id="main">
+      <section class="auth-card settings-card" aria-labelledby="settings-title">
+        <p class="auth-kicker">THE CONTROLS BEHIND THE COUNTER</p>
+        <h1 id="settings-title">Account settings</h1>
+        <p class="auth-intro" data-settings-intro>Loading your account settings…</p>
+
+        <div class="settings-sections" data-settings-content hidden>
+          <section class="profile-section" aria-labelledby="email-settings-title">
+            <p class="profile-section-kicker">ACCOUNT DETAILS</p>
+            <h2 id="email-settings-title">Email address</h2>
+            <p class="profile-section-note">Your email is private account information, separate from your public profile.</p>
+            <form class="profile-form" data-email-form>
+              <label class="auth-field">Account email
+                <input name="email" type="email" autocomplete="email" maxlength="254" required>
+              </label>
+              <button class="auth-submit" type="submit">Update email</button>
+              <p class="auth-feedback" data-email-feedback role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="profile-section" aria-labelledby="password-title">
+            <p class="profile-section-kicker">PRIVACY &amp; SECURITY</p>
+            <h2 id="password-title">Change password</h2>
+            <form class="profile-form" data-password-form>
+              <label class="auth-field">Current password
+                <input name="currentPassword" type="password" autocomplete="current-password" maxlength="128" required>
+              </label>
+              <label class="auth-field">New password
+                <input name="newPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+              </label>
+              <button class="auth-submit" type="submit">Update password</button>
+              <p class="auth-feedback" data-password-feedback role="status" aria-live="polite"></p>
+            </form>
+          </section>
+          <p class="settings-coming-soon">Appearance controls, notification preferences, and more account options can be added here as they become available.</p>
+        </div>
+      </section>
+    </main>
+    <toon-footer></toon-footer>
+  </body>
+</html>

@@ -14,6 +14,7 @@ async function findByEmail(email) {
 async function findPublicById(id) {
   const result = await pool.query(`
     SELECT users.id, users.display_name AS "displayName", users.email,
+           users.username, users.bio, users.avatar_key AS "avatarKey",
            roles.name AS role, users.created_at AS "createdAt"
     FROM users
     JOIN roles ON roles.id = users.role_id
@@ -25,6 +26,8 @@ async function findPublicById(id) {
 async function findSessionUser(id) {
   const result = await pool.query(`
     SELECT users.id, users.display_name AS "displayName", users.email,
+           users.username, users.bio, users.avatar_key AS "avatarKey",
+           users.created_at AS "createdAt",
            users.session_version AS "sessionVersion", roles.name AS role
     FROM users
     JOIN roles ON roles.id = users.role_id
@@ -44,15 +47,19 @@ async function create({ id, displayName, email, passwordHash }) {
   return result.rows[0];
 }
 
-async function updateProfile(id, { displayName, email }) {
+async function updateProfile(id, { displayName, username, bio, avatarKey, email }) {
   const result = await pool.query(`
     UPDATE users
     SET display_name = COALESCE($2, display_name),
-        email = COALESCE($3, email),
+        username = COALESCE($3, username),
+        bio = COALESCE($4, bio),
+        avatar_key = COALESCE($5, avatar_key),
+        email = COALESCE($6, email),
         updated_at = NOW()
     WHERE id = $1 AND is_active = TRUE
-    RETURNING id, display_name AS "displayName", email
-  `, [id, displayName ?? null, email ?? null]);
+    RETURNING id, display_name AS "displayName", username, bio,
+              avatar_key AS "avatarKey", email, created_at AS "createdAt"
+  `, [id, displayName ?? null, username ?? null, bio ?? null, avatarKey ?? null, email ?? null]);
   return result.rows[0] || null;
 }
 
