@@ -18,6 +18,7 @@ class ToonNavigation extends HTMLElement {
           </button>
           <div class="shared-nav-links" id="shared-navigation-links">
             <a data-page="home" href="/frontend/home/home.html">Home</a>
+            <a data-page="menu" href="/frontend/menu/menu.html">Menu</a>
             <a data-page="showtimes" href="/frontend/showTimes/showTimes.html">Showtimes</a>
             <a data-page="about" href="/index.html">About Us</a>
             <a data-page="favorites" href="/frontend/showTimes/showTimes.html?view=favorites#schedule">Favorites</a>
@@ -114,6 +115,7 @@ class ToonFooter extends HTMLElement {
         <p>Cartoon comfort, one channel at a time.</p>
         <nav aria-label="Footer navigation">
           <a href="/frontend/home/home.html">Home</a>
+          <a href="/frontend/menu/menu.html">Menu</a>
           <a href="/frontend/showTimes/showTimes.html">Showtimes</a>
           <a href="/index.html">About Us</a>
         </nav>

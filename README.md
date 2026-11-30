@@ -6,6 +6,7 @@ Toon Café is a cartoon TV guide built with a vanilla HTML/CSS/JavaScript fronte
 
 - `frontend/home`, `frontend/showTimes`, `frontend/auth`, `frontend/profile`, and `frontend/admin` contain page markup.
 - `frontend/features` contains page-specific behavior; `frontend/shared` contains the API client and reusable navigation/footer.
+- `frontend/features/menu/mock-data.js` contains clearly labeled sample menu data. The menu is not connected to PostgreSQL or admin CRUD, and has no ordering flow.
 - `styles` contains the existing site styling and shared/auth/admin styles.
 - `backend/src/routes`, `controllers`, `services`, `repositories`, `middleware`, `validation`, and `security` separate API responsibilities.
 - `database/migrations` defines the schema; `database/seeds` contains program catalog entries. The seed does not invent airing times.
