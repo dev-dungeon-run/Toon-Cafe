@@ -13,31 +13,52 @@ const ACCOUNT_GROUPS = [
   {
     label: "Account",
     items: [
-      { id: "profile", label: "My Profile", href: "/frontend/profile/profile.html" },
-      { label: "Settings", status: "Coming soon" },
-      { label: "Notifications", status: "Coming soon" }
+      { id: "profile", label: "My Profile", href: "/frontend/profile/profile.html", icon: "profile" },
+      { id: "favorites", label: "My Favorites", href: NAV_ITEMS.find((item) => item.id === "favorites").href, icon: "favorites" },
+      { label: "Notifications", status: "Coming soon", icon: "notifications" },
+      { label: "Settings", status: "Coming soon", icon: "settings" }
     ]
   },
   {
-    label: "Personal",
-    items: [{ id: "favorites", label: "My Favorites", href: NAV_ITEMS.find((item) => item.id === "favorites").href }]
+    label: "Explore",
+    items: [{ id: "about", label: "About Us", href: "/index.html", icon: "about" }]
   },
   {
-    label: "Other",
-    items: [
-      { id: "admin", label: "Admin Dashboard", href: "/frontend/admin/dashboard.html", adminOnly: true },
-      { id: "logout", label: "Log Out", action: "logout" }
-    ]
+    label: "Administration",
+    adminOnly: true,
+    items: [{ id: "admin", label: "Admin Dashboard", href: "/frontend/admin/dashboard.html", icon: "admin" }]
+  },
+  {
+    label: "Account action",
+    items: [{ id: "logout", label: "Log Out", action: "logout", icon: "logout" }]
   }
 ];
 
-const GUEST_GROUPS = [{
-  label: "Welcome",
-  items: [
-    { label: "Log In", href: "/frontend/auth/login.html" },
-    { label: "Register", href: "/frontend/auth/register.html" }
-  ]
-}];
+const GUEST_GROUPS = [
+  {
+    label: "Account",
+    items: [
+      { label: "Log In", href: "/frontend/auth/login.html", icon: "login", prominent: true },
+      { label: "Create Account", href: "/frontend/auth/register.html", icon: "register", prominent: true }
+    ]
+  },
+  {
+    label: "Explore",
+    items: [{ id: "about", label: "About Us", href: "/index.html", icon: "about" }]
+  }
+];
+
+const ACCOUNT_ICONS = {
+  about: ["M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z", "M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3", "M12 17h.01"],
+  admin: ["M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z", "m9 12 2 2 4-4"],
+  favorites: ["M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"],
+  login: ["M10 17l5-5-5-5", "M15 12H3", "M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"],
+  logout: ["M14 17l5-5-5-5", "M19 12H9", "M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"],
+  notifications: ["M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9", "M10 21h4"],
+  profile: ["M20 21a8 8 0 0 0-16 0", "M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"],
+  register: ["M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2", "M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z", "M19 8v6", "M16 11h6"],
+  settings: ["M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z", "m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.8-.6a8 8 0 0 1-1.8 1l-.3 1.9h-2.8l-.3-1.9a8 8 0 0 1-1.8-1l-1.8.6-1.4-2.4 1.4-1.1a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.8.6a8 8 0 0 1 1.8-1l.3-1.9h2.8l.3 1.9a8 8 0 0 1 1.8 1l1.8-.6 1.4 2.4-1.4 1.1a8 8 0 0 1 0 2Z"]
+};
 
 let navigationInstance = 0;
 
@@ -82,6 +103,8 @@ function createBrandLink() {
 function createAccountGroup(group, currentPage, onLogout) {
   const section = document.createElement("section");
   section.className = "shared-account-group";
+  if (group.label === "Account action") section.classList.add("is-account-action");
+  if (group.label === "Administration") section.classList.add("is-administration");
 
   const heading = document.createElement("h3");
   heading.textContent = group.label;
@@ -97,7 +120,7 @@ function createAccountGroup(group, currentPage, onLogout) {
       const placeholder = document.createElement("span");
       placeholder.className = "shared-account-item is-disabled";
       placeholder.setAttribute("aria-disabled", "true");
-      placeholder.append(document.createTextNode(item.label));
+      placeholder.append(createAccountLabel(item));
 
       const status = document.createElement("small");
       status.textContent = item.status;
@@ -107,17 +130,40 @@ function createAccountGroup(group, currentPage, onLogout) {
       const button = document.createElement("button");
       button.className = "shared-account-item shared-account-logout";
       button.type = "button";
-      button.textContent = item.label;
+      button.append(createAccountLabel(item));
       button.addEventListener("click", () => onLogout(button));
       listItem.append(button);
     } else {
       const link = document.createElement("a");
-      link.className = "shared-account-item";
+      link.className = `shared-account-item${item.prominent ? " is-prominent" : ""}`;
       link.href = item.href;
-      link.textContent = item.label;
+      link.append(createAccountLabel(item));
       if (item.id) link.dataset.page = item.id;
       if (item.id === currentPage) link.setAttribute("aria-current", "page");
       listItem.append(link);
+    }
+
+    function createAccountLabel(item) {
+      const label = document.createElement("span");
+      label.className = "shared-account-label";
+      label.append(createAccountIcon(item.icon), document.createTextNode(item.label));
+      return label;
+    }
+
+    function createAccountIcon(name) {
+      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      icon.classList.add("shared-account-icon");
+      icon.setAttribute("viewBox", "0 0 24 24");
+      icon.setAttribute("aria-hidden", "true");
+      icon.setAttribute("focusable", "false");
+
+      for (const pathData of ACCOUNT_ICONS[name] || ACCOUNT_ICONS.about) {
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", pathData);
+        icon.append(path);
+      }
+
+      return icon;
     }
 
     list.append(listItem);
@@ -302,8 +348,8 @@ class ToonNavigation extends HTMLElement {
     const groups = user
       ? ACCOUNT_GROUPS.map((group) => ({
         ...group,
-        items: group.items.filter((item) => !item.adminOnly || user.role === "admin")
-      }))
+            items: group.items.filter((item) => !item.adminOnly || user.role === "admin")
+          })).filter((group) => !group.adminOnly || user.role === "admin")
       : GUEST_GROUPS;
 
     menu.replaceChildren(...groups
@@ -347,6 +393,9 @@ class ToonNavigation extends HTMLElement {
 
   async logout(button) {
     const status = this.querySelector("[data-nav-status]");
+    const accountPanel = this.querySelector(".shared-account-panel");
+    accountPanel.hidden = true;
+    this.querySelector(".shared-account-trigger").setAttribute("aria-expanded", "false");
     button.disabled = true;
     try {
       await api("auth/logout", { method: "POST" });

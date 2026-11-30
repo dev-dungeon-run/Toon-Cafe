@@ -300,6 +300,16 @@ toon-footer {
   border-top: 1px solid rgba(241, 234, 250, 0.12);
 }
 
+.shared-account-group.is-administration h3 {
+  color: #e8b0fb;
+}
+
+.shared-account-group.is-account-action {
+  margin-top: 8px;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(241, 234, 250, 0.18);
+}
+
 .shared-account-group h3 {
   margin: 0 4px 5px;
   color: #ae9db9;
@@ -350,13 +360,58 @@ toon-footer {
   font: 400 0.7rem "Kalam", cursive;
 }
 
+.shared-account-label {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.shared-account-icon {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+  opacity: 0.88;
+}
+
+.shared-account-item.is-prominent {
+  min-height: 42px;
+  justify-content: flex-start;
+  margin-block: 4px;
+  padding-inline: 12px;
+  border: 1px solid rgba(240, 162, 237, 0.38);
+  background: rgba(240, 162, 237, 0.09);
+  color: #f7dff7;
+}
+
+.shared-account-item.is-prominent:hover {
+  border-color: #f0a2ed;
+  background: rgba(240, 162, 237, 0.18);
+  color: #fff;
+  transform: translateX(2px);
+}
+
 .shared-account-item.is-disabled {
   color: #aa9cb0;
   cursor: not-allowed;
 }
 
+.shared-account-item.is-disabled .shared-account-label {
+  opacity: 0.76;
+}
+
 .shared-account-logout {
   color: #ffd2dc;
+}
+
+.shared-account-logout:hover {
+  background: rgba(255, 133, 164, 0.12);
+  color: #ffb3c5;
 }
 
 .shared-account-logout:disabled {
@@ -606,6 +661,7 @@ toon-footer {
   .shared-avatar,
   .shared-account-chevron,
   .shared-account-item,
+  .shared-account-item.is-prominent:hover,
   .shared-search {
     transition: none;
   }
