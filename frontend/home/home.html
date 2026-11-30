@@ -13,30 +13,14 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Knewave&family=Roboto:wght@900&family=Rubik+Scribble&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/shared.css">
   <link rel="stylesheet" href="../../styles/home.css">
+  <script type="module" src="/frontend/shared/components/navigation.js"></script>
 </head>
 
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <nav class="site-nav" aria-label="Main navigation">
-      <a class="brand" href="home.html" aria-label="Toon Café home">
-        <span class="brand-tv" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>TOON <b>CAFÉ</b></span>
-      </a>
-      <div class="nav-menu">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">
-          <span></span><span></span><span></span>
-        </button>
-        <div class="nav-links" id="nav-links">
-          <a class="nav-home" href="home.html" aria-current="page">Home</a>
-          <a href="../showTimes/showTimes.html">Showtimes</a>
-          <a href="../../index.html">About Us</a>
-          <a href="../showTimes/showTimes.html?view=favorites#schedule">Favorites</a>
-        </div>
-      </div>
-    </nav>
-  </header>
+  <toon-navigation current="home"></toon-navigation>
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
@@ -214,20 +198,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="page-wrap footer-inner">
-      <a class="brand footer-brand" href="home.html">
-        <span class="brand-tv" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>TOON <b>CAFÉ</b></span>
-      </a>
-      <p>Cartoon favorites live here.</p>
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="../showTimes/showTimes.html">Showtimes</a>
-        <a href="../../index.html">About Us</a>
-        <a href="../showTimes/showTimes.html?view=favorites#schedule">Favorites</a>
-      </nav>
-    </div>
-  </footer>
+  <toon-footer></toon-footer>
   <script src="../../scripts/home.js" defer></script>
 </body>
 

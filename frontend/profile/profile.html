@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Manage your Toon Café profile and password.">
+    <title>Your Profile | Toon Café</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Knewave&family=Roboto:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/shared.css">
+    <link rel="stylesheet" href="/styles/auth.css">
+    <script type="module" src="/frontend/shared/components/navigation.js"></script>
+    <script type="module" src="/frontend/features/profile/profile.js"></script>
+  </head>
+  <body class="auth-page">
+    <toon-navigation current="profile"></toon-navigation>
+    <main class="auth-main">
+      <section class="auth-card" aria-labelledby="profile-title">
+        <p class="auth-kicker">YOUR TOON CAFÉ ACCOUNT</p>
+        <h1 id="profile-title">Your profile</h1>
+        <p class="auth-intro" data-profile-intro>Loading your account…</p>
+        <div class="profile-sections" data-profile-content hidden>
+          <section class="profile-section" aria-labelledby="profile-details-title">
+            <h2 id="profile-details-title">Profile details</h2>
+            <form class="profile-form" data-profile-form>
+              <label class="auth-field">Display name
+                <input name="displayName" autocomplete="name" minlength="2" maxlength="80" required>
+              </label>
+              <label class="auth-field">Email
+                <input name="email" type="email" autocomplete="email" maxlength="254" required>
+              </label>
+              <button class="auth-submit" type="submit">Save profile</button>
+              <p class="auth-feedback" data-profile-feedback role="status" aria-live="polite"></p>
+            </form>
+          </section>
+          <section class="profile-section" aria-labelledby="password-title">
+            <h2 id="password-title">Change password</h2>
+            <form class="profile-form" data-password-form>
+              <label class="auth-field">Current password
+                <input name="currentPassword" type="password" autocomplete="current-password" maxlength="128" required>
+              </label>
+              <label class="auth-field">New password
+                <input name="newPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+              </label>
+              <button class="auth-submit" type="submit">Update password</button>
+              <p class="auth-feedback" data-password-feedback role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+    <toon-footer></toon-footer>
+  </body>
+</html>

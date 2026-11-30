@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sign in to your Toon Café account.">
+    <title>Log in | Toon Café</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Knewave&family=Roboto:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/shared.css">
+    <link rel="stylesheet" href="/styles/auth.css">
+    <script type="module" src="/frontend/shared/components/navigation.js"></script>
+    <script type="module" src="/frontend/features/auth/login.js"></script>
+  </head>
+  <body class="auth-page">
+    <toon-navigation></toon-navigation>
+    <main class="auth-main">
+      <section class="auth-card" aria-labelledby="login-title">
+        <p class="auth-kicker">WELCOME BACK, TOON FAN</p>
+        <h1 id="login-title">Log in</h1>
+        <p class="auth-intro">Pick up where you left off and find your saved favorites.</p>
+        <form class="auth-form" data-login-form>
+          <label class="auth-field">Email
+            <input name="email" type="email" autocomplete="email" maxlength="254" required>
+          </label>
+          <label class="auth-field">Password
+            <input name="password" type="password" autocomplete="current-password" maxlength="128" required>
+          </label>
+          <button class="auth-submit" type="submit">Log in <span aria-hidden="true">↗</span></button>
+          <p class="auth-feedback" data-feedback role="status" aria-live="polite"></p>
+        </form>
+        <div class="auth-links">
+          <a href="/frontend/auth/register.html">Create an account</a>
+          <a href="/frontend/home/home.html">Back to home</a>
+        </div>
+      </section>
+    </main>
+    <toon-footer></toon-footer>
+  </body>
+</html>
