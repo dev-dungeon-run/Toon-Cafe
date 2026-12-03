@@ -5,7 +5,7 @@ import "./mascot.js";
 
 // Links are written relative to the site root and resolved with siteUrl(), so they
 // work from the Express server and from a GitHub Pages project folder.
-const NAV_ITEMS = [
+export const NAV_ITEMS = [
   { id: "home", label: "Home", channel: "01", href: "frontend/home/home.html" },
   { id: "showtimes", label: "Showtimes", channel: "02", href: "frontend/showTimes/showTimes.html" },
   { id: "menu", label: "Menu", channel: "03", href: "frontend/menu/menu.html" },

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffd23a">
-  <meta name="description" content="Explore animated favorites, browse shows and movies, and find your way around the Toon Café showtimes guide.">
-  <title>Toon Café — Your cartoon guide</title>
+  <meta name="theme-color" content="#1b1230">
+  <meta name="description" content="The Toon Café TV guide: fan favorites, what's playing in the theater room today, and the cartoon lineup for the whole week.">
+  <title>Toon Café — Your cartoon TV guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet">
@@ -14,196 +14,144 @@
   <script src="../shared/iris-boot.js"></script>
   <script type="module" src="../shared/components/navigation.js"></script>
   <script type="module" src="../shared/toon-fx.js"></script>
-  <script src="../../scripts/home.js" defer></script>
+  <script type="module" src="../features/home/tv-guide.js"></script>
 </head>
 
-<body class="home-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <toon-navigation current="home"></toon-navigation>
+<body class="tg-page">
+  <a class="skip-link" href="#main">Skip to the guide</a>
+
+  <!-- ============ Guide header ============ -->
+  <header class="tg-nav" data-tg-nav>
+    <a class="tg-profile" href="../profile/profile.html" aria-label="My profile">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="10"></circle>
+        <circle cx="12" cy="10" r="3.6"></circle>
+        <path d="M5.6 18.8c1.4-2.6 3.8-4 6.4-4s5 1.4 6.4 4"></path>
+      </svg>
+    </a>
+
+    <nav class="tg-tabs" aria-label="Guide">
+      <a class="tg-tab tg-tab-home" href="home.html" aria-current="page">Home</a>
+      <div class="tg-filter" role="group" aria-label="Show in the guide" data-filter-group>
+        <span class="tg-filter-blob" aria-hidden="true" data-filter-blob></span>
+        <button type="button" class="tg-tab" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="tg-tab" data-filter="show" aria-pressed="false">Shows</button>
+        <button type="button" class="tg-tab" data-filter="movie" aria-pressed="false">Movies</button>
+      </div>
+    </nav>
+
+    <button class="tg-burger" type="button" aria-expanded="false" aria-controls="tg-drawer" aria-label="Open menu" data-drawer-open>
+      <i></i><i></i><i></i>
+    </button>
+  </header>
+
+  <div class="tg-scrim" data-drawer-scrim hidden></div>
+  <aside class="tg-drawer" id="tg-drawer" aria-label="Site menu" data-drawer hidden>
+    <div class="tg-drawer-top">
+      <p class="tg-drawer-title">Change the channel</p>
+      <button class="tg-drawer-close" type="button" aria-label="Close menu" data-drawer-close>×</button>
+    </div>
+    <nav aria-label="Site pages"><ul class="tg-drawer-list" data-drawer-links></ul></nav>
+    <p class="tg-drawer-sub">Your account</p>
+    <ul class="tg-drawer-list tg-drawer-account">
+      <li><a href="../profile/profile.html"><span aria-hidden="true">☺</span> My profile</a></li>
+      <li><a href="../profile/settings.html"><span aria-hidden="true">⚙</span> Settings</a></li>
+      <li><a href="../auth/login.html"><span aria-hidden="true">↪</span> Log in</a></li>
+      <li><a href="../auth/register.html"><span aria-hidden="true">✚</span> Create account</a></li>
+    </ul>
+    <toon-cuppy class="tg-drawer-cuppy" wave band="lime"></toon-cuppy>
+  </aside>
 
   <main id="main">
-    <!-- ============ HERO: Saturday morning ============ -->
-    <section class="hm-hero" aria-labelledby="hero-title">
-      <div class="hm-hero-sun sunburst spin-slow" aria-hidden="true"></div>
-      <span class="cloud drift hm-cloud hm-cloud-1" aria-hidden="true"></span>
-      <span class="cloud drift hm-cloud hm-cloud-2" aria-hidden="true"></span>
+    <!-- ============ Campfire stage: favorites + theater room ============ -->
+    <div class="tg-stage">
+      <div class="tg-stage-art" aria-hidden="true"></div>
+      <span class="tg-ember tg-ember-1" aria-hidden="true"></span>
+      <span class="tg-ember tg-ember-2" aria-hidden="true"></span>
+      <span class="tg-ember tg-ember-3" aria-hidden="true"></span>
 
-      <div class="wrap hm-hero-grid">
-        <div class="hm-hero-copy">
-          <p class="kicker kicker--white reveal" data-reveal="drop"><span class="hm-live" aria-hidden="true"></span> Your cartoon channel guide</p>
-          <h1 id="hero-title" class="toon-title hm-title reveal" data-reveal="pop">
-            <span class="word">A whole</span>
-            <span class="word">world of</span>
-            <span class="word alt hm-title-pop">toon time!</span>
-          </h1>
-          <p class="lede hm-lede reveal">Revisit animated favorites, explore shows and movies, and find your way around the Toon Café guide.</p>
-          <div class="hm-actions reveal">
-            <a class="btn btn--red btn--lg" href="../showTimes/showTimes.html" data-pow>Explore the full guide <span class="btn-icon" aria-hidden="true">↗</span></a>
-            <a class="btn btn--white" href="../showTimes/showTimes.html?type=shows#schedule">Browse shows <span class="btn-icon" aria-hidden="true">→</span></a>
+      <h1 class="visually-hidden">Toon Café TV guide</h1>
+
+      <section class="tg-favorites" aria-labelledby="favorites-title">
+        <div class="tg-carousel" aria-roledescription="carousel" aria-labelledby="favorites-title" data-carousel>
+          <h2 class="tg-sign" id="favorites-title">Fan Favorites</h2>
+          <div class="tg-carousel-body">
+            <button class="tg-chevron tg-chevron-prev" type="button" aria-label="Previous favorite" data-carousel-prev>
+              <svg viewBox="0 0 24 48" aria-hidden="true"><path d="M20 4 4 24l16 20"></path></svg>
+            </button>
+            <div class="tg-viewport">
+              <div class="tg-track" data-carousel-track aria-live="polite"></div>
+            </div>
+            <button class="tg-chevron tg-chevron-next" type="button" aria-label="Next favorite" data-carousel-next>
+              <svg viewBox="0 0 24 48" aria-hidden="true"><path d="M4 4l16 20L4 44"></path></svg>
+            </button>
           </div>
-          <p class="hm-footnote reveal"><span aria-hidden="true">✦</span> Old favorites. New adventures. One very toony place.</p>
+          <div class="tg-dots" role="group" aria-label="Choose a favorite" data-carousel-dots></div>
         </div>
+      </section>
 
-        <div class="hm-deck reveal" data-reveal="spin" aria-label="Featured fan favorite">
-          <div class="hm-card hm-card-back hm-card-left" aria-hidden="true">
-            <img src="../../images/showTimesImg/fanFavoritsCarasoul/regularShow.jpg" alt="">
-          </div>
-          <div class="hm-card hm-card-back hm-card-right" aria-hidden="true">
-            <img src="../../images/showTimesImg/fanFavoritsCarasoul/AmazingWorldOfGumball.jpg" alt="">
-          </div>
-          <a class="hm-card hm-card-front" href="../showTimes/showTimes.html#favorites">
-            <span class="hm-card-top"><span>FAN FAVORITE</span><span aria-hidden="true">★★★</span></span>
-            <img src="../../images/showTimesImg/fanFavoritsCarasoul/AdventureTimeFF.jpg" alt="Adventure Time fan-favorite poster artwork">
-            <span class="hm-card-caption">
-              <small>A favorite to revisit</small>
-              <strong>Adventure Time</strong>
-            </span>
-          </a>
-          <div class="burst-outlined hm-press wobble" aria-hidden="true"><span class="burst-fill"></span><span>PRESS<br>PLAY!</span></div>
-          <toon-cuppy class="hm-hero-cuppy float" band="sky"></toon-cuppy>
-          <span class="sparkle twinkle hm-spark-1" aria-hidden="true">✦</span>
-          <span class="sparkle twinkle hm-spark-2" aria-hidden="true">✦</span>
+      <section class="tg-theater" aria-labelledby="theater-title">
+        <h2 class="tg-marquee" id="theater-title">
+          <span class="tg-marquee-small">Airing in the</span>
+          <span class="tg-marquee-big">Theater Room</span>
+          <span class="tg-marquee-small" data-theater-day>Today</span>
+        </h2>
+
+        <div class="tg-booths">
+          <article class="tg-booth" data-booth="show" aria-labelledby="booth-shows">
+            <h3 class="tg-booth-tab" id="booth-shows">Shows</h3>
+            <div class="tg-booth-body">
+              <button class="tg-booth-arrow" type="button" aria-label="Previous show" data-booth-prev>‹</button>
+              <div class="tg-booth-slot" data-booth-slot aria-live="polite"></div>
+              <button class="tg-booth-arrow" type="button" aria-label="Next show" data-booth-next>›</button>
+            </div>
+          </article>
+          <article class="tg-booth" data-booth="movie" aria-labelledby="booth-movies">
+            <h3 class="tg-booth-tab" id="booth-movies">Movies</h3>
+            <div class="tg-booth-body">
+              <button class="tg-booth-arrow" type="button" aria-label="Previous movie" data-booth-prev>‹</button>
+              <div class="tg-booth-slot" data-booth-slot aria-live="polite"></div>
+              <button class="tg-booth-arrow" type="button" aria-label="Next movie" data-booth-next>›</button>
+            </div>
+          </article>
         </div>
-      </div>
-    </section>
-
-    <div class="marquee marquee--tilt" aria-hidden="true">
-      <div class="marquee-track">
-        <span>ALL YOUR FAVORITES <b>✦</b> SHOWS &amp; MOVIES <b>✦</b> GRAB A CUP <b>✦</b> STAY TOONED <b>✦</b></span>
-        <span>ALL YOUR FAVORITES <b>✦</b> SHOWS &amp; MOVIES <b>✦</b> GRAB A CUP <b>✦</b> STAY TOONED <b>✦</b></span>
-      </div>
+      </section>
     </div>
 
-    <!-- ============ FAVORITES: the rewatch club TV ============ -->
-    <section class="section hm-favorites" id="favorites" aria-labelledby="favorites-title">
-      <div class="wrap hm-fav-grid">
-        <div class="hm-fav-intro reveal" data-reveal="left">
-          <p class="kicker kicker--pink"><span aria-hidden="true">✦</span> The rewatch club</p>
-          <h2 id="favorites-title" class="toon-title toon-title--md">The ones we <span class="alt-sky">never skip.</span></h2>
-          <p class="lede">A little trip through the fan favorites featured in the guide. Pick a tape to change the channel.</p>
-          <a class="text-link" href="../showTimes/showTimes.html#favorites">See the full fan-favorites carousel <span aria-hidden="true">↗</span></a>
-        </div>
-
-        <div class="hm-tv-wrap reveal" data-reveal="right" aria-roledescription="carousel" aria-label="Fan favorites">
-          <div class="hm-tv">
-            <span class="hm-tv-antenna" aria-hidden="true"></span>
-            <a class="hm-tv-screen" href="../showTimes/showTimes.html" aria-label="Explore the showtimes guide" data-spotlight-screen>
-              <img src="../../images/showTimesImg/fanFavoritsCarasoul/AdventureTimeFF.jpg"
-                alt="Adventure Time fan-favorite poster artwork" data-spotlight-image>
-              <span class="hm-static" aria-hidden="true"></span>
-              <span class="hm-osd" aria-hidden="true">CH <span data-current-slide>01</span></span>
-              <span class="hm-tv-title" data-spotlight-title>Adventure Time</span>
-            </a>
-            <div class="hm-tv-side" aria-hidden="true">
-              <span class="hm-dial"></span>
-              <span class="hm-dial hm-dial-small"></span>
-              <span class="hm-grill"></span>
-            </div>
-          </div>
-          <div class="hm-tv-controls">
-            <button class="hm-arrow" type="button" data-carousel-prev aria-label="Previous fan favorite">◀</button>
-            <p class="hm-count" aria-live="polite"><span class="visually-hidden">Showing </span><span data-current-slide-label>1</span> of 3</p>
-            <button class="hm-arrow" type="button" data-carousel-next aria-label="Next fan favorite">▶</button>
-          </div>
-          <div class="hm-tapes" role="group" aria-label="Choose a fan favorite">
-            <button class="hm-tape is-active" type="button" aria-pressed="true" data-poster
-              data-title="Adventure Time" data-image="../../images/showTimesImg/fanFavoritsCarasoul/AdventureTimeFF.jpg"
-              data-alt="Adventure Time fan-favorite poster artwork">
-              <img src="../../images/showTimesImg/fanFavoritsCarasoul/AdventureTimeFF.jpg" alt="">
-              <span>Adventure Time</span>
-            </button>
-            <button class="hm-tape" type="button" aria-pressed="false" data-poster
-              data-title="The Amazing World of Gumball" data-image="../../images/showTimesImg/fanFavoritsCarasoul/AmazingWorldOfGumball.jpg"
-              data-alt="The Amazing World of Gumball fan-favorite poster artwork">
-              <img src="../../images/showTimesImg/fanFavoritsCarasoul/AmazingWorldOfGumball.jpg" alt="">
-              <span>Gumball</span>
-            </button>
-            <button class="hm-tape" type="button" aria-pressed="false" data-poster
-              data-title="Regular Show" data-image="../../images/showTimesImg/fanFavoritsCarasoul/regularShow.jpg"
-              data-alt="Regular Show fan-favorite poster artwork">
-              <img src="../../images/showTimesImg/fanFavoritsCarasoul/regularShow.jpg" alt="">
-              <span>Regular Show</span>
-            </button>
-          </div>
-        </div>
-      </div>
+    <!-- ============ Weekly calendar ============ -->
+    <section class="tg-week" aria-labelledby="week-title">
+      <h2 class="visually-hidden" id="week-title">Pick a day</h2>
+      <div class="tg-days" role="group" aria-label="Choose a day" data-days></div>
+      <nav class="tg-periods" aria-label="Jump to a time of day" data-period-links></nav>
+      <p class="tg-sample" data-sample-note hidden></p>
     </section>
 
-    <!-- ============ CHANNELS ============ -->
-    <section class="section hm-channels" aria-labelledby="channels-title">
-      <div class="wrap">
-        <div class="hm-heading reveal">
-          <p class="kicker kicker--lime"><span aria-hidden="true">✳</span> Find your channel</p>
-          <h2 id="channels-title" class="toon-title toon-title--md">What are we <span class="alt">watching?</span></h2>
-          <p class="lede">Pick a lane and jump straight into the part of the guide you came for.</p>
-        </div>
-
-        <div class="hm-channel-grid" data-stagger="120">
-          <a class="hm-channel hm-channel-all reveal" data-reveal="pop" href="../showTimes/showTimes.html?type=all#schedule">
-            <span class="hm-channel-screen">
-              <img src="../../images/showTimesImg/theaterRoomShowsCarousel/AdventureTime.jpg" alt="" loading="lazy">
-              <span class="hm-channel-num" aria-hidden="true">CH 01</span>
-            </span>
-            <span class="hm-channel-info">
-              <small>The whole lineup</small>
-              <strong>All</strong>
-              <span class="hm-channel-go" aria-hidden="true">Tune in ↗</span>
-            </span>
-          </a>
-
-          <a class="hm-channel hm-channel-shows reveal" data-reveal="pop" href="../showTimes/showTimes.html?type=shows#schedule">
-            <span class="hm-channel-screen">
-              <img src="../../images/showTimesImg/theaterRoomShowsCarousel/AmazingWorldOfGumball.jpg" alt="" loading="lazy">
-              <span class="hm-channel-num" aria-hidden="true">CH 02</span>
-            </span>
-            <span class="hm-channel-info">
-              <small>Animated series</small>
-              <strong>Shows</strong>
-              <span class="hm-channel-go" aria-hidden="true">Tune in ↗</span>
-            </span>
-          </a>
-
-          <a class="hm-channel hm-channel-movies reveal" data-reveal="pop" href="../showTimes/showTimes.html?type=movies#schedule">
-            <span class="hm-channel-screen">
-              <img src="../../images/showTimesImg/theaterRoomMoviesCarousel/BigHero6.jpg" alt="" loading="lazy">
-              <span class="hm-channel-num" aria-hidden="true">CH 03</span>
-            </span>
-            <span class="hm-channel-info">
-              <small>Movie night</small>
-              <strong>Movies</strong>
-              <span class="hm-channel-go" aria-hidden="true">Tune in ↗</span>
-            </span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ GUIDE: the remote ============ -->
-    <section class="section hm-remote-section" aria-labelledby="guide-title">
-      <div class="wrap hm-remote-grid">
-        <div class="hm-remote-copy reveal" data-reveal="left">
-          <p class="kicker kicker--yellow"><span aria-hidden="true">▰</span> Your remote, your rules</p>
-          <h2 id="guide-title" class="toon-title toon-title--md">Settle in. <span class="alt-white">Find your show.</span></h2>
-          <p class="lede">The full guide brings together featured favorites and verified showtime listings. Use its filters to explore shows, movies, dates, and times.</p>
-          <a class="btn btn--yellow btn--lg" href="../showTimes/showTimes.html" data-pow>Open the showtimes guide <span class="btn-icon" aria-hidden="true">↗</span></a>
-        </div>
-
-        <nav class="hm-remote reveal" data-reveal="right" aria-label="Guide shortcuts">
-          <span class="hm-remote-ir" aria-hidden="true"></span>
-          <a class="hm-power" href="../showTimes/showTimes.html"><span aria-hidden="true">⏻</span><span class="visually-hidden">Open the guide</span></a>
-          <p class="hm-remote-brand" aria-hidden="true">TOON<b>MOTE</b></p>
-          <div class="hm-remote-keys">
-            <a class="hm-key hm-key-yellow" href="../showTimes/showTimes.html?type=all#schedule">All</a>
-            <a class="hm-key hm-key-sky" href="../showTimes/showTimes.html?type=shows#schedule">Shows</a>
-            <a class="hm-key hm-key-pink" href="../showTimes/showTimes.html?type=movies#schedule">Movies</a>
-            <a class="hm-key hm-key-lime" href="../showTimes/showTimes.html?view=favorites#schedule">Faves</a>
-          </div>
-          <div class="hm-remote-pad" aria-hidden="true"><i></i><i></i><i></i><i></i><b>OK</b></div>
-          <div class="hm-remote-nums" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></div>
-        </nav>
+    <!-- ============ Daily programming ============ -->
+    <section class="tg-schedule" aria-labelledby="schedule-title">
+      <div class="tg-schedule-art" aria-hidden="true"></div>
+      <div class="tg-schedule-inner">
+        <h2 class="tg-schedule-title" id="schedule-title" data-schedule-title>Today's lineup</h2>
+        <div class="tg-periods-wrap" data-schedule></div>
+        <p class="tg-guide-link"><a class="btn btn--yellow" href="../showTimes/showTimes.html">Open the full showtimes guide <span class="btn-icon" aria-hidden="true">↗</span></a></p>
       </div>
     </section>
   </main>
+
+  <!-- ============ Program details ============ -->
+  <dialog class="tg-dialog" aria-labelledby="details-title" data-details>
+    <div class="tg-dialog-inner">
+      <button class="tg-dialog-close" type="button" aria-label="Close details" data-details-close>×</button>
+      <div class="tg-dialog-poster"><img alt="" data-details-poster></div>
+      <div class="tg-dialog-copy">
+        <p class="tg-dialog-type" data-details-type>Show</p>
+        <h2 id="details-title" data-details-title></h2>
+        <p data-details-blurb></p>
+        <h3 class="tg-dialog-sub">This week on the guide</h3>
+        <ul class="tg-dialog-airings" data-details-airings></ul>
+        <a class="btn btn--yellow btn--sm" href="../showTimes/showTimes.html#favorites" data-details-link>See it in the showtimes guide <span class="btn-icon" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </dialog>
 
   <toon-footer></toon-footer>
 </body>
