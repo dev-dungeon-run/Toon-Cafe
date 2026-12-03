@@ -3,55 +3,68 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#45c0f7">
     <meta name="description" content="Manage your Toon Café email and password settings.">
     <title>Account Settings | Toon Café</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Knewave&family=Roboto:wght@900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles/shared.css">
-    <link rel="stylesheet" href="/styles/auth.css">
-    <link rel="stylesheet" href="/styles/profile.css">
-    <script type="module" src="/frontend/shared/components/navigation.js"></script>
-    <script type="module" src="/frontend/features/profile/settings.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles/shared.css">
+    <link rel="stylesheet" href="../../styles/auth.css">
+    <link rel="stylesheet" href="../../styles/profile.css">
+    <script src="../shared/iris-boot.js"></script>
+    <script type="module" src="../shared/components/navigation.js"></script>
+    <script type="module" src="../shared/toon-fx.js"></script>
+    <script type="module" src="../features/profile/settings.js"></script>
   </head>
-  <body class="auth-page profile-page">
+  <body class="account-page profile-page">
     <a class="skip-link" href="#main">Skip to account settings</a>
     <toon-navigation current="settings"></toon-navigation>
-    <main class="auth-main settings-main" id="main">
-      <section class="auth-card settings-card" aria-labelledby="settings-title">
-        <p class="auth-kicker">THE CONTROLS BEHIND THE COUNTER</p>
-        <h1 id="settings-title">Account settings</h1>
-        <p class="auth-intro" data-settings-intro>Loading your account settings…</p>
+    <main class="ac-main pf-main" id="main">
+      <div class="ac-sky" aria-hidden="true">
+        <span class="cloud drift ac-cloud-1"></span>
+        <span class="cloud drift ac-cloud-2"></span>
+      </div>
 
-        <div class="settings-sections" data-settings-content hidden>
-          <section class="profile-section" aria-labelledby="email-settings-title">
-            <p class="profile-section-kicker">ACCOUNT DETAILS</p>
-            <h2 id="email-settings-title">Email address</h2>
-            <p class="profile-section-note">Your email is private account information, separate from your public profile.</p>
-            <form class="profile-form" data-email-form>
-              <label class="auth-field">Account email
+      <section class="pf-shell" aria-labelledby="settings-title">
+        <header class="pf-header reveal" data-reveal="drop">
+          <p class="kicker kicker--yellow">The controls behind the counter</p>
+          <h1 id="settings-title" class="toon-title toon-title--md">Account <span class="alt-lime">settings</span></h1>
+          <p class="pf-intro" data-settings-intro>Loading your account settings…</p>
+        </header>
+
+        <div class="pf-settings" data-settings-content hidden>
+          <section class="ac-panel pf-setting pf-setting-email" aria-labelledby="email-settings-title">
+            <span class="burst pf-setting-icon" aria-hidden="true">✉</span>
+            <p class="kicker kicker--sky">Account details</p>
+            <h2 id="email-settings-title" class="pf-section-title">Email address</h2>
+            <p class="pf-note">Your email is private account information, separate from your public profile.</p>
+            <form class="pf-setting-form" data-email-form>
+              <label class="field">Account email
                 <input name="email" type="email" autocomplete="email" maxlength="254" required>
               </label>
-              <button class="auth-submit" type="submit">Update email</button>
-              <p class="auth-feedback" data-email-feedback role="status" aria-live="polite"></p>
+              <button class="btn btn--sky" type="submit">Update email <span class="btn-icon" aria-hidden="true">↗</span></button>
+              <p class="feedback" data-email-feedback role="status" aria-live="polite"></p>
             </form>
           </section>
 
-          <section class="profile-section" aria-labelledby="password-title">
-            <p class="profile-section-kicker">PRIVACY &amp; SECURITY</p>
-            <h2 id="password-title">Change password</h2>
-            <form class="profile-form" data-password-form>
-              <label class="auth-field">Current password
+          <section class="ac-panel pf-setting pf-setting-password" aria-labelledby="password-title">
+            <span class="burst pf-setting-icon" aria-hidden="true">🔒</span>
+            <p class="kicker kicker--pink">Privacy &amp; security</p>
+            <h2 id="password-title" class="pf-section-title">Change password</h2>
+            <form class="pf-setting-form" data-password-form>
+              <label class="field">Current password
                 <input name="currentPassword" type="password" autocomplete="current-password" maxlength="128" required>
               </label>
-              <label class="auth-field">New password
+              <label class="field">New password
                 <input name="newPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
               </label>
-              <button class="auth-submit" type="submit">Update password</button>
-              <p class="auth-feedback" data-password-feedback role="status" aria-live="polite"></p>
+              <button class="btn btn--pink" type="submit">Update password <span class="btn-icon" aria-hidden="true">↗</span></button>
+              <p class="feedback" data-password-feedback role="status" aria-live="polite"></p>
             </form>
           </section>
-          <p class="settings-coming-soon">Appearance controls, notification preferences, and more account options can be added here as they become available.</p>
+
+          <p class="pf-coming-soon"><span aria-hidden="true">✦</span> Appearance controls, notification preferences, and more account options can be added here as they become available.</p>
         </div>
       </section>
     </main>

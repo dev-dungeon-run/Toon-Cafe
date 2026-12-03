@@ -1,4 +1,5 @@
 import { api } from "../../shared/api.js";
+import { siteUrl } from "../../shared/paths.js";
 
 const feedback = document.querySelector("[data-admin-feedback]");
 const programRows = document.querySelector("[data-program-rows]");
@@ -197,7 +198,7 @@ async function loadUsers() {
 async function loadDashboard() {
   const { user } = await api("auth/me");
   if (!user) {
-    window.location.assign("/frontend/auth/login.html?next=%2Ffrontend%2Fadmin%2Fdashboard.html");
+    window.location.assign(`${siteUrl("frontend/auth/login.html")}?next=${encodeURIComponent(window.location.pathname)}`);
     return;
   }
   if (user.role !== "admin") {

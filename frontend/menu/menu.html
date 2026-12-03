@@ -3,153 +3,177 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#171421">
+    <meta name="theme-color" content="#ff5db1">
     <meta name="description" content="Browse the playful sample menu at Toon Café: coffee, tea, cool drinks, sweet treats, and little bites.">
     <title>Toon Café Menu — Sample Menu</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Knewave&family=Roboto:wght@900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../styles/shared.css">
     <link rel="stylesheet" href="../../styles/menu.css">
-    <script type="module" src="/frontend/shared/components/navigation.js"></script>
-    <script type="module" src="/frontend/features/menu/menu.js"></script>
+    <script src="../shared/iris-boot.js"></script>
+    <script type="module" src="../shared/components/navigation.js"></script>
+    <script type="module" src="../shared/toon-fx.js"></script>
+    <script type="module" src="../features/menu/menu.js"></script>
   </head>
   <body class="menu-page">
-    <a class="menu-skip-link" href="#menu-main">Skip to menu</a>
+    <a class="skip-link" href="#menu-main">Skip to menu</a>
     <toon-navigation current="menu"></toon-navigation>
 
     <main id="menu-main">
-      <section class="menu-hero" aria-labelledby="menu-title">
-        <div class="menu-hero-copy">
-          <p class="menu-eyebrow"><span aria-hidden="true">✦</span> TOON CAFÉ <span class="eyebrow-dot" aria-hidden="true">•</span> MENU</p>
-          <h1 id="menu-title">A little something<br>for <span>everyone!</span></h1>
-          <p class="menu-hero-tagline">Sip, snack, and enjoy a little cartoon magic.</p>
-          <p class="menu-hero-description">A peek at the pretend café counter, full of cozy sips, sweet treats, and playful little bites.</p>
-          <a class="menu-primary-button" href="#menu-browse">Explore menu items <span aria-hidden="true">↓</span></a>
-          <p class="sample-disclaimer"><span aria-hidden="true">✎</span> Illustrative mock menu only — sample items and prices are not real.</p>
-        </div>
-
-        <div class="menu-hero-art" role="img" aria-label="Illustration of a coffee cup, coffee beans, and a playful imaginary café menu">
-          <div class="hero-sunburst" aria-hidden="true"></div>
-          <div class="hero-checker" aria-hidden="true"></div>
-          <div class="hero-cup-sticker">
-            <img src="../../images/coffee-cup-origin-story.webp" alt="">
+      <!-- ============ HERO: the diner counter ============ -->
+      <section class="mn-hero" aria-labelledby="menu-title">
+        <div class="mn-hero-floor" aria-hidden="true"></div>
+        <div class="wrap mn-hero-grid">
+          <div class="mn-hero-copy">
+            <p class="kicker kicker--white reveal" data-reveal="drop"><span aria-hidden="true">✦</span> Toon Café · Menu</p>
+            <h1 id="menu-title" class="toon-title mn-title reveal" data-reveal="pop">
+              <span class="word">A little something</span>
+              <span class="word">for <span class="alt-sky mn-everyone">everyone!</span></span>
+            </h1>
+            <p class="mn-tagline reveal">Sip, snack, and enjoy a little cartoon magic.</p>
+            <p class="lede reveal">A peek at the pretend café counter, full of cozy sips, sweet treats, and playful little bites.</p>
+            <a class="btn btn--yellow btn--lg reveal" href="#menu-browse" data-pow="YUM!">Explore menu items <span class="btn-icon" aria-hidden="true">↓</span></a>
+            <p class="mn-disclaimer reveal"><span aria-hidden="true">✎</span> Illustrative mock menu only — sample items and prices are not real.</p>
           </div>
-          <img class="hero-bean-beans" src="../../images/coffee-beans-image.webp" alt="" aria-hidden="true">
-          <span class="hero-price-sticker" aria-hidden="true">100%<br>IMAGINARY</span>
-          <span class="hero-art-caption">PICK A TREAT<br>AND STAY A WHILE</span>
-          <span class="hero-star hero-star-one" aria-hidden="true">✦</span>
-          <span class="hero-star hero-star-two" aria-hidden="true">✧</span>
+
+          <div class="mn-hero-art reveal" data-reveal="spin" role="img" aria-label="Illustration of a coffee cup, coffee beans, and a playful imaginary café menu">
+            <div class="mn-hero-sun sunburst spin-slow" aria-hidden="true"></div>
+            <div class="mn-plate" aria-hidden="true">
+              <img src="../../images/coffee-cup-origin-story.webp" alt="">
+            </div>
+            <img class="mn-beans wobble" src="../../images/coffee-beans-image.webp" alt="" aria-hidden="true">
+            <div class="burst-outlined mn-price-burst wobble" aria-hidden="true"><span class="burst-fill"></span><span>100%<br>IMAGI-<br>NARY</span></div>
+            <span class="mn-sign" aria-hidden="true">PICK A TREAT<br>&amp; STAY A WHILE</span>
+            <span class="sparkle twinkle mn-spark-1" aria-hidden="true">✦</span>
+            <span class="sparkle twinkle mn-spark-2" aria-hidden="true">✦</span>
+          </div>
         </div>
       </section>
 
-      <section class="featured-section" aria-labelledby="featured-title">
-        <div class="featured-heading">
-          <div>
-            <p class="menu-eyebrow"><span aria-hidden="true">★</span> FRESH FROM THE DAYDREAM</p>
-            <h2 id="featured-title">On the specials board</h2>
-          </div>
-          <p class="featured-intro">The featured pick changes as you flip through our sample carousel.</p>
+      <div class="marquee marquee--tilt" aria-hidden="true">
+        <div class="marquee-track">
+          <span>HOT COFFEE <b>✦</b> COOL DRINKS <b>✦</b> SWEET TREATS <b>✦</b> LITTLE BITES <b>✦</b> CARTOON MAGIC <b>✦</b></span>
+          <span>HOT COFFEE <b>✦</b> COOL DRINKS <b>✦</b> SWEET TREATS <b>✦</b> LITTLE BITES <b>✦</b> CARTOON MAGIC <b>✦</b></span>
         </div>
+      </div>
 
-        <div class="featured-carousel" data-featured-carousel role="region" aria-roledescription="carousel" aria-label="Featured sample menu items">
-          <div class="featured-art art-theme-pink" data-featured-art aria-hidden="true">
-            <span class="featured-art-spark" aria-hidden="true">✦</span>
-            <span class="featured-art-emoji" data-featured-illustration>🥤</span>
-            <img class="featured-image" data-featured-image alt="" hidden>
-            <span class="featured-art-sticker" data-featured-badge>MOCK SPECIAL</span>
+      <!-- ============ SPECIALS BOARD ============ -->
+      <section class="section mn-specials" aria-labelledby="featured-title">
+        <div class="wrap">
+          <div class="mn-heading reveal">
+            <p class="kicker kicker--yellow"><span aria-hidden="true">★</span> Fresh from the daydream</p>
+            <h2 id="featured-title" class="toon-title toon-title--md">On the <span class="alt">specials board</span></h2>
+            <p class="lede">The featured pick changes as you flip through our sample carousel.</p>
           </div>
-          <div class="featured-content" aria-live="polite">
-            <p class="featured-kicker"><span class="featured-led" aria-hidden="true"></span> SAMPLE FEATURED ITEM</p>
-            <p class="featured-category" data-featured-category>Specials</p>
-            <h3 data-featured-name>The Toon Special</h3>
-            <p class="featured-description" data-featured-description></p>
-            <div class="featured-bottom">
-              <span class="featured-price" data-featured-price></span>
-              <button class="featured-detail-button" type="button" data-featured-details>Peek at the details <span aria-hidden="true">↗</span></button>
+
+          <div class="mn-board reveal" data-reveal="pop" data-featured-carousel role="region" aria-roledescription="carousel" aria-label="Featured sample menu items">
+            <span class="mn-board-bulbs" aria-hidden="true"></span>
+            <div class="mn-board-art art-theme-pink" data-featured-art aria-hidden="true">
+              <span class="mn-board-ring"></span>
+              <span class="mn-board-emoji" data-featured-illustration>🥤</span>
+              <img class="mn-board-image" data-featured-image alt="" hidden>
+              <span class="sticker mn-board-badge" data-featured-badge>MOCK SPECIAL</span>
+            </div>
+            <div class="mn-board-copy" aria-live="polite">
+              <p class="mn-board-kicker"><span class="mn-led" aria-hidden="true"></span> Sample featured item</p>
+              <p class="mn-board-category" data-featured-category>Specials</p>
+              <h3 data-featured-name>The Toon Special</h3>
+              <p class="mn-board-description" data-featured-description></p>
+              <div class="mn-board-bottom">
+                <span class="mn-price-tag" data-featured-price></span>
+                <button class="btn btn--pink btn--sm" type="button" data-featured-details>Peek at the details <span class="btn-icon" aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+            <div class="mn-board-controls">
+              <button type="button" class="mn-arrow" data-featured-prev aria-label="Previous featured item">◀</button>
+              <div class="mn-dots" data-featured-dots role="group" aria-label="Choose a featured sample item"></div>
+              <button type="button" class="mn-arrow" data-featured-next aria-label="Next featured item">▶</button>
             </div>
           </div>
-          <div class="featured-controls">
-            <button type="button" class="featured-arrow" data-featured-prev aria-label="Previous featured item">←</button>
-            <div class="featured-dots" data-featured-dots role="group" aria-label="Choose a featured sample item"></div>
-            <button type="button" class="featured-arrow" data-featured-next aria-label="Next featured item">→</button>
-          </div>
-        </div>
-        <p class="featured-count" data-featured-count aria-live="polite"></p>
-      </section>
-
-      <section class="menu-browse-section" id="menu-browse" aria-labelledby="browse-title">
-        <div class="browse-heading">
-          <div>
-            <p class="menu-eyebrow"><span aria-hidden="true">✦</span> WANDER THE COUNTER</p>
-            <h2 id="browse-title">Explore the menu</h2>
-          </div>
-          <p>These are playful placeholders, ready to be swapped for real menu data later.</p>
-        </div>
-
-        <nav class="category-nav" aria-label="Filter menu by category" data-category-nav></nav>
-
-        <div class="menu-toolbar">
-          <label class="menu-search">
-            <span class="visually-hidden">Search menu item names</span>
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <input type="search" data-menu-search placeholder="Find a little treat…" autocomplete="off">
-          </label>
-          <label class="menu-select-label">Price
-            <select data-price-filter aria-label="Filter by sample price">
-              <option value="all">Any sample price</option>
-              <option value="under-4">Under $4</option>
-              <option value="4-to-6">$4–$6</option>
-              <option value="over-6">Over $6</option>
-            </select>
-          </label>
-          <label class="menu-select-label">Sort by
-            <select data-menu-sort aria-label="Sort menu items">
-              <option value="featured">Featured order</option>
-              <option value="name-asc">Name: A to Z</option>
-              <option value="price-asc">Price: low to high</option>
-              <option value="price-desc">Price: high to low</option>
-            </select>
-          </label>
-          <button class="clear-filters-button" type="button" data-clear-filters>Clear filters</button>
-        </div>
-
-        <div class="menu-results-heading">
-          <p data-menu-result-count role="status" aria-live="polite"></p>
-          <span>All prices shown are sample placeholders.</span>
-        </div>
-
-        <div class="menu-item-grid" data-menu-grid aria-busy="true"></div>
-        <div class="menu-empty-state" data-menu-empty hidden>
-          <span aria-hidden="true">☕</span>
-          <h3>No treats on that shelf.</h3>
-          <p>Try a different search or category, or clear the filters to see every sample item.</p>
-          <button class="menu-primary-button" type="button" data-empty-clear>Show all items</button>
+          <p class="mn-featured-count" data-featured-count aria-live="polite"></p>
         </div>
       </section>
 
-      <section class="menu-note-section" aria-label="A note about this sample menu">
-        <span class="menu-note-sticker" aria-hidden="true">JUST<br>FOR FUN</span>
-        <p>This menu is a design preview, not an order page. There’s no cart, checkout, or real product availability here.</p>
-        <a href="../showTimes/showTimes.html">Need a cartoon break instead? Visit the guide <span aria-hidden="true">↗</span></a>
+      <!-- ============ BROWSE ============ -->
+      <section class="section mn-browse" id="menu-browse" aria-labelledby="browse-title">
+        <div class="wrap">
+          <div class="mn-browse-heading reveal">
+            <div class="mn-browse-title">
+              <p class="kicker kicker--sky"><span aria-hidden="true">✦</span> Wander the counter</p>
+              <h2 id="browse-title" class="toon-title toon-title--md">Explore the <span class="alt-lime">menu</span></h2>
+            </div>
+            <p>These are playful placeholders, ready to be swapped for real menu data later.</p>
+          </div>
+
+          <nav class="mn-categories" aria-label="Filter menu by category" data-category-nav></nav>
+
+          <div class="mn-toolbar">
+            <label class="mn-search">
+              <span class="visually-hidden">Search menu item names</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+              <input type="search" data-menu-search placeholder="Find a little treat…" autocomplete="off">
+            </label>
+            <label class="mn-select">Price
+              <select data-price-filter aria-label="Filter by sample price">
+                <option value="all">Any sample price</option>
+                <option value="under-4">Under $4</option>
+                <option value="4-to-6">$4–$6</option>
+                <option value="over-6">Over $6</option>
+              </select>
+            </label>
+            <label class="mn-select">Sort by
+              <select data-menu-sort aria-label="Sort menu items">
+                <option value="featured">Featured order</option>
+                <option value="name-asc">Name: A to Z</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+              </select>
+            </label>
+            <button class="btn btn--white btn--sm" type="button" data-clear-filters>Clear filters <span class="btn-icon" aria-hidden="true">↺</span></button>
+          </div>
+
+          <div class="mn-results">
+            <p data-menu-result-count role="status" aria-live="polite"></p>
+            <span>All prices shown are sample placeholders.</span>
+          </div>
+
+          <div class="mn-grid" data-menu-grid aria-busy="true"></div>
+          <div class="mn-empty" data-menu-empty hidden>
+            <span class="mn-empty-cup" aria-hidden="true">☕</span>
+            <h3>No treats on that shelf.</h3>
+            <p>Try a different search or category, or clear the filters to see every sample item.</p>
+            <button class="btn btn--pink" type="button" data-empty-clear>Show all items</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ NOTE ============ -->
+      <section class="section mn-note-section" aria-label="A note about this sample menu">
+        <div class="wrap mn-note reveal" data-reveal="pop">
+          <span class="sticker mn-note-sticker" aria-hidden="true">JUST<br>FOR FUN</span>
+          <p>This menu is a design preview, not an order page. There’s no cart, checkout, or real product availability here.</p>
+          <a class="btn btn--sky" href="../showTimes/showTimes.html">Need a cartoon break? Visit the guide <span class="btn-icon" aria-hidden="true">↗</span></a>
+          <toon-cuppy class="mn-note-cuppy" wave band="pink"></toon-cuppy>
+        </div>
       </section>
     </main>
 
-    <dialog class="menu-detail-dialog" data-menu-dialog aria-labelledby="detail-name">
-      <div class="detail-dialog-inner">
-        <button class="dialog-close" type="button" data-detail-close aria-label="Close item details">×</button>
-        <div class="detail-art art-theme-pink" data-detail-art aria-hidden="true">
-          <span class="detail-art-emoji" data-detail-illustration></span>
-          <img class="detail-image" data-detail-image alt="" hidden>
+    <dialog class="mn-dialog" data-menu-dialog aria-labelledby="detail-name">
+      <div class="mn-dialog-inner">
+        <button class="mn-dialog-close" type="button" data-detail-close aria-label="Close item details">×</button>
+        <div class="mn-dialog-art art-theme-pink" data-detail-art aria-hidden="true">
+          <span class="mn-dialog-emoji" data-detail-illustration></span>
+          <img class="mn-dialog-image" data-detail-image alt="" hidden>
         </div>
-        <div class="detail-copy">
-          <p class="menu-eyebrow"><span aria-hidden="true">✦</span> SAMPLE MENU ITEM</p>
-          <p class="detail-category" data-detail-category></p>
+        <div class="mn-dialog-copy">
+          <p class="kicker kicker--yellow"><span aria-hidden="true">✦</span> Sample menu item</p>
+          <p class="mn-dialog-category" data-detail-category></p>
           <h2 id="detail-name" data-detail-name></h2>
-          <p class="detail-description" data-detail-description></p>
-          <p class="detail-price" data-detail-price></p>
-          <div class="detail-data-note" data-detail-notes></div>
-          <p class="detail-disclaimer">Illustrative mock data only. This is not a real product or offer.</p>
+          <p class="mn-dialog-description" data-detail-description></p>
+          <p class="mn-price-tag mn-dialog-price" data-detail-price></p>
+          <div class="mn-dialog-notes" data-detail-notes></div>
+          <p class="mn-dialog-disclaimer">Illustrative mock data only. This is not a real product or offer.</p>
         </div>
       </div>
     </dialog>

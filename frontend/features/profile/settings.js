@@ -1,4 +1,5 @@
 import { api } from "../../shared/api.js";
+import { siteUrl } from "../../shared/paths.js";
 
 const intro = document.querySelector("[data-settings-intro]");
 const content = document.querySelector("[data-settings-content]");
@@ -13,7 +14,7 @@ function showFeedback(element, message, kind = "error") {
 function showLoginLink(message) {
   intro.replaceChildren(document.createTextNode(`${message} `));
   const link = document.createElement("a");
-  link.href = "/frontend/auth/login.html";
+  link.href = siteUrl("frontend/auth/login.html");
   link.textContent = "Log in";
   intro.append(link);
 }
@@ -68,7 +69,7 @@ passwordForm.addEventListener("submit", async (event) => {
         newPassword: passwordForm.elements.newPassword.value
       }
     });
-    window.location.assign("/frontend/auth/login.html");
+    window.location.assign(siteUrl("frontend/auth/login.html"));
   } catch (error) {
     showFeedback(feedback, error.message);
     submitButton.disabled = false;

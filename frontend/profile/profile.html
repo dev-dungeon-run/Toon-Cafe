@@ -3,78 +3,92 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#45c0f7">
     <meta name="description" content="Make your Toon Café member profile your own.">
     <title>My Profile | Toon Café</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Knewave&family=Roboto:wght@900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles/shared.css">
-    <link rel="stylesheet" href="/styles/auth.css">
-    <link rel="stylesheet" href="/styles/profile.css">
-    <script type="module" src="/frontend/shared/components/navigation.js"></script>
-    <script type="module" src="/frontend/features/profile/profile.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles/shared.css">
+    <link rel="stylesheet" href="../../styles/auth.css">
+    <link rel="stylesheet" href="../../styles/profile.css">
+    <script src="../shared/iris-boot.js"></script>
+    <script type="module" src="../shared/components/navigation.js"></script>
+    <script type="module" src="../shared/toon-fx.js"></script>
+    <script type="module" src="../features/profile/profile.js"></script>
   </head>
-  <body class="auth-page profile-page">
+  <body class="account-page profile-page">
     <a class="skip-link" href="#main">Skip to profile</a>
     <toon-navigation current="profile"></toon-navigation>
-    <main class="auth-main profile-main" id="main">
-      <section class="auth-card profile-card-shell" aria-labelledby="profile-title">
-        <p class="auth-kicker">YOUR LITTLE CORNER OF THE CAFÉ</p>
-        <h1 id="profile-title">My Toon Café</h1>
-        <p class="auth-intro" data-profile-intro>Loading your profile…</p>
+    <main class="ac-main pf-main" id="main">
+      <div class="ac-sky" aria-hidden="true">
+        <span class="cloud drift ac-cloud-1"></span>
+        <span class="cloud drift ac-cloud-2"></span>
+      </div>
 
-        <div class="profile-layout" data-profile-content hidden>
-          <aside class="profile-summary" aria-label="Profile preview">
-            <div class="profile-summary-avatar" data-profile-avatar aria-hidden="true">☕</div>
-            <p class="profile-member-label">TOON CAFÉ MEMBER</p>
-            <h2 data-profile-display-name>Cartoon Fan</h2>
-            <p class="profile-username" data-profile-username>@toonfan</p>
-            <p class="profile-bio" data-profile-bio>Add a little line about your toon life.</p>
-            <p class="profile-member-since">Member since <time data-member-since>Date unavailable</time></p>
+      <section class="pf-shell" aria-labelledby="profile-title">
+        <header class="pf-header reveal" data-reveal="drop">
+          <p class="kicker kicker--yellow">Your little corner of the café</p>
+          <h1 id="profile-title" class="toon-title toon-title--md">My Toon <span class="alt">Café</span></h1>
+          <p class="pf-intro" data-profile-intro>Loading your profile…</p>
+        </header>
 
-            <section class="profile-discoveries" aria-labelledby="my-toon-title">
+        <div class="pf-layout" data-profile-content hidden>
+          <aside class="pf-card" aria-label="Profile preview" data-tilt="8">
+            <div class="pf-card-top">
+              <span>TOON CAFÉ MEMBER</span>
+              <span aria-hidden="true">★ ★ ★</span>
+            </div>
+            <div class="pf-avatar-stage">
+              <div class="pf-avatar-sun sunburst spin-slow" aria-hidden="true"></div>
+              <div class="pf-avatar" data-profile-avatar aria-hidden="true">☕</div>
+            </div>
+            <h2 class="pf-name" data-profile-display-name>Cartoon Fan</h2>
+            <p class="pf-username" data-profile-username>@toonfan</p>
+            <p class="pf-bio" data-profile-bio>Add a little line about your toon life.</p>
+            <p class="pf-since">Member since <time data-member-since>Date unavailable</time></p>
+
+            <section class="pf-shelf" aria-labelledby="my-toon-title">
               <h3 id="my-toon-title">My Toon Café</h3>
-              <a class="profile-discovery-link" href="/frontend/showTimes/showTimes.html?view=favorites#schedule">
-                <span aria-hidden="true">♡</span> My Favorites
+              <a class="pf-shelf-item pf-shelf-link" href="../showTimes/showTimes.html?view=favorites#schedule">
+                <span aria-hidden="true">♥</span> My Favorites
               </a>
-              <span class="profile-discovery-placeholder" aria-disabled="true">
+              <span class="pf-shelf-item" aria-disabled="true">
                 <span aria-hidden="true">✦</span> Saved Stickers <small>Coming soon</small>
               </span>
-              <span class="profile-discovery-placeholder" aria-disabled="true">
+              <span class="pf-shelf-item" aria-disabled="true">
                 <span aria-hidden="true">◷</span> Recently Viewed <small>Coming soon</small>
               </span>
             </section>
           </aside>
 
-          <form class="profile-form profile-editor" data-profile-form>
-            <section class="profile-section" aria-labelledby="profile-details-title">
-              <p class="profile-section-kicker">MAKE IT YOURS</p>
-              <h2 id="profile-details-title">Profile details</h2>
-              <p class="profile-section-note">These are the personal details shown on your member profile.</p>
+          <form class="ac-panel pf-form" data-profile-form>
+            <p class="kicker kicker--pink">Make it yours</p>
+            <h2 id="profile-details-title" class="pf-section-title">Profile details</h2>
+            <p class="pf-note">These are the personal details shown on your member profile.</p>
 
-              <fieldset class="profile-avatar-fieldset">
-                <legend>Choose a cartoon avatar</legend>
-                <div class="profile-avatar-options" data-avatar-options></div>
-              </fieldset>
+            <fieldset class="pf-avatars">
+              <legend>Choose a cartoon avatar</legend>
+              <div class="pf-avatar-options" data-avatar-options></div>
+            </fieldset>
 
-              <label class="auth-field">Display name
-                <input name="displayName" autocomplete="name" minlength="2" maxlength="80" required>
-              </label>
-              <label class="auth-field">Username
-                <span class="profile-username-input">
-                  <span aria-hidden="true">@</span>
-                  <input name="username" autocomplete="username" minlength="3" maxlength="30"
-                    pattern="[A-Za-z0-9][A-Za-z0-9_]*" aria-describedby="username-hint" required>
-                </span>
-              </label>
-              <p class="auth-hint" id="username-hint">3–30 letters, numbers, or underscores. Usernames are unique.</p>
-              <label class="auth-field">Bio
-                <textarea name="bio" maxlength="160" rows="3" aria-describedby="bio-count"></textarea>
-              </label>
-              <p class="auth-hint" id="bio-count"><span data-bio-count>0</span>/160 characters</p>
-              <button class="auth-submit" type="submit">Save profile</button>
-              <p class="auth-feedback" data-profile-feedback role="status" aria-live="polite"></p>
-            </section>
+            <label class="field">Display name
+              <input name="displayName" autocomplete="name" minlength="2" maxlength="80" required>
+            </label>
+            <label class="field">Username
+              <span class="pf-username-input">
+                <span aria-hidden="true">@</span>
+                <input name="username" autocomplete="username" minlength="3" maxlength="30"
+                  pattern="[A-Za-z0-9][A-Za-z0-9_]*" aria-describedby="username-hint" required>
+              </span>
+            </label>
+            <p class="field-hint" id="username-hint">3–30 letters, numbers, or underscores. Usernames are unique.</p>
+            <label class="field">Bio
+              <textarea name="bio" maxlength="160" rows="3" aria-describedby="bio-count"></textarea>
+            </label>
+            <p class="field-hint" id="bio-count"><span data-bio-count>0</span>/160 characters</p>
+            <button class="btn btn--red btn--lg" type="submit" data-pow="SAVED!">Save profile <span class="btn-icon" aria-hidden="true">★</span></button>
+            <p class="feedback" data-profile-feedback role="status" aria-live="polite"></p>
           </form>
         </div>
       </section>

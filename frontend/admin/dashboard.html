@@ -3,114 +3,129 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1d1238">
     <meta name="description" content="Administrator tools for Toon Café programs, schedules, and user accounts.">
     <title>Admin Dashboard | Toon Café</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Knewave&family=Roboto:wght@900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles/shared.css">
-    <link rel="stylesheet" href="/styles/auth.css">
-    <link rel="stylesheet" href="/styles/admin.css">
-    <script type="module" src="/frontend/shared/components/navigation.js"></script>
-    <script type="module" src="/frontend/features/admin/dashboard.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles/shared.css">
+    <link rel="stylesheet" href="../../styles/auth.css">
+    <link rel="stylesheet" href="../../styles/admin.css">
+    <script src="../shared/iris-boot.js"></script>
+    <script type="module" src="../shared/components/navigation.js"></script>
+    <script type="module" src="../shared/toon-fx.js"></script>
+    <script type="module" src="../features/admin/dashboard.js"></script>
   </head>
-  <body class="auth-page admin-page">
+  <body class="account-page admin-page">
+    <a class="skip-link" href="#main">Skip to dashboard</a>
     <toon-navigation current="admin"></toon-navigation>
-    <main class="admin-main">
-      <header class="admin-heading">
-        <p class="auth-kicker">BACKSTAGE CONTROL ROOM</p>
-        <h1>Admin dashboard</h1>
-        <p>Manage programs, verified airings, and account access.</p>
+    <main class="ad-main" id="main">
+      <header class="ad-header">
+        <div class="wrap ad-header-inner">
+          <div class="ad-header-copy">
+            <p class="kicker kicker--lime"><span class="ad-rec" aria-hidden="true"></span> Backstage control room</p>
+            <h1 class="toon-title toon-title--md">Admin <span class="alt">dashboard</span></h1>
+            <p class="lede">Manage programs, verified airings, and account access.</p>
+          </div>
+          <div class="ad-monitors" aria-hidden="true">
+            <span class="ad-monitor"><span class="color-bars"></span></span>
+            <span class="ad-monitor ad-monitor-small"><b>ON AIR</b></span>
+          </div>
+        </div>
       </header>
-      <p class="admin-feedback" data-admin-feedback role="status" aria-live="polite"></p>
 
-      <section class="admin-section" aria-labelledby="programs-title">
-        <div class="admin-section-heading">
-          <div>
-            <p class="auth-kicker">THE LINEUP</p>
-            <h2 id="programs-title">Shows &amp; movies</h2>
-          </div>
-          <button class="portal-button" type="button" data-new-program>New program</button>
-        </div>
-        <form class="admin-form admin-form-grid" data-program-form hidden>
-          <input name="id" type="hidden">
-          <label class="auth-field">Type
-            <select name="type" required>
-              <option value="show">Show</option>
-              <option value="movie">Movie</option>
-            </select>
-          </label>
-          <label class="auth-field">Title
-            <input name="title" maxlength="160" required>
-          </label>
-          <label class="auth-field admin-wide">Description
-            <textarea name="description" maxlength="10000"></textarea>
-          </label>
-          <label class="auth-field">Genres (comma-separated)
-            <input name="genres" maxlength="500">
-          </label>
-          <label class="auth-field">Poster path
-            <input name="imageUrl" placeholder="/images/..." maxlength="512">
-          </label>
-          <div class="admin-form-actions admin-wide">
-            <button class="portal-button" type="submit">Save program</button>
-            <button class="admin-secondary" type="button" data-cancel-program>Cancel</button>
-          </div>
-        </form>
-        <div class="admin-table-wrap">
-          <table class="admin-table">
-            <thead><tr><th>Title</th><th>Type</th><th>Genres</th><th>Actions</th></tr></thead>
-            <tbody data-program-rows></tbody>
-          </table>
-        </div>
-      </section>
+      <div class="wrap ad-body">
+        <p class="feedback ad-feedback" data-admin-feedback role="status" aria-live="polite"></p>
 
-      <section class="admin-section" aria-labelledby="schedules-title">
-        <div class="admin-section-heading">
-          <div>
-            <p class="auth-kicker">VERIFIED AIR TIMES ONLY</p>
-            <h2 id="schedules-title">Airing schedules</h2>
+        <section class="admin-section ad-section ad-section-programs" aria-labelledby="programs-title">
+          <div class="ad-section-heading">
+            <div>
+              <p class="kicker kicker--yellow">The lineup</p>
+              <h2 id="programs-title">Shows &amp; movies</h2>
+            </div>
+            <button class="btn btn--yellow btn--sm" type="button" data-new-program>New program <span class="btn-icon" aria-hidden="true">+</span></button>
           </div>
-          <button class="portal-button" type="button" data-new-schedule>New airing</button>
-        </div>
-        <form class="admin-form admin-form-grid" data-schedule-form hidden>
-          <input name="id" type="hidden">
-          <label class="auth-field admin-wide">Program
-            <select name="programId" required></select>
-          </label>
-          <label class="auth-field">Starts at
-            <input name="startsAt" type="datetime-local" required>
-          </label>
-          <label class="auth-field">Ends at
-            <input name="endsAt" type="datetime-local" required>
-          </label>
-          <div class="admin-form-actions admin-wide">
-            <button class="portal-button" type="submit">Save airing</button>
-            <button class="admin-secondary" type="button" data-cancel-schedule>Cancel</button>
+          <form class="ad-form" data-program-form hidden>
+            <input name="id" type="hidden">
+            <label class="field">Type
+              <select name="type" required>
+                <option value="show">Show</option>
+                <option value="movie">Movie</option>
+              </select>
+            </label>
+            <label class="field">Title
+              <input name="title" maxlength="160" required>
+            </label>
+            <label class="field ad-wide">Description
+              <textarea name="description" maxlength="10000"></textarea>
+            </label>
+            <label class="field">Genres (comma-separated)
+              <input name="genres" maxlength="500">
+            </label>
+            <label class="field">Poster path
+              <input name="imageUrl" placeholder="/images/..." maxlength="512">
+            </label>
+            <div class="ad-form-actions ad-wide">
+              <button class="btn btn--red btn--sm" type="submit">Save program</button>
+              <button class="btn btn--white btn--sm" type="button" data-cancel-program>Cancel</button>
+            </div>
+          </form>
+          <div class="ad-table-wrap">
+            <table class="ad-table">
+              <thead><tr><th scope="col">Title</th><th scope="col">Type</th><th scope="col">Genres</th><th scope="col">Actions</th></tr></thead>
+              <tbody data-program-rows></tbody>
+            </table>
           </div>
-        </form>
-        <div class="admin-table-wrap">
-          <table class="admin-table">
-            <thead><tr><th>Program</th><th>Starts</th><th>Ends</th><th>Actions</th></tr></thead>
-            <tbody data-schedule-rows></tbody>
-          </table>
-        </div>
-      </section>
+        </section>
 
-      <section class="admin-section" aria-labelledby="users-title">
-        <div class="admin-section-heading">
-          <div>
-            <p class="auth-kicker">ACCOUNT ACCESS</p>
-            <h2 id="users-title">Users</h2>
+        <section class="admin-section ad-section ad-section-schedules" aria-labelledby="schedules-title">
+          <div class="ad-section-heading">
+            <div>
+              <p class="kicker kicker--sky">Verified air times only</p>
+              <h2 id="schedules-title">Airing schedules</h2>
+            </div>
+            <button class="btn btn--sky btn--sm" type="button" data-new-schedule>New airing <span class="btn-icon" aria-hidden="true">+</span></button>
           </div>
-        </div>
-        <div class="admin-table-wrap">
-          <table class="admin-table">
-            <thead><tr><th>Account</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
-            <tbody data-user-rows></tbody>
-          </table>
-        </div>
-      </section>
+          <form class="ad-form" data-schedule-form hidden>
+            <input name="id" type="hidden">
+            <label class="field ad-wide">Program
+              <select name="programId" required></select>
+            </label>
+            <label class="field">Starts at
+              <input name="startsAt" type="datetime-local" required>
+            </label>
+            <label class="field">Ends at
+              <input name="endsAt" type="datetime-local" required>
+            </label>
+            <div class="ad-form-actions ad-wide">
+              <button class="btn btn--red btn--sm" type="submit">Save airing</button>
+              <button class="btn btn--white btn--sm" type="button" data-cancel-schedule>Cancel</button>
+            </div>
+          </form>
+          <div class="ad-table-wrap">
+            <table class="ad-table">
+              <thead><tr><th scope="col">Program</th><th scope="col">Starts</th><th scope="col">Ends</th><th scope="col">Actions</th></tr></thead>
+              <tbody data-schedule-rows></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-section ad-section ad-section-users" aria-labelledby="users-title">
+          <div class="ad-section-heading">
+            <div>
+              <p class="kicker kicker--pink">Account access</p>
+              <h2 id="users-title">Users</h2>
+            </div>
+          </div>
+          <div class="ad-table-wrap">
+            <table class="ad-table">
+              <thead><tr><th scope="col">Account</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+              <tbody data-user-rows></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
     </main>
     <toon-footer></toon-footer>
   </body>

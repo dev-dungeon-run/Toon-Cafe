@@ -1,33 +1,37 @@
-import { api } from "../api.js";
+import { api, isApiUnavailable } from "../api.js";
 import { AVATAR_OPTIONS } from "../avatar-options.js";
+import { sitePath, siteUrl } from "../paths.js";
+import "./mascot.js";
 
+// Links are written relative to the site root and resolved with siteUrl(), so they
+// work from the Express server and from a GitHub Pages project folder.
 const NAV_ITEMS = [
-  { id: "home", label: "Home", href: "/frontend/home/home.html" },
-  { id: "showtimes", label: "Showtimes", href: "/frontend/showTimes/showTimes.html" },
-  { id: "about", label: "About Us", href: "/index.html" },
-  { id: "menu", label: "Menu", href: "/frontend/menu/menu.html" },
-  { id: "sticker-shop", label: "Sticker Shop", status: "Coming soon" },
-  { id: "favorites", label: "Favorites", href: "/frontend/showTimes/showTimes.html?view=favorites#schedule" }
+  { id: "home", label: "Home", channel: "01", href: "frontend/home/home.html" },
+  { id: "showtimes", label: "Showtimes", channel: "02", href: "frontend/showTimes/showTimes.html" },
+  { id: "menu", label: "Menu", channel: "03", href: "frontend/menu/menu.html" },
+  { id: "about", label: "About Us", channel: "04", href: "./" },
+  { id: "favorites", label: "Favorites", channel: "05", href: "frontend/showTimes/showTimes.html?view=favorites#schedule" },
+  { id: "sticker-shop", label: "Sticker Shop", channel: "06", status: "Soon" }
 ];
 
 const ACCOUNT_GROUPS = [
   {
     label: "Account",
     items: [
-      { id: "profile", label: "My Profile", href: "/frontend/profile/profile.html", icon: "profile" },
+      { id: "profile", label: "My Profile", href: "frontend/profile/profile.html", icon: "profile" },
       { id: "favorites", label: "My Favorites", href: NAV_ITEMS.find((item) => item.id === "favorites").href, icon: "favorites" },
       { label: "Notifications", status: "Coming soon", icon: "notifications" },
-      { id: "settings", label: "Settings", href: "/frontend/profile/settings.html", icon: "settings" }
+      { id: "settings", label: "Settings", href: "frontend/profile/settings.html", icon: "settings" }
     ]
   },
   {
     label: "Explore",
-    items: [{ id: "about", label: "About Us", href: "/index.html", icon: "about" }]
+    items: [{ id: "about", label: "About Us", href: "./", icon: "about" }]
   },
   {
     label: "Administration",
     adminOnly: true,
-    items: [{ id: "admin", label: "Admin Dashboard", href: "/frontend/admin/dashboard.html", icon: "admin" }]
+    items: [{ id: "admin", label: "Admin Dashboard", href: "frontend/admin/dashboard.html", icon: "admin" }]
   },
   {
     label: "Account action",
@@ -39,13 +43,13 @@ const GUEST_GROUPS = [
   {
     label: "Account",
     items: [
-      { label: "Log In", href: "/frontend/auth/login.html", icon: "login", prominent: true },
-      { label: "Create Account", href: "/frontend/auth/register.html", icon: "register", prominent: true }
+      { label: "Log In", href: "frontend/auth/login.html", icon: "login", prominent: true },
+      { label: "Create Account", href: "frontend/auth/register.html", icon: "register", prominent: true }
     ]
   },
   {
     label: "Explore",
-    items: [{ id: "about", label: "About Us", href: "/index.html", icon: "about" }]
+    items: [{ id: "about", label: "About Us", href: "./", icon: "about" }]
   }
 ];
 
@@ -70,36 +74,57 @@ function getCurrentPage(element) {
   const declaredPage = element.getAttribute("current");
   if (declaredPage) return declaredPage;
 
-  const path = window.location.pathname.toLowerCase();
-  if (path.includes("/frontend/home/")) return "home";
-  if (path.includes("/frontend/showtimes/")) return "showtimes";
-  if (path.includes("/frontend/menu/")) return "menu";
-  if (path.includes("/frontend/profile/settings.html")) return "settings";
-  if (path.includes("/frontend/profile/")) return "profile";
-  if (path.includes("/frontend/admin/")) return "admin";
-  if (path === "/" || path.endsWith("/index.html")) return "about";
+  const path = sitePath();
+  if (path.startsWith("frontend/home/")) return "home";
+  if (path.startsWith("frontend/showtimes/")) return "showtimes";
+  if (path.startsWith("frontend/menu/")) return "menu";
+  if (path.startsWith("frontend/profile/settings.html")) return "settings";
+  if (path.startsWith("frontend/profile/")) return "profile";
+  if (path.startsWith("frontend/admin/")) return "admin";
+  if (path === "" || path === "index.html") return "about";
   return "";
 }
+
+const BRAND_TV = `
+  <svg class="shared-brand-tv" viewBox="0 0 60 56" aria-hidden="true" focusable="false">
+    <path class="tv-line" d="M23 13 14 3M37 13l9-10"/>
+    <circle class="tv-knob tv-line" cx="14" cy="4" r="3"/>
+    <circle class="tv-knob tv-line" cx="46" cy="4" r="3"/>
+    <rect class="tv-body tv-line" x="3" y="13" width="54" height="37" rx="10"/>
+    <rect class="tv-screen tv-line" x="9" y="19" width="33" height="25" rx="6"/>
+    <circle class="tv-fill-ink" cx="20" cy="29" r="2.4"/>
+    <circle class="tv-fill-ink" cx="31" cy="29" r="2.4"/>
+    <path class="tv-line" d="M19 35q6.5 5 13 0"/>
+    <circle class="tv-knob tv-line" cx="49.5" cy="25" r="3.4"/>
+    <circle class="tv-white tv-line" cx="49.5" cy="37" r="3.4"/>
+    <path class="tv-line" d="m14 50-3 5M46 50l3 5"/>
+  </svg>`;
 
 function createBrandLink() {
   const brand = document.createElement("a");
   brand.className = "shared-brand";
-  brand.href = "/frontend/home/home.html";
+  brand.href = siteUrl("frontend/home/home.html");
   brand.setAttribute("aria-label", "Toon Café home");
-
-  const screen = document.createElement("span");
-  screen.className = "shared-brand-screen";
-  screen.setAttribute("aria-hidden", "true");
-  screen.textContent = "▰";
+  brand.insertAdjacentHTML("afterbegin", BRAND_TV);
 
   const name = document.createElement("span");
-  name.append("TOON ");
+  name.className = "shared-brand-word";
+  name.setAttribute("aria-hidden", "true");
+  name.append("TOON");
   const cafe = document.createElement("b");
   cafe.textContent = "CAFÉ";
   name.append(cafe);
 
-  brand.append(screen, name);
+  brand.append(name);
   return brand;
+}
+
+function createChannel(item) {
+  const channel = document.createElement("span");
+  channel.className = "shared-channel";
+  channel.setAttribute("aria-hidden", "true");
+  channel.textContent = item.channel;
+  return channel;
 }
 
 function createAccountGroup(group, currentPage, onLogout) {
@@ -138,7 +163,7 @@ function createAccountGroup(group, currentPage, onLogout) {
     } else {
       const link = document.createElement("a");
       link.className = `shared-account-item${item.prominent ? " is-prominent" : ""}`;
-      link.href = item.href;
+      link.href = siteUrl(item.href);
       link.append(createAccountLabel(item));
       if (item.id) link.dataset.page = item.id;
       if (item.id === currentPage) link.setAttribute("aria-current", "page");
@@ -218,7 +243,8 @@ class ToonNavigation extends HTMLElement {
           ${brandMarkup}
           <button class="shared-menu-toggle" type="button" aria-expanded="false"
             aria-controls="${id}-panel" aria-label="Open navigation">
-            <span></span><span></span><span></span>
+            <span class="shared-menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="shared-menu-label" aria-hidden="true">Channels</span>
           </button>
           <div class="shared-nav-panel" id="${id}-panel">
             <div class="shared-nav-links" data-primary-links></div>
@@ -324,9 +350,9 @@ class ToonNavigation extends HTMLElement {
     for (const item of NAV_ITEMS) {
       if (item.href) {
         const link = document.createElement("a");
-        link.href = item.href;
+        link.href = siteUrl(item.href);
         link.dataset.page = item.id;
-        link.textContent = item.label;
+        link.append(createChannel(item), document.createTextNode(item.label));
         if (item.id === currentPage) link.setAttribute("aria-current", "page");
         container.append(link);
         continue;
@@ -335,8 +361,8 @@ class ToonNavigation extends HTMLElement {
       const placeholder = document.createElement("span");
       placeholder.className = "shared-nav-placeholder";
       placeholder.setAttribute("aria-disabled", "true");
-      placeholder.setAttribute("aria-label", `${item.label}, ${item.status}`);
-      placeholder.append(document.createTextNode(`${item.label} `));
+      placeholder.setAttribute("aria-label", `${item.label}, coming soon`);
+      placeholder.append(createChannel(item), document.createTextNode(`${item.label} `));
       const status = document.createElement("small");
       status.textContent = item.status;
       placeholder.append(status);
@@ -385,6 +411,13 @@ class ToonNavigation extends HTMLElement {
       this.renderAccountMenu(user, currentPage);
     } catch (error) {
       if (!this.isConnected) return;
+      if (isApiUnavailable(error)) {
+        // Static hosting (e.g. GitHub Pages) has no account server: show the guest menu.
+        this.accountUser = null;
+        this.renderAccountMenu(null, currentPage);
+        this.querySelector("[data-account-caption]").textContent = "Accounts are offline on this preview. Come back when the café server is open!";
+        return;
+      }
       status.hidden = false;
       status.textContent = "Account status is unavailable. Please try again later.";
       this.querySelector("[data-account-caption]").textContent = "Account options could not be loaded.";
@@ -401,7 +434,7 @@ class ToonNavigation extends HTMLElement {
     button.disabled = true;
     try {
       await api("auth/logout", { method: "POST" });
-      window.location.assign("/frontend/home/home.html");
+      window.location.assign(siteUrl("frontend/home/home.html"));
     } catch (error) {
       status.hidden = false;
       status.textContent = error.message;
@@ -414,18 +447,31 @@ class ToonFooter extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
       <footer class="shared-footer">
-        <div class="shared-footer-brand"></div>
-        <p>Cartoon comfort, one channel at a time.</p>
-        <nav aria-label="Footer navigation"></nav>
+        <div class="shared-footer-inner">
+          <div>
+            <div class="shared-footer-brand"></div>
+            <p class="shared-footer-tagline">Cartoon comfort, one channel at a time. A make-believe café for coffee sippers and cartoon lovers.</p>
+            <p class="shared-footer-sign">Stay tooned!</p>
+          </div>
+          <nav class="shared-footer-nav" aria-label="Footer navigation">
+            <h2>Change the channel</h2>
+            <ul></ul>
+          </nav>
+          <toon-cuppy class="shared-footer-mascot" wave band="sky"></toon-cuppy>
+        </div>
+        <div class="shared-footer-bars color-bars" aria-hidden="true"></div>
+        <p class="shared-footer-legal">Toon Café is a fan-made, make-believe café. Shows and characters belong to their creators.</p>
       </footer>`;
 
     this.querySelector(".shared-footer-brand").append(createBrandLink());
-    const footerNavigation = this.querySelector("nav");
+    const footerNavigation = this.querySelector(".shared-footer-nav ul");
     for (const item of NAV_ITEMS.filter((link) => link.href)) {
+      const listItem = document.createElement("li");
       const link = document.createElement("a");
-      link.href = item.href;
+      link.href = siteUrl(item.href);
       link.textContent = item.label;
-      footerNavigation.append(link);
+      listItem.append(link);
+      footerNavigation.append(listItem);
     }
   }
 }

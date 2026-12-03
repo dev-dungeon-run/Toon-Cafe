@@ -1,5 +1,6 @@
 import { api } from "../../shared/api.js";
 import { AVATAR_OPTIONS } from "../../shared/avatar-options.js";
+import { siteUrl } from "../../shared/paths.js";
 
 const intro = document.querySelector("[data-profile-intro]");
 const content = document.querySelector("[data-profile-content]");
@@ -16,7 +17,7 @@ function showFeedback(element, message, kind = "error") {
 function showLoginLink(message) {
   intro.replaceChildren(document.createTextNode(`${message} `));
   const link = document.createElement("a");
-  link.href = "/frontend/auth/login.html";
+  link.href = siteUrl("frontend/auth/login.html");
   link.textContent = "Log in";
   intro.append(link);
 }

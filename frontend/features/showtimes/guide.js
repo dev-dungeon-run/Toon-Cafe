@@ -1,4 +1,17 @@
-import { api } from "../../shared/api.js";
+import { api, isApiUnavailable } from "../../shared/api.js";
+import { assetUrl, siteUrl } from "../../shared/paths.js";
+
+// The program catalog from database/seeds/001_programs.sql, used only when the
+// API is unreachable (for example on GitHub Pages) so the featured posters still
+// work. It deliberately carries no airing times.
+const OFFLINE_CATALOG = [
+  ["0f7608db-c3e5-4e1f-b2f6-39817600a001", "show", "Adventure Time", "images/showTimesImg/airingShows/AdventureTime2.jpg"],
+  ["0f7608db-c3e5-4e1f-b2f6-39817600a002", "show", "Amazing World of Gumball", "images/showTimesImg/theaterRoomShowsCarousel/AmazingWorldOfGumball.jpg"],
+  ["0f7608db-c3e5-4e1f-b2f6-39817600a003", "show", "Regular Show", "images/showTimesImg/fanFavoritsCarasoul/regularShow.jpg"],
+  ["0f7608db-c3e5-4e1f-b2f6-39817600a004", "movie", "Big Hero 6", "images/showTimesImg/theaterRoomMoviesCarousel/BigHero6.jpg"],
+  ["0f7608db-c3e5-4e1f-b2f6-39817600a005", "movie", "Incredibles 2", "images/showTimesImg/theaterRoomMoviesCarousel/Incedibles2.jpg"],
+  ["0f7608db-c3e5-4e1f-b2f6-39817600a006", "movie", "The Iron Giant", "images/showTimesImg/theaterRoomMoviesCarousel/TheIronGiant.jpg"]
+].map(([id, type, title, imageUrl]) => ({ id, type, title, imageUrl, description: "", genres: [], schedules: [] }));
 
 const query = new URLSearchParams(window.location.search);
 const favoritesView = query.get("view") === "favorites";
@@ -33,6 +46,7 @@ let favoritePrograms = [];
 let currentUser = null;
 let favoritesUnavailable = false;
 let programById = new Map();
+let guideOffline = false;
 
 function showGuideMessage(message) {
   if (!guideMessage) return;
@@ -119,16 +133,17 @@ function createAirings(events) {
   return list;
 }
 
-function createProgramCard(program, events) {
+function createProgramCard(program, events, index) {
   const card = document.createElement("article");
-  card.className = "program-card";
+  card.className = `program-card${program.type === "movie" ? " is-movie" : ""}`;
+  card.style.setProperty("--card-index", String(index));
 
   const art = document.createElement("div");
   art.className = "program-art";
 
   if (program.imageUrl) {
     const image = document.createElement("img");
-    image.src = program.imageUrl;
+    image.src = assetUrl(program.imageUrl);
     image.alt = `${program.title} poster`;
     image.loading = "lazy";
     art.append(image);
@@ -237,7 +252,7 @@ function renderSchedule() {
     if (events.length || favoritesView) results.push({ program, events });
   });
 
-  scheduleGrid.replaceChildren(...results.map(({ program, events }) => createProgramCard(program, events)));
+  scheduleGrid.replaceChildren(...results.map(({ program, events }, index) => createProgramCard(program, events, index)));
   scheduleGrid.setAttribute("aria-busy", "false");
   emptyState.hidden = results.length > 0;
   updateFavoriteButtons();
@@ -251,10 +266,17 @@ function renderSchedule() {
   }
 
   if (results.length) return;
-  if (favoritesView && !currentUser) {
+  if (guideOffline) {
+    emptyTitle.textContent = "The guide is off the air right now.";
+    emptyMessage.textContent = favoritesView
+      ? "Saved favorites live on the Toon Café server, which isn't connected on this preview."
+      : "Live listings come from the Toon Café server, which isn't connected on this preview. The featured picks above still work!";
+    emptyBrowse.href = "#favorites";
+    emptyBrowse.textContent = "Browse featured picks";
+  } else if (favoritesView && !currentUser) {
     emptyTitle.textContent = "Sign in to see your favorites.";
     emptyMessage.textContent = "Favorites belong to your account and are available after you log in.";
-    emptyBrowse.href = "/frontend/auth/login.html";
+    emptyBrowse.href = siteUrl("frontend/auth/login.html");
     emptyBrowse.textContent = "Log in";
   } else if (favoritesView && favoritesUnavailable) {
     emptyTitle.textContent = "Your favorites couldn't be loaded.";
@@ -285,7 +307,7 @@ function selectFeatured(programId) {
 
   featureImage.classList.add("is-changing");
   featureImage.hidden = !program.imageUrl;
-  if (program.imageUrl) featureImage.src = program.imageUrl;
+  if (program.imageUrl) featureImage.src = assetUrl(program.imageUrl);
   featureImage.alt = `${program.title} poster artwork`;
   featureTitle.textContent = program.title;
   featureType.textContent = program.type === "movie" ? "THEATER PICK · MOVIE" : "FAN FAVORITE · SHOW";
@@ -309,7 +331,7 @@ function configureFeaturedTitles() {
     tab.setAttribute("aria-label", `Show ${program.title}`);
     const image = tab.querySelector("img");
     if (image && program.imageUrl) {
-      image.src = program.imageUrl;
+      image.src = assetUrl(program.imageUrl);
       image.alt = "";
     }
   });
@@ -319,6 +341,10 @@ function configureFeaturedTitles() {
 }
 
 async function toggleFavorite(programId) {
+  if (guideOffline) {
+    showGuideMessage("Saving favorites needs the Toon Café server, which isn't connected on this preview.");
+    return;
+  }
   if (!currentUser) {
     showGuideMessage("Log in to save favorites to your account.");
     return;
@@ -423,17 +449,25 @@ async function initializeGuide() {
     programs = result.programs;
     programById = new Map(programs.map((program) => [program.id, program]));
   } catch (error) {
-    programs = [];
-    programById = new Map();
-    showGuideMessage(`Could not load the program guide: ${error.message}`);
+    if (isApiUnavailable(error)) {
+      guideOffline = true;
+      programs = OFFLINE_CATALOG;
+      showGuideMessage("You're watching the offline preview: posters are here, but live listings and favorites need the Toon Café server.");
+    } else {
+      programs = [];
+      showGuideMessage(`Could not load the program guide: ${error.message}`);
+    }
+    programById = new Map(programs.map((program) => [program.id, program]));
   }
 
-  try {
-    const result = await api("auth/me");
-    currentUser = result.user;
-  } catch (error) {
-    currentUser = null;
-    showGuideMessage(`Account information is unavailable: ${error.message}`);
+  if (!guideOffline) {
+    try {
+      const result = await api("auth/me");
+      currentUser = result.user;
+    } catch (error) {
+      currentUser = null;
+      showGuideMessage(`Account information is unavailable: ${error.message}`);
+    }
   }
 
   if (currentUser) {
@@ -450,28 +484,13 @@ async function initializeGuide() {
   if (favoritesView) {
     const navigation = document.querySelector("toon-navigation");
     navigation?.setAttribute("current", "favorites");
+    document.querySelector("[data-standard-title]")?.setAttribute("hidden", "");
+    document.querySelector("[data-favorites-title]")?.removeAttribute("hidden");
   }
 
   configureFeaturedTitles();
   updateFilterButtons();
   renderSchedule();
-}
-
-const revealItems = document.querySelectorAll(".reveal");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-if ("IntersectionObserver" in window && !reduceMotion && revealItems.length > 0) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.documentElement.classList.add("reveal-enabled");
-  revealItems.forEach((item) => revealObserver.observe(item));
 }
 
 initializeGuide();

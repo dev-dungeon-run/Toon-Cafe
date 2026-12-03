@@ -1,4 +1,8 @@
+import { siteUrl } from "./paths.js";
+
 let csrfToken;
+
+const OFFLINE_MESSAGE = "The Toon Café server isn't connected right now, so account and guide features are resting.";
 
 export class ApiError extends Error {
   constructor(status, code, message, details) {
@@ -14,7 +18,13 @@ async function readResponse(response) {
   if (response.status === 204) return null;
 
   const text = await response.text();
-  const payload = text ? JSON.parse(text) : null;
+  let payload = null;
+  try {
+    payload = text ? JSON.parse(text) : null;
+  } catch {
+    // A static host (such as GitHub Pages) answers API paths with an HTML page.
+    throw new ApiError(response.status, "API_UNAVAILABLE", OFFLINE_MESSAGE);
+  }
   if (!response.ok) {
     throw new ApiError(
       response.status,
@@ -26,8 +36,24 @@ async function readResponse(response) {
   return payload;
 }
 
+function apiUrl(path) {
+  return siteUrl(`api/${String(path).replace(/^\/+/, "")}`);
+}
+
+async function request(url, init) {
+  try {
+    return await fetch(url, init);
+  } catch {
+    throw new ApiError(0, "API_UNAVAILABLE", OFFLINE_MESSAGE);
+  }
+}
+
+export function isApiUnavailable(error) {
+  return error instanceof ApiError && (error.code === "API_UNAVAILABLE" || (error.status === 404 && error.code === "REQUEST_FAILED"));
+}
+
 async function getCsrfToken() {
-  const response = await fetch("/api/auth/csrf", {
+  const response = await request(apiUrl("auth/csrf"), {
     credentials: "same-origin",
     headers: { Accept: "application/json" },
     cache: "no-store"
@@ -41,7 +67,7 @@ export async function api(path, options = {}) {
   const headers = new Headers(options.headers || {});
   headers.set("Accept", "application/json");
 
-  const request = {
+  const init = {
     method,
     headers,
     credentials: "same-origin",
@@ -50,7 +76,7 @@ export async function api(path, options = {}) {
 
   if (options.body !== undefined) {
     headers.set("Content-Type", "application/json");
-    request.body = JSON.stringify(options.body);
+    init.body = JSON.stringify(options.body);
   }
 
   if (!["GET", "HEAD", "OPTIONS"].includes(method)) {
@@ -58,7 +84,7 @@ export async function api(path, options = {}) {
     headers.set("X-CSRF-Token", csrfToken);
   }
 
-  const response = await fetch(`/api/${path.replace(/^\/+/, "")}`, request);
+  const response = await request(apiUrl(path), init);
   const payload = await readResponse(response);
 
   if (path === "auth/login" || path === "auth/register" || path === "auth/logout" || path === "auth/password") {

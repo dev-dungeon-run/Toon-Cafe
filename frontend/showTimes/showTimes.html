@@ -1,207 +1,244 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#11101b">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ff4336">
   <meta name="description" content="Browse Toon Café's cartoon showtimes, filter the guide, and save your favorite programs.">
   <title>Showtimes — Toon Café</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Knewave&family=Roboto:wght@900&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../styles/shared.css">
   <link rel="stylesheet" href="../../styles/showTimes/guide.css">
-  <script type="module" src="/frontend/shared/components/navigation.js"></script>
-  <script type="module" src="/frontend/features/showtimes/guide.js"></script>
+  <script src="../shared/iris-boot.js"></script>
+  <script type="module" src="../shared/components/navigation.js"></script>
+  <script type="module" src="../shared/toon-fx.js"></script>
+  <script type="module" src="../features/showtimes/guide.js"></script>
 </head>
 
-<body>
+<body class="showtimes-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <toon-navigation current="showtimes"></toon-navigation>
 
   <main id="main">
-    <section class="guide-hero" aria-labelledby="hero-title">
-      <div class="hero-scene" aria-hidden="true"></div>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-content page-wrap">
-        <div class="hero-copy reveal">
-          <p class="on-air-tag"><span class="signal-dot" aria-hidden="true"></span> THE TOON CAFÉ PROGRAM GUIDE</p>
-          <h1 id="hero-title">What's on<br><span>your channel?</span></h1>
-          <p>Find a familiar favorite, choose a show or movie, and scan the guide for the listings we have on file.</p>
-          <a class="hero-cta" href="#schedule">Browse today's guide <span aria-hidden="true">↓</span></a>
-          <p class="hero-note"><span aria-hidden="true">✦</span> Curated cartoons, campfire glow, zero channel surfing required.</p>
+    <!-- ============ HERO: on air ============ -->
+    <section class="st-hero" aria-labelledby="hero-title">
+      <div class="st-hero-rays" aria-hidden="true"></div>
+      <div class="wrap st-hero-grid">
+        <div class="st-hero-copy">
+          <p class="kicker kicker--white reveal" data-reveal="drop"><span class="st-onair" aria-hidden="true">ON AIR</span> The Toon Café program guide</p>
+          <h1 id="hero-title" class="toon-title st-title reveal" data-reveal="pop">
+            <span class="word">What's on</span>
+            <span class="word alt-sky">your channel?</span>
+          </h1>
+          <p class="lede reveal">Find a familiar favorite, choose a show or movie, and scan the guide for the listings we have on file.</p>
+          <div class="st-hero-actions reveal">
+            <a class="btn btn--yellow btn--lg" href="#schedule" data-pow>Browse today's guide <span class="btn-icon" aria-hidden="true">↓</span></a>
+            <a class="btn btn--white" href="#favorites">Fan favorites <span class="btn-icon" aria-hidden="true">★</span></a>
+          </div>
+          <p class="st-hero-note reveal"><span aria-hidden="true">✦</span> Curated cartoons, popcorn glow, zero channel surfing required.</p>
         </div>
-        <div class="hero-feature reveal">
-          <span class="feature-halo" aria-hidden="true"></span>
-          <figure class="hero-feature-card">
-            <img class="feature-image" src="../../images/showTimesImg/fanFavoritsCarasoul/AdventureTimeFF.jpg"
-              alt="Adventure Time fan-favorite artwork">
-            <figcaption>
-              <span>FAN FAVORITE</span>
-              <strong>Adventure Time</strong>
-            </figcaption>
+
+        <div class="st-hero-art reveal" data-reveal="spin">
+          <figure class="st-hero-tv" data-tilt="10">
+            <span class="st-hero-tv-antenna" aria-hidden="true"></span>
+            <div class="st-hero-tv-screen">
+              <img src="../../images/showTimesImg/fanFavoritsCarasoul/AdventureTimeFF.jpg" alt="Adventure Time fan-favorite artwork">
+            </div>
+            <figcaption><span>FAN FAVORITE</span><strong>Adventure Time</strong></figcaption>
           </figure>
-          <span class="hero-sticker">FIND<br>YOUR<br>FAVE</span>
-          <span class="hero-spark hero-spark-one" aria-hidden="true">✦</span>
-          <span class="hero-spark hero-spark-two" aria-hidden="true">✳</span>
+          <div class="burst-outlined st-hero-burst wobble" aria-hidden="true"><span class="burst-fill"></span><span>FIND<br>YOUR<br>FAVE!</span></div>
+          <toon-cuppy class="st-hero-cuppy float" band="yellow"></toon-cuppy>
+          <span class="st-popcorn wobble" aria-hidden="true">🍿</span>
         </div>
       </div>
-      <a class="hero-scroll" href="#favorites"><span aria-hidden="true">↓</span> FAN FAVORITES</a>
     </section>
 
-    <section class="favorites-section section-pad" id="favorites" aria-labelledby="favorites-title">
-      <div class="page-wrap">
-        <div class="section-heading reveal">
-          <p class="section-kicker"><span aria-hidden="true">✦</span> THE REWATCH CLUB</p>
-          <h2 id="favorites-title">A few familiar <span>faces.</span></h2>
-          <p>Choose a poster to spotlight it. Save any pick to your Favorites and find it here next time.</p>
+    <div class="marquee marquee--tilt" aria-hidden="true">
+      <div class="marquee-track">
+        <span>NOW SHOWING <b>✦</b> SHOWS &amp; MOVIES <b>✦</b> SAVE YOUR FAVES <b>✦</b> GRAB THE POPCORN <b>✦</b></span>
+        <span>NOW SHOWING <b>✦</b> SHOWS &amp; MOVIES <b>✦</b> SAVE YOUR FAVES <b>✦</b> GRAB THE POPCORN <b>✦</b></span>
+      </div>
+    </div>
+
+    <!-- ============ THEATER: featured player ============ -->
+    <section class="section st-theater" id="favorites" aria-labelledby="favorites-title">
+      <span class="st-curtain st-curtain-left" aria-hidden="true"></span>
+      <span class="st-curtain st-curtain-right" aria-hidden="true"></span>
+      <div class="wrap st-theater-inner">
+        <div class="st-heading reveal">
+          <p class="kicker kicker--pink"><span aria-hidden="true">✦</span> The rewatch club</p>
+          <h2 id="favorites-title" class="toon-title toon-title--md">A few familiar <span class="alt">faces.</span></h2>
+          <p class="lede">Choose a ticket to spotlight it. Save any pick to your Favorites and find it here next time.</p>
         </div>
 
-        <div class="featured-player reveal">
-          <div class="featured-screen">
+        <div class="st-player reveal" data-reveal="pop">
+          <div class="st-marquee-lights" aria-hidden="true"></div>
+          <div class="st-screen">
             <img src="../../images/showTimesImg/fanFavoritsCarasoul/AdventureTimeFF.jpg"
               alt="Adventure Time fan-favorite artwork" data-feature-image>
-            <div class="screen-overlay">
-              <span class="screen-category" data-feature-type>FAN FAVORITE · SHOW</span>
+            <div class="st-screen-overlay">
+              <span class="st-screen-category" data-feature-type>FAN FAVORITE · SHOW</span>
               <h3 data-feature-title>Adventure Time</h3>
-              <button class="save-button feature-save" type="button" data-feature-save data-favorite-toggle="adventure-time"
-                aria-pressed="false" aria-label="Save Adventure Time to favorites">
+              <button class="st-save" type="button" data-feature-save data-favorite-toggle="0f7608db-c3e5-4e1f-b2f6-39817600a001"
+                aria-pressed="false" aria-label="Save Adventure Time to favorites" data-pow="♥">
                 <span class="favorite-symbol" aria-hidden="true">♡</span><span class="favorite-text">Save favorite</span>
               </button>
             </div>
-            <span class="screen-glint" aria-hidden="true"></span>
           </div>
-          <div class="featured-controls">
-            <button type="button" class="featured-arrow" data-feature-prev aria-label="Previous featured title">←</button>
-            <div class="feature-poster-list" role="group" aria-label="Choose a featured title">
-              <button type="button" class="feature-poster is-active" data-feature
-                data-id="0f7608db-c3e5-4e1f-b2f6-39817600a001" aria-pressed="true" aria-label="Show Adventure Time">
-                <img src="../../images/showTimesImg/fanFavoritsCarasoul/AdventureTimeFF.jpg" alt="">
-              </button>
-              <button type="button" class="feature-poster" data-feature
-                data-id="0f7608db-c3e5-4e1f-b2f6-39817600a002" aria-pressed="false" aria-label="Show Amazing World of Gumball">
-                <img src="../../images/showTimesImg/fanFavoritsCarasoul/AmazingWorldOfGumball.jpg" alt="">
-              </button>
-              <button type="button" class="feature-poster" data-feature
-                data-id="0f7608db-c3e5-4e1f-b2f6-39817600a003" aria-pressed="false" aria-label="Show Regular Show">
-                <img src="../../images/showTimesImg/fanFavoritsCarasoul/regularShow.jpg" alt="">
-              </button>
-              <button type="button" class="feature-poster movie-poster" data-feature
-                data-id="0f7608db-c3e5-4e1f-b2f6-39817600a004" aria-pressed="false" aria-label="Show Big Hero 6">
-                <img src="../../images/showTimesImg/theaterRoomMoviesCarousel/BigHero6.jpg" alt="">
-              </button>
-              <button type="button" class="feature-poster movie-poster" data-feature
-                data-id="0f7608db-c3e5-4e1f-b2f6-39817600a005" aria-pressed="false" aria-label="Show Incredibles 2">
-                <img src="../../images/showTimesImg/theaterRoomMoviesCarousel/Incedibles2.jpg" alt="">
-              </button>
-              <button type="button" class="feature-poster movie-poster" data-feature
-                data-id="0f7608db-c3e5-4e1f-b2f6-39817600a006" aria-pressed="false" aria-label="Show The Iron Giant">
-                <img src="../../images/showTimesImg/theaterRoomMoviesCarousel/TheIronGiant.jpg" alt="">
-              </button>
-            </div>
-            <button type="button" class="featured-arrow" data-feature-next aria-label="Next featured title">→</button>
-          </div>
-          <p class="featured-hint"><span aria-hidden="true">✳</span> Series favorites &amp; movie-night picks from the guide</p>
         </div>
+
+        <div class="st-ticket-row">
+          <button type="button" class="st-arrow" data-feature-prev aria-label="Previous featured title">◀</button>
+          <div class="st-tickets" role="group" aria-label="Choose a featured title">
+            <button type="button" class="st-ticket is-active" data-feature
+              data-id="0f7608db-c3e5-4e1f-b2f6-39817600a001" aria-pressed="true" aria-label="Show Adventure Time">
+              <img src="../../images/showTimesImg/fanFavoritsCarasoul/AdventureTimeFF.jpg" alt="">
+              <span class="st-ticket-stub" aria-hidden="true">SHOW</span>
+            </button>
+            <button type="button" class="st-ticket" data-feature
+              data-id="0f7608db-c3e5-4e1f-b2f6-39817600a002" aria-pressed="false" aria-label="Show Amazing World of Gumball">
+              <img src="../../images/showTimesImg/fanFavoritsCarasoul/AmazingWorldOfGumball.jpg" alt="">
+              <span class="st-ticket-stub" aria-hidden="true">SHOW</span>
+            </button>
+            <button type="button" class="st-ticket" data-feature
+              data-id="0f7608db-c3e5-4e1f-b2f6-39817600a003" aria-pressed="false" aria-label="Show Regular Show">
+              <img src="../../images/showTimesImg/fanFavoritsCarasoul/regularShow.jpg" alt="">
+              <span class="st-ticket-stub" aria-hidden="true">SHOW</span>
+            </button>
+            <button type="button" class="st-ticket is-movie" data-feature
+              data-id="0f7608db-c3e5-4e1f-b2f6-39817600a004" aria-pressed="false" aria-label="Show Big Hero 6">
+              <img src="../../images/showTimesImg/theaterRoomMoviesCarousel/BigHero6.jpg" alt="">
+              <span class="st-ticket-stub" aria-hidden="true">MOVIE</span>
+            </button>
+            <button type="button" class="st-ticket is-movie" data-feature
+              data-id="0f7608db-c3e5-4e1f-b2f6-39817600a005" aria-pressed="false" aria-label="Show Incredibles 2">
+              <img src="../../images/showTimesImg/theaterRoomMoviesCarousel/Incedibles2.jpg" alt="">
+              <span class="st-ticket-stub" aria-hidden="true">MOVIE</span>
+            </button>
+            <button type="button" class="st-ticket is-movie" data-feature
+              data-id="0f7608db-c3e5-4e1f-b2f6-39817600a006" aria-pressed="false" aria-label="Show The Iron Giant">
+              <img src="../../images/showTimesImg/theaterRoomMoviesCarousel/TheIronGiant.jpg" alt="">
+              <span class="st-ticket-stub" aria-hidden="true">MOVIE</span>
+            </button>
+          </div>
+          <button type="button" class="st-arrow" data-feature-next aria-label="Next featured title">▶</button>
+        </div>
+        <p class="st-hint"><span aria-hidden="true">✳</span> Series favorites &amp; movie-night picks from the guide</p>
       </div>
     </section>
 
-    <section class="schedule-section section-pad" id="schedule" aria-labelledby="schedule-title">
-      <div class="page-wrap">
-        <div class="schedule-heading reveal">
-          <div>
-            <p class="section-kicker"><span aria-hidden="true">▰</span> THE PROGRAM GRID</p>
-            <h2 id="schedule-title">
-              <span data-standard-title>Find your <span>next watch.</span></span>
-              <span data-favorites-title hidden>Your saved <span>favorites.</span></span>
+    <!-- ============ GUIDE GRID ============ -->
+    <section class="section st-schedule" id="schedule" aria-labelledby="schedule-title">
+      <div class="wrap">
+        <div class="st-schedule-heading reveal">
+          <div class="st-schedule-title">
+            <p class="kicker kicker--sky"><span aria-hidden="true">▰</span> The program grid</p>
+            <h2 id="schedule-title" class="toon-title toon-title--md">
+              <span data-standard-title>Find your <span class="alt">next watch.</span></span>
+              <span data-favorites-title hidden>Your saved <span class="alt">favorites.</span></span>
             </h2>
-            <p class="schedule-disclaimer">Listings and times shown here come from the guide's existing schedule. No live broadcast feed is connected.</p>
+            <p class="st-disclaimer">Listings and times shown here come from the guide's existing schedule. No live broadcast feed is connected.</p>
           </div>
-          <a class="favorites-shortcut" href="showTimes.html?view=favorites#schedule">
-            <span aria-hidden="true">♡</span> My favorites <span class="favorite-count" data-favorite-count>0</span>
+          <a class="st-fav-shortcut" href="showTimes.html?view=favorites#schedule">
+            <span class="st-fav-heart" aria-hidden="true">♥</span>
+            <span>My favorites</span>
+            <span class="st-fav-count" data-favorite-count>0</span>
           </a>
         </div>
 
-        <div class="filter-panel reveal" aria-label="Filter program listings">
-          <div class="filter-topline">
-            <div class="filter-group type-filter">
-              <span class="filter-label" id="type-label">Content</span>
-              <div class="segmented-control" role="group" aria-labelledby="type-label">
-                <button type="button" data-type-filter="all" aria-pressed="true">All</button>
-                <button type="button" data-type-filter="show" aria-pressed="false">Shows</button>
-                <button type="button" data-type-filter="movie" aria-pressed="false">Movies</button>
+        <div class="st-controls reveal" role="region" aria-label="Filter program listings">
+          <div class="st-controls-top">
+            <div class="st-group">
+              <span class="st-label" id="type-label">Content</span>
+              <div class="st-toggle-row st-toggle-row-big" role="group" aria-labelledby="type-label">
+                <button type="button" class="st-toggle" data-type-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="st-toggle" data-type-filter="show" aria-pressed="false">Shows</button>
+                <button type="button" class="st-toggle" data-type-filter="movie" aria-pressed="false">Movies</button>
               </div>
             </div>
-            <label class="search-control">
+            <label class="st-search">
               <span class="visually-hidden">Search titles</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
               <input type="search" data-search placeholder="Search the guide…" autocomplete="off">
             </label>
           </div>
 
-          <div class="filter-bottomline">
-            <div class="filter-group">
-              <span class="filter-label" id="date-label">Date</span>
-              <div class="filter-options" role="group" aria-labelledby="date-label">
-                <button type="button" data-date-filter="today" aria-pressed="false">Today</button>
-                <button type="button" data-date-filter="tomorrow" aria-pressed="false">Tomorrow</button>
-                <button type="button" data-date-filter="all" aria-pressed="true">Any date</button>
+          <div class="st-controls-bottom">
+            <div class="st-group">
+              <span class="st-label" id="date-label">Date</span>
+              <div class="st-toggle-row" role="group" aria-labelledby="date-label">
+                <button type="button" class="st-toggle" data-date-filter="today" aria-pressed="false">Today</button>
+                <button type="button" class="st-toggle" data-date-filter="tomorrow" aria-pressed="false">Tomorrow</button>
+                <button type="button" class="st-toggle" data-date-filter="all" aria-pressed="true">Any date</button>
+                <label class="st-date">
+                  <span>Pick a date</span>
+                  <input type="date" data-date-picker aria-label="Choose a specific date">
+                </label>
               </div>
-              <label class="date-picker">
-                <span>Pick a date</span>
-                <input type="date" data-date-picker aria-label="Choose a specific date">
-              </label>
             </div>
-            <div class="filter-group time-filter">
-              <span class="filter-label" id="time-label">Time of day</span>
-              <div class="filter-options" role="group" aria-labelledby="time-label">
-                <button type="button" data-time-filter="all" aria-pressed="true">All</button>
-                <button type="button" data-time-filter="morning" aria-pressed="false">Morning</button>
-                <button type="button" data-time-filter="afternoon" aria-pressed="false">Afternoon</button>
-                <button type="button" data-time-filter="evening" aria-pressed="false">Evening</button>
-                <button type="button" data-time-filter="night" aria-pressed="false">Night</button>
+            <div class="st-group">
+              <span class="st-label" id="time-label">Time of day</span>
+              <div class="st-toggle-row" role="group" aria-labelledby="time-label">
+                <button type="button" class="st-toggle" data-time-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="st-toggle" data-time-filter="morning" aria-pressed="false"><span aria-hidden="true">☀</span> Morning</button>
+                <button type="button" class="st-toggle" data-time-filter="afternoon" aria-pressed="false"><span aria-hidden="true">☼</span> Afternoon</button>
+                <button type="button" class="st-toggle" data-time-filter="evening" aria-pressed="false"><span aria-hidden="true">☾</span> Evening</button>
+                <button type="button" class="st-toggle" data-time-filter="night" aria-pressed="false"><span aria-hidden="true">✦</span> Night</button>
               </div>
             </div>
           </div>
 
-          <div class="filter-footer">
-            <p class="filter-status" data-filter-status role="status" aria-live="polite"></p>
-            <button class="clear-filters" type="button" data-clear-filters>Clear filters <span aria-hidden="true">↺</span></button>
+          <div class="st-controls-footer">
+            <p class="st-status" data-filter-status role="status" aria-live="polite"></p>
+            <button class="btn btn--white btn--sm" type="button" data-clear-filters>Clear filters <span class="btn-icon" aria-hidden="true">↺</span></button>
           </div>
         </div>
-        <p class="storage-notice" data-guide-message role="status" hidden></p>
 
-        <div class="schedule-grid" data-schedule-grid aria-live="polite" aria-busy="false"></div>
-        <div class="empty-state" data-empty-state hidden>
-          <span class="empty-tv" aria-hidden="true">▣</span>
+        <p class="st-notice" data-guide-message role="status" hidden></p>
+
+        <div class="st-grid" data-schedule-grid aria-live="polite" aria-busy="false">
+          <div class="standby" data-standby>
+            <div class="standby-screen"><div class="color-bars"></div><span>PLEASE STAND BY</span></div>
+            <p>Tuning in the guide…</p>
+          </div>
+        </div>
+
+        <div class="st-empty" data-empty-state hidden>
+          <div class="standby-screen" aria-hidden="true"><div class="color-bars"></div><span>NO SIGNAL</span></div>
           <h3 data-empty-title>No listings match those filters.</h3>
           <p data-empty-message>Try another time, date, or title.</p>
-          <a class="empty-browse" data-empty-browse href="#favorites">Browse featured picks</a>
-          <button type="button" class="button button-pink" data-empty-reset>Clear filters</button>
+          <div class="st-empty-actions">
+            <a class="btn btn--white btn--sm" data-empty-browse href="#favorites">Browse featured picks</a>
+            <button type="button" class="btn btn--pink btn--sm" data-empty-reset>Clear filters</button>
+          </div>
         </div>
 
-        <div class="guide-note">
-          <span class="note-icon" aria-hidden="true">i</span>
-          <p>The existing guide only provides showtime details for Adventure Time and Amazing World of Gumball. Movie posters are featured above, but no movie airing times are listed.</p>
-        </div>
+        <aside class="st-note reveal" data-reveal="pop">
+          <span class="st-note-pin" aria-hidden="true"></span>
+          <p><strong>Heads up!</strong> The existing guide only provides showtime details for Adventure Time and Amazing World of Gumball. Movie posters are featured above, but no movie airing times are listed.</p>
+        </aside>
       </div>
     </section>
 
-    <section class="closing-section">
-      <div class="page-wrap closing-inner reveal">
-        <div>
-          <p class="section-kicker"><span aria-hidden="true">✦</span> MAKE IT A CARTOON NIGHT</p>
-          <h2>Your seat in the<br><span>tooniverse is saved.</span></h2>
+    <!-- ============ CLOSING ============ -->
+    <section class="section st-closing">
+      <div class="wrap st-closing-inner reveal" data-reveal="pop">
+        <div class="st-ticket-big" aria-hidden="true">
+          <span>ADMIT ONE</span>
+          <strong>TOON<br>CAFÉ</strong>
+          <small>SEAT ★ 01</small>
         </div>
-        <a class="button button-outline" href="../home/home.html">Back to home <span aria-hidden="true">↗</span></a>
+        <div class="st-closing-copy">
+          <p class="kicker kicker--yellow"><span aria-hidden="true">✦</span> Make it a cartoon night</p>
+          <h2 class="toon-title toon-title--md">Your seat in the <span class="alt-white">tooniverse is saved.</span></h2>
+          <a class="btn btn--white" href="../home/home.html">Back to home <span class="btn-icon" aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
   </main>
 
   <toon-footer></toon-footer>
 </body>
-
 </html>

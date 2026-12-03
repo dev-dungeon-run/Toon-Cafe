@@ -1,4 +1,5 @@
 import { api } from "../../shared/api.js";
+import { siteUrl } from "../../shared/paths.js";
 
 const form = document.querySelector("[data-register-form]");
 const feedback = document.querySelector("[data-feedback]");
@@ -21,7 +22,7 @@ form?.addEventListener("submit", async (event) => {
         password: formData.get("password")
       }
     });
-    window.location.assign("/frontend/home/home.html");
+    window.location.assign(siteUrl("frontend/home/home.html"));
   } catch (error) {
     feedback.textContent = error.message;
     submitButton.disabled = false;
