@@ -1,9 +1,9 @@
 /* ==========================================================================
-   About — "Episode 01: The Pilot"
+   About — "Episode 01: The Pilot" (night TV-guide look)
    ========================================================================== */
 
 .toon-about toon-footer {
-  --footer-top: var(--pink);
+  --footer-top: var(--tg-black);
 }
 
 .ab-heading {
@@ -21,28 +21,14 @@
   margin-inline: auto;
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero (café street at night) ---------- */
 
 .ab-hero {
-  position: relative;
-  overflow: hidden;
-  padding: calc(var(--header-h) + clamp(36px, 6vw, 70px)) 0 clamp(90px, 10vw, 130px);
-  background-color: var(--sky);
-  background-image: var(--halftone-light);
-  background-size: 16px 16px;
+  padding: calc(var(--tg-nav-h) + clamp(36px, 6vw, 70px)) 0 clamp(90px, 10vw, 130px);
 }
-
-.ab-cloud {
-  z-index: 0;
-}
-
-.ab-cloud-1 { top: 22%; left: 3%; }
-.ab-cloud-2 { bottom: 16%; left: 40%; scale: 0.7; animation-duration: 20s; }
-.ab-cloud-3 { top: 14%; right: 6%; scale: 0.85; animation-duration: 13s; }
 
 .ab-hero-grid {
   position: relative;
-  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: center;
@@ -62,7 +48,7 @@
 
 .ab-title-small {
   width: fit-content;
-  color: var(--white);
+  color: var(--tg-lilac);
   font-size: clamp(1.6rem, 3vw, 2.3rem);
   -webkit-text-stroke: 0.14em var(--ink);
   paint-order: stroke fill;
@@ -103,20 +89,15 @@
 }
 
 .ab-tagline {
-  position: relative;
   padding: 12px 20px;
-  border: var(--line) solid var(--ink);
   border-radius: 20px;
-  background: var(--white);
-  box-shadow: var(--shadow);
+  background: var(--tg-card);
+  box-shadow: var(--tg-card-shadow);
+  color: var(--tg-glow);
   font-family: var(--font-display);
   font-size: clamp(1.15rem, 2vw, 1.45rem);
   line-height: 1.2;
   rotate: -1.5deg;
-}
-
-.ab-intro {
-  font-weight: 600;
 }
 
 .ab-actions {
@@ -127,8 +108,9 @@
 }
 
 .ab-note {
+  color: var(--tg-lilac);
   font-family: var(--font-label);
-  font-size: 0.8rem;
+  font-size: 0.76rem;
 }
 
 .ab-hero-art {
@@ -142,9 +124,9 @@
   position: absolute;
   width: min(560px, 118%);
   aspect-ratio: 1;
-  border: var(--line) solid var(--ink);
-  --sun-a: #ffe57a;
-  --sun-b: var(--yellow);
+  --sun-a: rgba(205, 178, 255, 0.16);
+  --sun-b: rgba(205, 178, 255, 0.04);
+  mask: radial-gradient(circle, #000 45%, transparent 70%);
 }
 
 .ab-tv {
@@ -153,30 +135,27 @@
   width: min(430px, 84%);
   margin: 0;
   padding: 20px 20px 58px;
-  border: 5px solid var(--ink);
   border-radius: 36px;
-  background: var(--red);
+  background: var(--tg-night);
   background-image: var(--halftone-light);
-  background-size: 9px 9px;
-  box-shadow: var(--shadow-lg);
+  background-size: 10px 10px;
+  box-shadow: 0 0 0 4px #000, 0 0 0 8px rgba(205, 178, 255, 0.5), 0 26px 60px rgba(0, 0, 0, 0.55);
 }
 
 .ab-tv-antenna {
   position: absolute;
   bottom: 100%;
   left: 50%;
-  width: 0;
-  height: 0;
 }
 
 .ab-tv-antenna::before,
 .ab-tv-antenna::after {
   position: absolute;
-  bottom: -2px;
+  bottom: 2px;
   width: 6px;
   height: 70px;
   border-radius: 6px;
-  background: var(--ink);
+  background: var(--tg-lilac);
   content: "";
   transform-origin: bottom center;
 }
@@ -187,9 +166,9 @@
 .ab-tv-screen {
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border: var(--line) solid var(--ink);
+  border: 4px solid #000;
   border-radius: 26px;
-  background: var(--ink);
+  background: #000;
 }
 
 .ab-tv-screen img {
@@ -205,18 +184,18 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--white);
+  color: var(--tg-lilac);
   font-family: var(--font-label);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   text-transform: uppercase;
 }
 
 .ab-led {
   width: 12px;
   height: 12px;
-  border: 2px solid var(--ink);
   border-radius: 50%;
-  background: var(--lime);
+  background: var(--red);
+  box-shadow: 0 0 10px var(--red);
   animation: toon-pulse 1.2s ease-in-out infinite;
 }
 
@@ -231,13 +210,13 @@
 .ab-tv-knobs i {
   width: 26px;
   height: 26px;
-  border: var(--line-thin) solid var(--ink);
+  border: 3px solid #000;
   border-radius: 50%;
-  background: var(--yellow);
+  background: var(--tg-glow);
 }
 
 .ab-tv-knobs i + i {
-  background: var(--white);
+  background: var(--tg-lilac);
 }
 
 .ab-hero-mug {
@@ -246,7 +225,7 @@
   bottom: 0;
   left: -4%;
   width: 36%;
-  filter: drop-shadow(6px 7px 0 var(--ink));
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
   rotate: -10deg;
 }
 
@@ -254,7 +233,7 @@
   position: absolute;
   z-index: 2;
   width: 76px;
-  filter: drop-shadow(4px 4px 0 var(--ink));
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.6));
 }
 
 .ab-bean-1 { top: 4%; left: 6%; }
@@ -266,34 +245,34 @@
   top: 2%;
   right: 0;
   width: 148px;
-  --burst-color: var(--pink);
+  --burst-color: var(--tg-glow);
+  color: var(--ink);
   font-size: 1.25rem;
 }
 
 .ab-spark-1 { top: 30%; right: -2%; }
 .ab-spark-2 { bottom: 4%; left: 42%; font-size: 1.8rem; animation-delay: -1s; }
 
-/* ---------- Origin: comic page ---------- */
+/* ---------- Origin: comic panels ---------- */
 
 .ab-origin {
-  background: var(--paper);
+  background: var(--tg-deep);
 }
 
 .ab-comic {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
   grid-template-rows: auto auto;
-  gap: 22px;
+  gap: 24px;
 }
 
 .ab-panel {
   position: relative;
   margin: 0;
   padding: clamp(22px, 3vw, 34px);
-  border: 5px solid var(--ink);
-  border-radius: 8px;
-  background: var(--white);
-  box-shadow: var(--shadow);
+  border-radius: 26px;
+  background: var(--tg-card);
+  box-shadow: var(--tg-card-shadow);
 }
 
 .ab-panel-art {
@@ -301,28 +280,30 @@
   grid-row: span 2;
   min-height: 420px;
   place-items: center;
-  background-color: var(--yellow);
-  background-image: var(--halftone);
-  background-size: 10px 10px;
+  background:
+    radial-gradient(circle at 50% 55%, rgba(255, 211, 107, 0.22), transparent 60%),
+    var(--tg-night);
   rotate: -1.2deg;
 }
 
 .ab-panel-art img {
   width: min(78%, 330px);
-  filter: drop-shadow(7px 7px 0 var(--ink));
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.55));
   animation: toon-float 5s ease-in-out infinite;
 }
 
 .ab-caption-box {
   position: absolute;
-  top: -5px;
-  left: -5px;
+  top: 14px;
+  left: 14px;
   max-width: 75%;
-  padding: 10px 14px;
-  border: var(--line) solid var(--ink);
-  background: var(--white);
+  padding: 6px 12px;
+  border: 2px solid #000;
+  border-radius: 10px;
+  background: var(--tg-lilac);
+  color: var(--ink);
   font-family: var(--font-label);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   line-height: 1.3;
 }
 
@@ -340,12 +321,11 @@
   width: 108px;
   aspect-ratio: 1;
   place-items: center;
-  border: var(--line) dashed var(--red);
+  border: 3px dashed var(--tg-glow);
   border-radius: 50%;
-  background: rgba(255, 253, 247, 0.85);
-  color: var(--red);
+  color: var(--tg-glow);
   font-family: var(--font-label);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   line-height: 1.1;
   text-align: center;
   rotate: 14deg;
@@ -357,23 +337,22 @@
 
 .ab-panel-number {
   margin-bottom: 12px;
-  color: var(--pink);
+  color: var(--tg-lilac);
   font-family: var(--font-label);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
 }
 
 .ab-story {
-  font-size: clamp(1.08rem, 1.5vw, 1.26rem);
-  line-height: 1.65;
+  color: var(--tg-text-soft);
+  font-size: clamp(1.08rem, 1.5vw, 1.24rem);
+  line-height: 1.7;
 }
 
 .ab-panel-sign {
   display: flex;
   align-items: center;
   gap: 22px;
-  background-color: var(--pink);
-  background-image: var(--halftone-light);
-  background-size: 10px 10px;
+  background: linear-gradient(135deg, rgba(205, 178, 255, 0.22), rgba(14, 11, 18, 0.9));
   rotate: -0.6deg;
 }
 
@@ -398,14 +377,7 @@
   transform: translateY(-50%) rotate(45deg);
 }
 
-/* ---------- Rooms ---------- */
-
-.ab-rooms {
-  border-block: var(--line) solid var(--ink);
-  background-color: var(--yellow);
-  background-image: var(--halftone);
-  background-size: 12px 12px;
-}
+/* ---------- Rooms (doodle wall) ---------- */
 
 .ab-room-grid {
   display: grid;
@@ -419,18 +391,32 @@
 .ab-room:nth-child(4) { grid-column: span 7; rotate: 1deg; margin-top: -20px; }
 
 .ab-room-card {
+  --room: var(--tg-lilac);
   position: relative;
   height: 100%;
-  padding: 22px 22px 26px;
-  border: var(--line) solid var(--ink);
-  border-radius: var(--radius);
-  background: var(--white);
-  box-shadow: var(--shadow-lg);
+  padding: 18px 18px 24px;
+  border-radius: 28px;
+  background: var(--tg-card);
+  box-shadow: var(--tg-card-shadow);
+}
+
+.ab-room-cafe .ab-room-card { --room: var(--tg-pink); }
+.ab-room-theater .ab-room-card { --room: var(--tg-lilac); }
+.ab-room-shop .ab-room-card { --room: var(--tg-mint); }
+.ab-room-computer .ab-room-card { --room: var(--tg-peach); }
+
+.ab-room-card:hover {
+  box-shadow: 0 0 0 3px var(--room), 0 22px 50px rgba(0, 0, 0, 0.55);
 }
 
 .ab-room-card h3 {
   margin: 4px 0 10px;
   font-size: clamp(1.8rem, 3vw, 2.4rem);
+  text-shadow: 0.05em 0.06em 0 var(--ink);
+}
+
+.ab-room-card > p:not(.ab-room-tag) {
+  color: var(--tg-text-soft);
 }
 
 .ab-room-num {
@@ -439,6 +425,8 @@
   top: -30px;
   right: -16px;
   width: 82px;
+  background: var(--room);
+  color: var(--ink);
   font-size: 1.6rem;
   rotate: 12deg;
   transition: rotate 400ms var(--bounce);
@@ -448,20 +436,14 @@
   rotate: 192deg;
 }
 
-.ab-room-cafe .ab-room-num { background: var(--pink); }
-.ab-room-theater .ab-room-num { background: var(--sky); }
-.ab-room-shop .ab-room-num { background: var(--lime); }
-.ab-room-computer .ab-room-num { background: var(--orange); }
-
 .ab-room-art {
   position: relative;
   display: grid;
   height: 220px;
   overflow: hidden;
   place-items: center;
-  border: var(--line) solid var(--ink);
-  border-radius: 14px;
-  background: var(--paper-deep);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--room) 30%, var(--tg-night));
 }
 
 .ab-room-art img {
@@ -475,17 +457,11 @@
   scale: 1.08;
 }
 
-.ab-room-cafe .ab-room-art {
-  background: var(--pink);
-  background-image: var(--halftone-light);
-  background-size: 10px 10px;
-}
-
 .ab-room-cafe .ab-room-art img {
   width: 58%;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(5px 5px 0 var(--ink));
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.5));
 }
 
 .ab-room-doodle {
@@ -500,13 +476,13 @@
   position: absolute;
   top: 12px;
   left: 12px;
-  padding: 5px 10px;
-  border: var(--line-thin) solid var(--ink);
+  padding: 4px 10px;
+  border: 2px solid #000;
   border-radius: 8px;
   background: var(--red);
   color: var(--white);
   font-family: var(--font-label);
-  font-size: 0.7rem;
+  font-size: 0.66rem;
   animation: ab-blink 1.4s steps(2) infinite;
 }
 
@@ -518,16 +494,13 @@
   position: absolute;
   right: 18px;
   bottom: 18px;
-  background: var(--yellow);
+  background: var(--tg-glow);
+  color: var(--ink);
   font-size: 0.7rem;
 }
 
 .ab-monitor {
   align-content: center;
-  gap: 0;
-  background: var(--lime);
-  background-image: var(--halftone);
-  background-size: 10px 10px;
 }
 
 .ab-monitor-screen {
@@ -537,25 +510,24 @@
   place-items: center;
   align-content: center;
   gap: 4px;
-  border: 7px solid var(--ink);
+  border: 7px solid #000;
   border-radius: 16px;
-  background: var(--sky);
-  color: var(--ink);
+  background: var(--tg-night);
+  box-shadow: 0 0 24px rgba(255, 178, 107, 0.35);
   text-align: center;
 }
 
 .ab-monitor-screen span {
-  color: var(--yellow);
+  color: var(--tg-glow);
   font-size: 2.2rem;
   line-height: 1;
-  -webkit-text-stroke: 2px var(--ink);
-  paint-order: stroke fill;
 }
 
 .ab-monitor-screen small {
   max-width: 13ch;
+  color: var(--tg-peach);
   font-family: var(--font-label);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   line-height: 1.15;
 }
 
@@ -563,28 +535,24 @@
   width: 90px;
   height: 22px;
   margin: 0 auto;
-  border: var(--line) solid var(--ink);
-  border-top: 0;
   border-radius: 0 0 12px 12px;
-  background: var(--white);
+  background: #000;
 }
 
 .ab-room-tag {
   margin-top: 18px;
-  color: var(--purple);
+  color: var(--room);
   font-family: var(--font-label);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
 }
 
 .ab-room-scribble {
   display: inline-block;
   margin-top: 12px;
-  color: var(--pink);
+  color: var(--room);
   font-family: var(--font-display);
   font-size: 1.2rem;
-  -webkit-text-stroke: 1.5px var(--ink);
-  paint-order: stroke fill;
   rotate: -3deg;
 }
 
@@ -592,14 +560,12 @@
   margin-top: 12px;
 }
 
-/* ---------- Vibe: big TV ---------- */
+/* ---------- Vibe: a big TV ---------- */
 
 .ab-vibe {
-  overflow: hidden;
-  background-color: var(--ink);
-  background-image: var(--halftone-light);
-  background-size: 14px 14px;
-  color: var(--white);
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(255, 178, 107, 0.12), transparent 55%),
+    var(--tg-black);
 }
 
 .ab-vibe-grid {
@@ -612,10 +578,9 @@
 .ab-vibe-tv {
   margin: 0;
   padding: 22px 22px 60px;
-  border: 5px solid var(--ink);
   border-radius: 40px;
-  background: var(--orange);
-  box-shadow: 12px 12px 0 var(--pink);
+  background: var(--tg-night);
+  box-shadow: 0 0 0 4px #000, 0 0 0 8px rgba(255, 178, 107, 0.55), 0 26px 60px rgba(0, 0, 0, 0.55);
   rotate: -2deg;
 }
 
@@ -623,7 +588,7 @@
   position: relative;
   aspect-ratio: 1;
   overflow: hidden;
-  border: var(--line) solid var(--ink);
+  border: 4px solid #000;
   border-radius: 34px / 28px;
   background: var(--paper);
 }
@@ -637,15 +602,15 @@
 .ab-scanlines {
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(0deg, rgba(29, 18, 56, 0.1) 0 2px, transparent 2px 5px);
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 5px);
   pointer-events: none;
 }
 
 .ab-vibe-tv figcaption {
   margin-top: 16px;
-  color: var(--ink);
+  color: var(--tg-peach);
   font-family: var(--font-label);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   text-align: center;
   text-transform: uppercase;
 }
@@ -655,12 +620,8 @@
   gap: 20px;
 }
 
-.ab-vibe .toon-title {
-  text-shadow: 0.06em 0.07em 0 var(--purple);
-}
-
 .ab-vibe-sign {
-  color: var(--yellow);
+  color: var(--tg-glow);
   font-family: var(--font-display);
   font-size: 1.35rem;
 }
@@ -668,7 +629,7 @@
 /* ---------- Find: sticker sheet ---------- */
 
 .ab-find {
-  background: var(--paper);
+  background: var(--tg-deep);
 }
 
 .ab-sheet {
@@ -678,30 +639,30 @@
   gap: 30px 26px;
   margin: 0;
   padding: clamp(30px, 5vw, 56px);
-  border: var(--line) solid var(--ink);
-  border-radius: var(--radius-lg);
-  background: var(--white);
-  box-shadow: var(--shadow-lg);
-  outline: 3px dashed rgba(29, 18, 56, 0.25);
+  border-radius: 34px;
+  background: var(--tg-card);
+  box-shadow: var(--tg-card-shadow);
+  outline: 2px dashed rgba(205, 178, 255, 0.3);
   outline-offset: -18px;
   list-style: none;
 }
 
 .ab-sticker {
-  --sticker: var(--yellow);
+  --sticker: var(--tg-glow);
   display: inline-flex;
   max-width: 330px;
   align-items: center;
   gap: 12px;
   padding: 12px 20px 12px 12px;
-  border: var(--line-thin) solid var(--ink);
+  border: 2px solid #000;
   border-radius: 999px;
   background: var(--sticker);
-  box-shadow: 0 0 0 6px var(--white), 0 0 0 9px var(--ink), 6px 9px 0 9px rgba(29, 18, 56, 0.2);
+  box-shadow: 0 0 0 5px var(--white), 0 0 0 8px #000, 0 14px 24px 6px rgba(0, 0, 0, 0.45);
+  color: var(--ink);
   font-weight: 600;
   line-height: 1.25;
   rotate: var(--tilt, -3deg);
-  transition: rotate 300ms var(--bounce), scale 300ms var(--bounce), translate 300ms var(--bounce), box-shadow 300ms ease;
+  transition: rotate 300ms var(--bounce), scale 300ms var(--bounce), translate 300ms var(--bounce);
 }
 
 .ab-sticker:nth-child(2n) { --tilt: 3deg; }
@@ -709,7 +670,6 @@
 .ab-sticker:nth-child(5n) { --tilt: 4deg; }
 
 .ab-sticker:hover {
-  box-shadow: 0 0 0 6px var(--white), 0 0 0 9px var(--ink), 12px 18px 0 9px rgba(29, 18, 56, 0.25);
   rotate: 0deg;
   scale: 1.07;
   translate: 0 -8px;
@@ -721,32 +681,22 @@
   height: 42px;
   flex: 0 0 auto;
   place-items: center;
-  border: var(--line-thin) solid var(--ink);
+  border: 2px solid #000;
   border-radius: 50%;
   background: var(--white);
   font-size: 1.2rem;
 }
 
-.ab-sticker-pink { --sticker: var(--pink); }
-.ab-sticker-yellow { --sticker: var(--yellow); }
-.ab-sticker-sky { --sticker: var(--sky); }
-.ab-sticker-lime { --sticker: var(--lime); }
-.ab-sticker-orange { --sticker: var(--orange); }
-.ab-sticker-purple { --sticker: var(--purple); color: var(--white); }
-.ab-sticker-red { --sticker: var(--red); color: var(--white); }
+.ab-sticker-pink { --sticker: var(--tg-pink); }
+.ab-sticker-yellow { --sticker: var(--tg-glow); }
+.ab-sticker-sky { --sticker: var(--tg-lilac); }
+.ab-sticker-lime { --sticker: var(--tg-mint); }
+.ab-sticker-orange { --sticker: var(--tg-peach); }
+.ab-sticker-purple { --sticker: #b48cff; }
+.ab-sticker-red { --sticker: #ff9a9a; }
 .ab-sticker-white { --sticker: var(--paper); }
-.ab-sticker-purple .ab-sticker-icon,
-.ab-sticker-red .ab-sticker-icon { color: var(--ink); }
 
-/* ---------- Finale ---------- */
-
-.ab-finale {
-  overflow: hidden;
-  border-top: var(--line) solid var(--ink);
-  background-color: var(--pink);
-  background-image: var(--halftone-light);
-  background-size: 14px 14px;
-}
+/* ---------- Finale (campfire) ---------- */
 
 .ab-finale-grid {
   display: grid;
@@ -766,15 +716,15 @@
   position: absolute;
   width: min(400px, 100%);
   aspect-ratio: 1;
-  border: var(--line) solid var(--ink);
-  --sun-a: var(--yellow);
-  --sun-b: var(--white);
+  --sun-a: rgba(255, 211, 107, 0.22);
+  --sun-b: rgba(255, 211, 107, 0.04);
+  mask: radial-gradient(circle, #000 40%, transparent 70%);
 }
 
 .ab-finale-cuppy {
   position: relative;
   width: min(230px, 60%);
-  filter: drop-shadow(8px 8px 0 rgba(29, 18, 56, 0.35));
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.55));
   animation: toon-float 3.6s ease-in-out infinite;
 }
 
@@ -783,7 +733,8 @@
   top: 0;
   right: 4%;
   width: 140px;
-  background: var(--lime);
+  background: var(--tg-mint);
+  color: var(--ink);
   font-size: 1.05rem;
 }
 
@@ -798,16 +749,13 @@
 @media (max-width: 960px) {
   .ab-hero-grid,
   .ab-vibe-grid,
-  .ab-finale-grid {
+  .ab-finale-grid,
+  .ab-comic {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .ab-hero-art {
     min-height: 440px;
-  }
-
-  .ab-comic {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .ab-panel-art {
@@ -827,10 +775,6 @@
 }
 
 @media (max-width: 560px) {
-  .ab-cloud-1 {
-    display: none;
-  }
-
   .ab-hero-art {
     min-height: 360px;
   }

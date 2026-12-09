@@ -1,10 +1,10 @@
 /* ==========================================================================
    Account pages — log in, register (and the shared shell for profile,
-   settings and admin). Form fields and buttons come from shared.css.
+   settings and admin). Night TV-guide look; form fields come from shared.css.
    ========================================================================== */
 
 .account-page toon-footer {
-  --footer-top: var(--sky);
+  --footer-top: var(--tg-black);
 }
 
 .ac-main {
@@ -12,35 +12,13 @@
   display: grid;
   min-height: 100vh;
   place-items: center;
-  overflow: hidden;
-  padding: calc(var(--header-h) + 70px) 20px 110px;
-  background-color: var(--sky);
-  background-image: var(--halftone-light);
-  background-size: 16px 16px;
+  padding: calc(var(--tg-nav-h) + 70px) 20px 110px;
 }
 
-.ac-sky {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+/* clip (not hidden) keeps sticky elements inside working */
+.ac-main.scene {
+  overflow: clip;
 }
-
-.ac-sun {
-  position: absolute;
-  bottom: -340px;
-  left: 50%;
-  width: 760px;
-  aspect-ratio: 1;
-  margin-left: -380px;
-  border: var(--line) solid var(--ink);
-  --sun-a: var(--yellow);
-  --sun-b: #ffe57a;
-}
-
-.ac-cloud-1 { top: 18%; left: 6%; }
-.ac-cloud-2 { top: 34%; right: 7%; scale: 0.8; animation-duration: 19s; }
-.ac-spark-1 { top: 26%; left: 22%; }
-.ac-spark-2 { right: 20%; bottom: 22%; animation-delay: -1s; }
 
 .ac-card {
   position: relative;
@@ -49,10 +27,9 @@
   width: min(480px, 100%);
   gap: 16px;
   padding: clamp(30px, 5vw, 44px);
-  border: 5px solid var(--ink);
-  border-radius: var(--radius-lg);
-  background: var(--white);
-  box-shadow: 14px 14px 0 var(--ink);
+  border-radius: 30px;
+  background: var(--tg-card);
+  box-shadow: 0 0 0 3px #000, 0 0 0 7px rgba(205, 178, 255, 0.35), 0 30px 70px rgba(0, 0, 0, 0.55);
 }
 
 .ac-card-register {
@@ -73,6 +50,7 @@
 }
 
 .ac-intro {
+  color: var(--tg-text-soft);
   font-weight: 600;
 }
 
@@ -93,11 +71,11 @@
   justify-content: space-between;
   gap: 12px;
   padding-top: 16px;
-  border-top: 3px dashed rgba(29, 18, 56, 0.25);
+  border-top: 2px dashed rgba(205, 178, 255, 0.25);
 }
 
 .ac-links .text-link {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
 }
 
 /* Shared panel used by profile and settings */
@@ -107,18 +85,17 @@
   align-content: start;
   gap: 14px;
   padding: clamp(24px, 4vw, 36px);
-  border: var(--line) solid var(--ink);
-  border-radius: var(--radius-lg);
-  background: var(--white);
-  box-shadow: var(--shadow-lg);
+  border-radius: 30px;
+  background: var(--tg-card);
+  box-shadow: var(--tg-card-shadow);
 }
 
 /* Guest note + demo accounts (shown when the café server is offline) */
 .ac-guest-note {
   padding: 8px 12px;
-  border: 2px dashed rgba(29, 18, 56, 0.35);
   border-radius: 12px;
-  background: var(--paper);
+  background: rgba(205, 178, 255, 0.12);
+  color: var(--tg-lilac);
   font-size: 0.92rem;
   font-weight: 600;
 }
@@ -127,20 +104,19 @@
   display: grid;
   gap: 10px;
   padding: 18px;
-  border: var(--line-thin) solid var(--ink);
   border-radius: 20px;
-  background-color: var(--lime);
-  background-image: var(--halftone);
-  background-size: 10px 10px;
-  box-shadow: var(--shadow-sm);
+  background: linear-gradient(135deg, rgba(185, 228, 143, 0.2), rgba(14, 11, 18, 0.6));
+  box-shadow: 0 0 0 2px var(--tg-mint);
   animation: toon-pop-in 420ms var(--bounce);
 }
 
 .ac-demo-title {
+  color: var(--tg-mint);
   font-size: 1.3rem;
 }
 
 .ac-demo p {
+  color: var(--tg-text-soft);
   font-size: 0.95rem;
   font-weight: 600;
 }
@@ -153,7 +129,7 @@
 
 @media (max-width: 560px) {
   .ac-main {
-    padding-top: calc(var(--header-h) + 90px);
+    padding-top: calc(var(--tg-nav-h) + 90px);
   }
 
   .ac-cuppy {

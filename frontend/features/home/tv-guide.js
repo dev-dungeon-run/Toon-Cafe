@@ -202,6 +202,7 @@ function closeDrawer() {
   burger.setAttribute("aria-expanded", "false");
   scrim.hidden = true;
   const finish = () => {
+    if (!reduceMotion && !drawer.classList.contains("is-closing")) return;
     drawer.hidden = true;
     drawer.classList.remove("is-closing");
   };
@@ -209,6 +210,8 @@ function closeDrawer() {
   else {
     drawer.classList.add("is-closing");
     drawer.addEventListener("animationend", finish, { once: true });
+    // Fallback in case the animation never runs (e.g. a background tab).
+    window.setTimeout(finish, 400);
   }
   burger.focus();
 }

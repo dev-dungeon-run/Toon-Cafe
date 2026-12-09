@@ -201,7 +201,19 @@ function createAccountIcon(name) {
   return icon;
 }
 
-function showDefaultAvatar(avatar, avatarKey = "coffee") {
+const GUEST_ICON = `
+  <svg class="shared-guest-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="10"></circle>
+    <circle cx="12" cy="10" r="3.6"></circle>
+    <path d="M5.6 18.8c1.4-2.6 3.8-4 6.4-4s5 1.4 6.4 4"></path>
+  </svg>`;
+
+function showDefaultAvatar(avatar, avatarKey) {
+  avatar.classList.toggle("is-member", Boolean(avatarKey));
+  if (!avatarKey) {
+    avatar.innerHTML = GUEST_ICON;
+    return;
+  }
   const icon = document.createElement("span");
   icon.setAttribute("aria-hidden", "true");
   icon.textContent = AVATAR_OPTIONS.find((option) => option.key === avatarKey)?.emoji || "☕";
@@ -209,7 +221,7 @@ function showDefaultAvatar(avatar, avatarKey = "coffee") {
 }
 
 function setAvatar(avatar, user) {
-  showDefaultAvatar(avatar, user.avatarKey);
+  showDefaultAvatar(avatar, user.avatarKey || "coffee");
   const imagePath = user.avatarUrl || user.profileImageUrl;
   if (typeof imagePath !== "string" || !imagePath.trim()) return;
 
@@ -222,10 +234,10 @@ function setAvatar(avatar, user) {
     image.loading = "lazy";
     image.referrerPolicy = "no-referrer";
     image.src = imageUrl.href;
-    image.addEventListener("error", () => showDefaultAvatar(avatar), { once: true });
+    image.addEventListener("error", () => showDefaultAvatar(avatar, "coffee"), { once: true });
     avatar.replaceChildren(image);
   } catch {
-    showDefaultAvatar(avatar);
+    showDefaultAvatar(avatar, "coffee");
   }
 }
 
@@ -236,65 +248,69 @@ class ToonNavigation extends HTMLElement {
     const { signal } = this.eventController;
     const id = `shared-navigation-${++navigationInstance}`;
     const currentPage = getCurrentPage(this);
-    const brandMarkup = createBrandLink().outerHTML;
-
+    // Same look as the TV-guide header: profile button, channel tabs, menu drawer.
     this.innerHTML = `
-      <header class="shared-header">
-        <nav class="shared-nav" aria-label="Main navigation">
-          ${brandMarkup}
-          <button class="shared-menu-toggle" type="button" aria-expanded="false"
-            aria-controls="${id}-panel" aria-label="Open navigation">
-            <span class="shared-menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="shared-menu-label" aria-hidden="true">Channels</span>
+      <header class="tg-nav shared-header">
+        <div class="shared-account" data-account>
+          <button class="tg-profile shared-account-trigger" type="button" aria-expanded="false"
+            aria-controls="${id}-account-panel" aria-haspopup="true" aria-label="Open account menu">
+            <span class="shared-avatar" data-avatar aria-hidden="true"></span>
+            <span class="visually-hidden" data-account-name hidden></span>
           </button>
-          <div class="shared-nav-panel" id="${id}-panel">
-            <div class="shared-nav-links" data-primary-links></div>
-            <div class="shared-search" role="search" aria-label="Search Toon Café">
-              <svg class="shared-search-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="10.8" cy="10.8" r="6.8"></circle>
-                <path d="m16 16 5 5"></path>
-              </svg>
-              <input type="search" readonly placeholder="Search cartoons, movies..."
-                aria-label="Search cartoons and movies — coming soon"
-                aria-describedby="${id}-search-note">
-              <span class="shared-search-badge" aria-hidden="true">Soon</span>
-              <span class="visually-hidden" id="${id}-search-note">
-                Site-wide search is a preview and is not connected yet.
-              </span>
-            </div>
-          </div>
-          <div class="shared-account" data-account>
-            <button class="shared-account-trigger" type="button" aria-expanded="false"
-              aria-controls="${id}-account-panel" aria-haspopup="true" aria-label="Open account menu">
-              <span class="shared-avatar" data-avatar aria-hidden="true"></span>
-              <span class="shared-account-name" data-account-name hidden></span>
-              <svg class="shared-account-chevron" viewBox="0 0 16 16" aria-hidden="true">
-                <path d="m3.5 6 4.5 4 4.5-4"></path>
-              </svg>
-            </button>
-            <section class="shared-account-panel" id="${id}-account-panel" aria-label="Account options" hidden>
-              <p class="shared-account-caption" data-account-caption>Checking account…</p>
-              <nav class="shared-account-menu" data-account-menu aria-label="Account navigation"></nav>
-            </section>
-          </div>
-          <p class="shared-nav-status" data-nav-status role="status" aria-live="polite" hidden></p>
-        </nav>
-      </header>`;
+          <section class="shared-account-panel" id="${id}-account-panel" aria-label="Account options" hidden>
+            <p class="shared-account-caption" data-account-caption>Checking account…</p>
+            <nav class="shared-account-menu" data-account-menu aria-label="Account navigation"></nav>
+          </section>
+        </div>
+        <nav class="tg-tabs shared-tabs" aria-label="Main navigation" data-primary-links></nav>
+        <button class="tg-burger" type="button" aria-expanded="false" aria-controls="${id}-drawer"
+          aria-label="Open menu" data-drawer-open><i></i><i></i><i></i></button>
+        <p class="shared-nav-status" data-nav-status role="status" aria-live="polite" hidden></p>
+      </header>
+      <div class="tg-scrim" data-drawer-scrim hidden></div>
+      <aside class="tg-drawer" id="${id}-drawer" aria-label="Site menu" data-drawer hidden>
+        <div class="tg-drawer-top">
+          <p class="tg-drawer-title">Change the channel</p>
+          <button class="tg-drawer-close" type="button" aria-label="Close menu" data-drawer-close>×</button>
+        </div>
+        <nav aria-label="Site pages"><ul class="tg-drawer-list" data-drawer-links></ul></nav>
+        <toon-cuppy class="tg-drawer-cuppy" wave band="lime"></toon-cuppy>
+      </aside>`;
 
     this.renderPrimaryLinks(currentPage);
     showDefaultAvatar(this.querySelector("[data-avatar]"));
     this.querySelector("[data-account-menu]").textContent = "Loading account options…";
 
-    const toggle = this.querySelector(".shared-menu-toggle");
-    const panel = this.querySelector(".shared-nav-panel");
+    const burger = this.querySelector("[data-drawer-open]");
+    const drawer = this.querySelector("[data-drawer]");
+    const scrim = this.querySelector("[data-drawer-scrim]");
     const account = this.querySelector("[data-account]");
     const accountTrigger = this.querySelector(".shared-account-trigger");
     const accountPanel = this.querySelector(".shared-account-panel");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const setNavigationOpen = (open) => {
-      panel.classList.toggle("is-open", open);
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    const setDrawerOpen = (open) => {
+      if (open === !drawer.hidden && !drawer.classList.contains("is-closing")) return;
+      burger.setAttribute("aria-expanded", String(open));
+      scrim.hidden = !open;
+      if (open) {
+        drawer.classList.remove("is-closing");
+        drawer.hidden = false;
+        drawer.querySelector("[data-drawer-close]").focus();
+        return;
+      }
+      const finish = () => {
+        if (!reduceMotion && !drawer.classList.contains("is-closing")) return;
+        drawer.hidden = true;
+        drawer.classList.remove("is-closing");
+      };
+      if (reduceMotion) finish();
+      else {
+        drawer.classList.add("is-closing");
+        drawer.addEventListener("animationend", finish, { once: true });
+        // Fallback in case the animation never runs (e.g. a background tab).
+        window.setTimeout(finish, 400);
+      }
     };
 
     const setAccountOpen = (open) => {
@@ -306,12 +322,11 @@ class ToonNavigation extends HTMLElement {
       );
     };
 
-    toggle.addEventListener("click", () => {
-      setNavigationOpen(toggle.getAttribute("aria-expanded") !== "true");
-    }, { signal });
-
-    this.querySelector("[data-primary-links]").addEventListener("click", (event) => {
-      if (event.target.closest("a")) setNavigationOpen(false);
+    burger.addEventListener("click", () => setDrawerOpen(true), { signal });
+    scrim.addEventListener("click", () => setDrawerOpen(false), { signal });
+    drawer.querySelector("[data-drawer-close]").addEventListener("click", () => {
+      setDrawerOpen(false);
+      burger.focus();
     }, { signal });
 
     accountTrigger.addEventListener("click", () => {
@@ -324,19 +339,32 @@ class ToonNavigation extends HTMLElement {
 
     document.addEventListener("pointerdown", (event) => {
       if (!account.contains(event.target)) setAccountOpen(false);
-      if (!panel.contains(event.target) && !toggle.contains(event.target)) setNavigationOpen(false);
     }, { signal });
 
     document.addEventListener("keydown", (event) => {
+      if (!drawer.hidden && event.key === "Tab") {
+        // Keep keyboard focus inside the open drawer.
+        const focusable = [...drawer.querySelectorAll("a[href], button")];
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+        return;
+      }
       if (event.key !== "Escape") return;
       const accountWasOpen = !accountPanel.hidden;
-      const navigationWasOpen = panel.classList.contains("is-open");
-      if (!accountWasOpen && !navigationWasOpen) return;
+      const drawerWasOpen = !drawer.hidden;
+      if (!accountWasOpen && !drawerWasOpen) return;
 
       event.preventDefault();
       setAccountOpen(false);
-      setNavigationOpen(false);
-      (accountWasOpen ? accountTrigger : toggle).focus();
+      setDrawerOpen(false);
+      (accountWasOpen ? accountTrigger : burger).focus();
     }, { signal });
 
     this.loadAccountLinks(currentPage);
@@ -347,27 +375,36 @@ class ToonNavigation extends HTMLElement {
   }
 
   renderPrimaryLinks(currentPage) {
-    const container = this.querySelector("[data-primary-links]");
+    const tabs = this.querySelector("[data-primary-links]");
+    const drawerList = this.querySelector("[data-drawer-links]");
+
     for (const item of NAV_ITEMS) {
+      const listItem = document.createElement("li");
       if (item.href) {
+        const tab = document.createElement("a");
+        tab.className = "tg-tab";
+        tab.href = siteUrl(item.href);
+        tab.dataset.page = item.id;
+        tab.textContent = item.label;
+        if (item.id === currentPage) tab.setAttribute("aria-current", "page");
+        tabs.append(tab);
+
         const link = document.createElement("a");
         link.href = siteUrl(item.href);
-        link.dataset.page = item.id;
         link.append(createChannel(item), document.createTextNode(item.label));
         if (item.id === currentPage) link.setAttribute("aria-current", "page");
-        container.append(link);
-        continue;
+        listItem.append(link);
+      } else {
+        const placeholder = document.createElement("span");
+        placeholder.className = "tg-drawer-soon";
+        placeholder.setAttribute("aria-disabled", "true");
+        placeholder.append(createChannel(item), document.createTextNode(`${item.label} `));
+        const status = document.createElement("small");
+        status.textContent = item.status;
+        placeholder.append(status);
+        listItem.append(placeholder);
       }
-
-      const placeholder = document.createElement("span");
-      placeholder.className = "shared-nav-placeholder";
-      placeholder.setAttribute("aria-disabled", "true");
-      placeholder.setAttribute("aria-label", `${item.label}, coming soon`);
-      placeholder.append(createChannel(item), document.createTextNode(`${item.label} `));
-      const status = document.createElement("small");
-      status.textContent = item.status;
-      placeholder.append(status);
-      container.append(placeholder);
+      drawerList.append(listItem);
     }
   }
 
