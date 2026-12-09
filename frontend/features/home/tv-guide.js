@@ -143,8 +143,15 @@ filterGroup.addEventListener("click", (event) => {
   const button = event.target.closest("[data-filter]");
   if (button && button.dataset.filter !== state.filter) setFilter(button.dataset.filter);
 });
-window.addEventListener("resize", placeFilterBlob);
+// Re-measure whenever a tab changes size (late web fonts, resizing, zoom).
+if ("ResizeObserver" in window) {
+  const blobObserver = new ResizeObserver(placeFilterBlob);
+  filterButtons.forEach((button) => blobObserver.observe(button));
+} else {
+  window.addEventListener("resize", placeFilterBlob);
+}
 document.fonts?.ready.then(placeFilterBlob);
+document.fonts?.addEventListener?.("loadingdone", placeFilterBlob);
 
 let scrollTicking = false;
 window.addEventListener("scroll", () => {
