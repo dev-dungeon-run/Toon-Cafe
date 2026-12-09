@@ -9,7 +9,7 @@ export const NAV_ITEMS = [
   { id: "home", label: "Home", channel: "01", href: "frontend/home/home.html" },
   { id: "showtimes", label: "Showtimes", channel: "02", href: "frontend/showTimes/showTimes.html" },
   { id: "menu", label: "Menu", channel: "03", href: "frontend/menu/menu.html" },
-  { id: "about", label: "About Us", channel: "04", href: "./" },
+  { id: "about", label: "About Us", channel: "04", href: "frontend/about/about.html" },
   { id: "favorites", label: "Favorites", channel: "05", href: "frontend/showTimes/showTimes.html?view=favorites#schedule" },
   { id: "sticker-shop", label: "Sticker Shop", channel: "06", status: "Soon" }
 ];
@@ -26,7 +26,7 @@ const ACCOUNT_GROUPS = [
   },
   {
     label: "Explore",
-    items: [{ id: "about", label: "About Us", href: "./", icon: "about" }]
+    items: [{ id: "about", label: "About Us", href: "frontend/about/about.html", icon: "about" }]
   },
   {
     label: "Administration",
@@ -49,7 +49,7 @@ const GUEST_GROUPS = [
   },
   {
     label: "Explore",
-    items: [{ id: "about", label: "About Us", href: "./", icon: "about" }]
+    items: [{ id: "about", label: "About Us", href: "frontend/about/about.html", icon: "about" }]
   }
 ];
 
@@ -81,7 +81,8 @@ function getCurrentPage(element) {
   if (path.startsWith("frontend/profile/settings.html")) return "settings";
   if (path.startsWith("frontend/profile/")) return "profile";
   if (path.startsWith("frontend/admin/")) return "admin";
-  if (path === "" || path === "index.html") return "about";
+  if (path.startsWith("frontend/about/")) return "about";
+  if (path === "" || path === "index.html") return "home";
   return "";
 }
 

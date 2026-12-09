@@ -8,10 +8,10 @@ It is built with plain **HTML, CSS and JavaScript** on the front end and an **Ex
 
 | Page | What it does |
 | --- | --- |
-| **Home** (`frontend/home/home.html`) | The TV guide: Fan Favorites carousel, "Airing in the Theater Room Today", a 7-day calendar, and the Morning / Afternoon / Night lineup. Filter everything by All, Shows or Movies. |
+| **Home** (`frontend/home/home.html`, where the site opens) | The TV guide: Fan Favorites carousel, "Airing in the Theater Room Today", a 7-day calendar, and the Morning / Afternoon / Night lineup. Filter everything by All, Shows or Movies. |
 | **Showtimes** (`frontend/showTimes/showTimes.html`) | The full program grid with filters (type, date, time of day, search) and a theater-style featured player. Members can save favorites. |
 | **Menu** (`frontend/menu/menu.html`) | A sample café menu with categories, search, a specials board and a pretend order tray. |
-| **About** (`index.html`) | The story of the café. |
+| **About** (`frontend/about/about.html`) | The story of the café. |
 | **Log in / Register** (`frontend/auth/`) | Account access. |
 | **Profile & Settings** (`frontend/profile/`) | Member card, avatar, username, bio, email and password. |
 | **Admin dashboard** (`frontend/admin/dashboard.html`) | Manage programs, airing times and user accounts (admins only). |
@@ -93,9 +93,10 @@ To publish: push to `main` and, in the repository's **Settings → Pages**, depl
 ## Project layout
 
 ```
-index.html                 About page (site root)
+index.html                 Site root: forwards visitors to the TV guide
 frontend/
   home/ showTimes/ menu/   Page markup
+  about/
   auth/ profile/ admin/
   features/                Page scripts (home TV guide, showtimes, menu + orders, auth, admin…)
   shared/                  Navigation, API client, demo mode, paths, motion effects, mascot
