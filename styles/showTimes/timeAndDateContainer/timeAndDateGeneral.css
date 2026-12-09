@@ -1,8 +1,0 @@
-/* ------------------------------ */
-/* Containers for buttons         */
-/* ------------------------------ */
-.day-of-the-week-button-container,
-.time-of-day-buttons-container {
-  display: flex;
-  justify-content: space-around;
-}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice">
+  <!-- Toon Café original artwork: the café's tiny theater room. Created for the project. -->
+  <defs>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fd8ff"/>
+      <stop offset="1" stop-color="#e8dcff"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff5dc" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#fff5dc" stop-opacity="0"/>
+    </linearGradient>
+    <path id="seat" d="M-34 0v-36q0-16 16-16h36q16 0 16 16V0Z"/>
+  </defs>
+  <rect width="640" height="480" fill="#1b1230"/>
+
+  <g stroke="#1d1238" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <!-- screen with a little cartoon on it -->
+    <rect x="150" y="70" width="340" height="210" rx="18" fill="url(#screen)"/>
+    <path d="M150 230q80-50 170 0t170 0V262q0 18-18 18H168q-18 0-18-18Z" fill="#b9e48f" stroke-width="6"/>
+    <path d="M320 104 336 140 374 142 344 166 354 204 320 182 286 204 296 166 266 142 304 140Z" fill="#ffd36b" stroke-width="6"/>
+    <circle cx="310" cy="160" r="5" fill="#1d1238" stroke="none"/>
+    <circle cx="330" cy="160" r="5" fill="#1d1238" stroke="none"/>
+    <path d="M312 174q8 7 16 0" fill="none" stroke-width="4"/>
+    <path d="M200 110c-14 0-16-20 0-20 0-14 22-16 26-4 10-8 26 0 20 12 12 2 10 12 0 12Z" fill="#fff" stroke-width="5"/>
+
+    <!-- curtains and valance -->
+    <path d="M0 0h120c-20 100 10 240 40 380H0Z" fill="#8d2441"/>
+    <path d="M640 0H520c20 100-10 240-40 380h160Z" fill="#8d2441"/>
+    <path d="M40 10c-6 120 10 240 40 360M600 10c6 120-10 240-40 360" fill="none" stroke="#6f1c36" stroke-width="10"/>
+    <path d="M0 0h640v40q-40 30-80 0-40 30-80 0-40 30-80 0-40 30-80 0-40 30-80 0-40 30-80 0-40 30-80 0-40 30-80 0Z" fill="#cdb2ff"/>
+    <g fill="#ffd36b" stroke-width="4">
+      <circle cx="40" cy="18" r="7"/><circle cx="120" cy="18" r="7"/><circle cx="200" cy="18" r="7"/><circle cx="280" cy="18" r="7"/>
+      <circle cx="360" cy="18" r="7"/><circle cx="440" cy="18" r="7"/><circle cx="520" cy="18" r="7"/><circle cx="600" cy="18" r="7"/>
+    </g>
+  </g>
+
+  <!-- projector beam -->
+  <path d="M320 480 150 280h340Z" fill="url(#beam)"/>
+
+  <!-- rows of seats -->
+  <g stroke="#1d1238" stroke-width="7" stroke-linejoin="round">
+    <g fill="#5f3c9a">
+      <use href="#seat" x="150" y="380"/><use href="#seat" x="230" y="380"/><use href="#seat" x="310" y="380"/>
+      <use href="#seat" x="390" y="380"/><use href="#seat" x="470" y="380"/>
+    </g>
+    <path d="M90 380h460" fill="none"/>
+    <g fill="#7a4fbf">
+      <use href="#seat" x="110" y="470"/><use href="#seat" x="200" y="470"/><use href="#seat" x="290" y="470"/>
+      <use href="#seat" x="380" y="470"/><use href="#seat" x="470" y="470"/><use href="#seat" x="560" y="470"/>
+    </g>
+  </g>
+
+  <!-- popcorn on a front seat -->
+  <g stroke="#1d1238" stroke-width="6" stroke-linejoin="round">
+    <path d="M520 400h50l-8 52h-34Z" fill="#fff5dc"/>
+    <path d="M534 400l4 52M556 400l-4 52" fill="none" stroke="#ff6b5e" stroke-width="6"/>
+    <path d="M520 400c-10-16 4-28 14-20 4-16 22-16 24 0 12-8 24 8 12 20" fill="#ffe9a8"/>
+  </g>
+</svg>

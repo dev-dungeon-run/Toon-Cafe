@@ -47,7 +47,7 @@
   position: absolute;
   z-index: -2;
   inset: -4%;
-  background: url("../images/showTimesImg/campfireBackground.jpg") center 35% / cover no-repeat;
+  background: url("../images/backgrounds/campfire-night.svg") center 35% / cover no-repeat;
   animation: tg-pan 40s ease-in-out infinite alternate;
 }
 
@@ -756,7 +756,7 @@
   position: absolute;
   z-index: -2;
   inset: 0;
-  background: url("../images/showTimesImg/timeOfDayBackgrounds/morning.jpg") center / cover no-repeat;
+  background: url("../images/backgrounds/picnic-meadow.svg") center / cover no-repeat;
   animation: tg-pan 50s ease-in-out infinite alternate;
 }
 

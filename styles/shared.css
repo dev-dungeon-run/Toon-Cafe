@@ -497,17 +497,16 @@ main {
   content: "";
 }
 
-.scene--campfire { --scene-image: url("../images/showTimesImg/campfireBackground.jpg"); --scene-position: center 35%; }
+.scene--campfire { --scene-image: url("../images/backgrounds/campfire-night.svg"); --scene-position: center 35%; }
 .scene--meadow {
-  --scene-image: url("../images/showTimesImg/timeOfDayBackgrounds/morning.jpg");
+  --scene-image: url("../images/backgrounds/picnic-meadow.svg");
   --scene-overlay: linear-gradient(180deg, rgba(14, 11, 18, 0.74) 0%, rgba(22, 32, 26, 0.8) 45%, var(--tg-moss) 100%);
 }
-.scene--city { --scene-image: url("../images/background-image-3.jpg"); --scene-position: center 30%; }
+.scene--city { --scene-image: url("../images/backgrounds/cafe-street-night.svg"); --scene-position: center 60%; }
 .scene--doodle {
-  --scene-image: url("../images/cartoon-background-1.jpg");
+  --scene-image: url("../images/backgrounds/doodle-wall.svg");
   --scene-overlay: linear-gradient(180deg, rgba(27, 18, 48, 0.8) 0%, rgba(27, 18, 48, 0.72) 45%, rgba(14, 11, 18, 0.95) 100%);
 }
-.scene--lands { --scene-image: url("../images/background-image-2.jpg"); }
 
 @keyframes night-pan {
   from { transform: scale(1.06) translate(-1.5%, -1%); }

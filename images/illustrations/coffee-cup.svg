@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560">
+  <!-- Toon Café original artwork: a cheerful cup of coffee on a saucer. Created for the project. -->
+  <g stroke="#1d1238" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <!-- steam -->
+    <g fill="none" stroke="#fff5dc" stroke-width="12">
+      <path d="M220 150q-26-28 0-56t0-56"/>
+      <path d="M280 140q-26-28 0-56t0-56"/>
+      <path d="M340 150q-26-28 0-56t0-56"/>
+    </g>
+    <!-- saucer -->
+    <ellipse cx="280" cy="440" rx="230" ry="60" fill="#cdb2ff"/>
+    <ellipse cx="280" cy="428" rx="160" ry="34" fill="#e8dcff" stroke-width="6"/>
+    <!-- handle -->
+    <path d="M420 250q90-10 80 70-10 80-100 70" fill="none" stroke-width="30"/>
+    <path d="M420 250q90-10 80 70-10 80-100 70" fill="none" stroke="#fff5dc" stroke-width="14"/>
+    <!-- cup -->
+    <path d="M110 210h340l-30 170q-8 50-60 50H200q-52 0-60-50Z" fill="#fff5dc"/>
+    <path d="M124 300h312l-12 60H136Z" fill="#f7a8d8" stroke-width="8"/>
+    <ellipse cx="280" cy="210" rx="170" ry="40" fill="#fff5dc"/>
+    <ellipse cx="280" cy="214" rx="140" ry="26" fill="#7a4524" stroke="none"/>
+    <!-- latte heart -->
+    <path d="M280 228c-26-14-24-30-12-30 6 0 10 4 12 8 2-4 6-8 12-8 12 0 14 16-12 30Z" fill="#f1dfb5" stroke="none"/>
+    <!-- face -->
+    <circle cx="232" cy="262" r="11" fill="#1d1238" stroke="none"/>
+    <circle cx="328" cy="262" r="11" fill="#1d1238" stroke="none"/>
+    <circle cx="236" cy="257" r="4" fill="#fff" stroke="none"/>
+    <circle cx="332" cy="257" r="4" fill="#fff" stroke="none"/>
+    <path d="M262 282q18 16 36 0" fill="none" stroke-width="8"/>
+    <ellipse cx="206" cy="284" rx="16" ry="9" fill="#ff8fb9" stroke="none"/>
+    <ellipse cx="354" cy="284" rx="16" ry="9" fill="#ff8fb9" stroke="none"/>
+  </g>
+  <!-- sparkles -->
+  <g fill="#ffd36b" stroke="#1d1238" stroke-width="6" stroke-linejoin="round">
+    <path d="M70 160 80 132 90 160 118 170 90 180 80 208 70 180 42 170Z"/>
+    <path d="M470 120 477 100 484 120 504 127 484 134 477 154 470 134 450 127Z"/>
+  </g>
+</svg>

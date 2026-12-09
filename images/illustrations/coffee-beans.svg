@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430">
+  <!-- Toon Café original artwork: three coffee-bean buddies. Created for the project. -->
+  <defs>
+    <g id="bean">
+      <ellipse rx="95" ry="130" fill="#8a5a3a" stroke="#1d1238" stroke-width="10"/>
+      <path d="M-8-118c-40 60 40 120 0 236" fill="none" stroke="#1d1238" stroke-width="10" stroke-linecap="round"/>
+      <path d="M-8-118c-40 60 40 120 0 236" fill="none" stroke="#5a3219" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="-48" cy="-66" rx="16" ry="34" fill="#c58a5c" transform="rotate(20 -48 -66)"/>
+    </g>
+  </defs>
+  <g transform="translate(150 230) rotate(-24)"><use href="#bean"/></g>
+  <g transform="translate(410 230) rotate(22)"><use href="#bean"/></g>
+  <g transform="translate(280 250)">
+    <use href="#bean"/>
+    <circle cx="-46" cy="10" r="11" fill="#1d1238"/><circle cx="40" cy="10" r="11" fill="#1d1238"/>
+    <circle cx="-42" cy="5" r="4" fill="#fff"/><circle cx="44" cy="5" r="4" fill="#fff"/>
+    <path d="M-20 36q18 18 36 0" fill="none" stroke="#1d1238" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="-66" cy="32" rx="14" ry="8" fill="#ff8fb9"/>
+    <ellipse cx="62" cy="32" rx="14" ry="8" fill="#ff8fb9"/>
+  </g>
+</svg>

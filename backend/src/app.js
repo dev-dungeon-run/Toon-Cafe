@@ -48,7 +48,7 @@ app.use("/frontend", express.static(path.join(repositoryRoot, "frontend"), { ind
 app.use("/styles", express.static(path.join(repositoryRoot, "styles"), { index: false }));
 app.use("/scripts", express.static(path.join(repositoryRoot, "scripts"), { index: false }));
 app.use("/images", (req, res, next) => {
-  if (!/\.(?:avif|gif|jpe?g|png|webp)$/i.test(req.path)) {
+  if (!/\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(req.path)) {
     res.status(404).end();
     return;
   }

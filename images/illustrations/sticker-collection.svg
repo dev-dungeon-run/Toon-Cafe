@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" preserveAspectRatio="xMidYMid slice">
+  <!-- Toon Café original artwork: a sheet of Toon Café stickers. Created for the project. -->
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#1d1238" stroke-opacity="0.08" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="720" height="480" fill="#b9e48f"/>
+  <rect width="720" height="480" fill="url(#grid)"/>
+  <rect x="40" y="30" width="640" height="420" rx="28" fill="#fff5dc" stroke="#1d1238" stroke-width="8"/>
+  <rect x="62" y="52" width="596" height="376" rx="18" fill="none" stroke="#1d1238" stroke-opacity="0.25" stroke-width="4" stroke-dasharray="14 12"/>
+
+  <!-- Each sticker: a thick white die-cut edge, then the outlined artwork. -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- star -->
+    <g transform="translate(160 150) rotate(-10)">
+      <path d="M0-70 20-24 70-20 32 12 44 62 0 34-44 62-32 12-70-20-20-24Z" fill="#fff" stroke="#fff" stroke-width="26"/>
+      <path d="M0-70 20-24 70-20 32 12 44 62 0 34-44 62-32 12-70-20-20-24Z" fill="#ffd36b" stroke="#1d1238" stroke-width="7"/>
+      <circle cx="-14" cy="4" r="5" fill="#1d1238"/><circle cx="14" cy="4" r="5" fill="#1d1238"/>
+      <path d="M-8 18q8 7 16 0" fill="none" stroke="#1d1238" stroke-width="5"/>
+    </g>
+    <!-- coffee cup -->
+    <g transform="translate(360 150) rotate(6)">
+      <path d="M-56-40h100l-10 90q-2 18-20 18h-40q-18 0-20-18Z M44-24q34 0 30 30-4 26-34 24" fill="#fff" stroke="#fff" stroke-width="26"/>
+      <path d="M44-24q34 0 30 30-4 26-34 24" fill="none" stroke="#1d1238" stroke-width="8"/>
+      <path d="M-56-40h100l-10 90q-2 18-20 18h-40q-18 0-20-18Z" fill="#f7a8d8" stroke="#1d1238" stroke-width="7"/>
+      <circle cx="-22" cy="4" r="5" fill="#1d1238"/><circle cx="12" cy="4" r="5" fill="#1d1238"/>
+      <path d="M-14 18q9 7 18 0" fill="none" stroke="#1d1238" stroke-width="5"/>
+    </g>
+    <!-- TV -->
+    <g transform="translate(560 150) rotate(-6)">
+      <path d="M-70-40h140v100h-140Z M-16-40-40-80M16-40l24-40" fill="#fff" stroke="#fff" stroke-width="26"/>
+      <path d="M-16-40-40-80M16-40l24-40" fill="none" stroke="#1d1238" stroke-width="7"/>
+      <rect x="-70" y="-40" width="140" height="100" rx="18" fill="#cdb2ff" stroke="#1d1238" stroke-width="7"/>
+      <rect x="-56" y="-28" width="86" height="76" rx="10" fill="#9fd8ff" stroke="#1d1238" stroke-width="6"/>
+      <circle cx="52" cy="-10" r="7" fill="#ffd36b" stroke="#1d1238" stroke-width="4"/>
+      <circle cx="-26" cy="6" r="5" fill="#1d1238"/><circle cx="2" cy="6" r="5" fill="#1d1238"/>
+    </g>
+    <!-- ghost -->
+    <g transform="translate(160 330) rotate(8)">
+      <path d="M-50 60V-10c0-70 100-70 100 0v70l-17-14-16 14-17-14-17 14-16-14Z" fill="#fff" stroke="#fff" stroke-width="26"/>
+      <path d="M-50 60V-10c0-70 100-70 100 0v70l-17-14-16 14-17-14-17 14-16-14Z" fill="#fff" stroke="#1d1238" stroke-width="7"/>
+      <ellipse cx="-16" cy="0" rx="7" ry="10" fill="#1d1238"/><ellipse cx="16" cy="0" rx="7" ry="10" fill="#1d1238"/>
+      <ellipse cx="0" cy="26" rx="8" ry="6" fill="#1d1238"/>
+    </g>
+    <!-- donut -->
+    <g transform="translate(360 330) rotate(-8)">
+      <circle r="66" fill="#fff" stroke="#fff" stroke-width="26"/>
+      <circle r="66" fill="#ffb26b" stroke="#1d1238" stroke-width="7"/>
+      <path d="M-56 -8c10-50 100-60 112 0-6 30-30 20-40 30-14 10-30-8-44 0-14 8-26-10-28-30Z" fill="#f7a8d8" stroke="#1d1238" stroke-width="6"/>
+      <circle r="18" fill="#b9e48f" stroke="#1d1238" stroke-width="7"/>
+      <path d="M-30-30l8-6M20-38l8 4M34-6l6 6M-40 6l-6 6M-4-48l6-2" stroke="#fff" stroke-width="6"/>
+    </g>
+    <!-- heart -->
+    <g transform="translate(560 330) rotate(10)">
+      <path d="M0 60C-80 10-62-58-22-58-6-58 0-40 0-34c0-6 6-24 22-24 40 0 58 68-22 118Z" fill="#fff" stroke="#fff" stroke-width="26"/>
+      <path d="M0 60C-80 10-62-58-22-58-6-58 0-40 0-34c0-6 6-24 22-24 40 0 58 68-22 118Z" fill="#ff6b5e" stroke="#1d1238" stroke-width="7"/>
+      <path d="M-30-30q-14 10-10 26" fill="none" stroke="#fff" stroke-width="6"/>
+    </g>
+  </g>
+</svg>

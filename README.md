@@ -101,7 +101,7 @@ frontend/
   features/                Page scripts (home TV guide, showtimes, menu + orders, auth, admin…)
   shared/                  Navigation, API client, demo mode, paths, motion effects, mascot
 styles/                    shared.css (design system) + one stylesheet per page
-images/                    Artwork and posters
+images/                    backgrounds/ and illustrations/ (original art), showTimesImg/ (show and movie posters), CREDITS.md
 backend/src/               Express app: routes → controllers → services → repositories
   cli/                     migrate, seed, seed-users, create-admin
 database/                  SQL migrations and the program catalog seed
@@ -115,6 +115,10 @@ database/                  SQL migrations and the program catalog seed
 - In production use HTTPS and set `NODE_ENV=production` so session cookies are Secure. Keep `DATABASE_URL` and `SESSION_SECRET` in private settings, never in the repository.
 - No password-reset email flow is set up yet.
 
-## Credits
+## Images and credits
+
+- **Original artwork:** the backgrounds and café illustrations in `images/backgrounds/` and `images/illustrations/` were drawn for Toon Café, along with the Cuppy mascot and the logo. They can be used freely.
+- **Cartoon and movie images** in `images/showTimesImg/` belong to their studios (Cartoon Network, Warner Bros., Disney/Pixar). They're kept for this portfolio project but need permission before any commercial use.
+- Every image, its source and its license status are listed in [`images/CREDITS.md`](images/CREDITS.md).
 
 Toon Café is a fan-made, make-believe project. The shows, movies and characters belong to their creators.
