@@ -1,6 +1,9 @@
 import { siteUrl } from "./paths.js";
+import { demoRequest, isDemoActive } from "./demo.js";
 
 let csrfToken;
+// Once a request shows there is no API (static hosting), skip the network.
+let serverOffline = false;
 
 const OFFLINE_MESSAGE = "The Toon Café server isn't connected right now, so account and guide features are resting.";
 
@@ -64,6 +67,20 @@ async function getCsrfToken() {
 
 export async function api(path, options = {}) {
   const method = (options.method || "GET").toUpperCase();
+  try {
+    return await serverApi(path, method, options);
+  } catch (error) {
+    if (error instanceof ApiError && error.code === "API_UNAVAILABLE") {
+      serverOffline = true;
+      // Demo mode (GitHub Pages): answer from this browser instead of the server.
+      if (isDemoActive()) return demoRequest(path, method, options.body);
+    }
+    throw error;
+  }
+}
+
+async function serverApi(path, method, options) {
+  if (serverOffline) throw new ApiError(0, "API_UNAVAILABLE", OFFLINE_MESSAGE);
   const headers = new Headers(options.headers || {});
   headers.set("Accept", "application/json");
 

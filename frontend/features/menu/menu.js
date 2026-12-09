@@ -1,4 +1,5 @@
 import { menuCategories, mockMenuItems } from "./mock-data.js";
+import { addToOrder, setupOrder } from "./order.js";
 
 const categoryNav = document.querySelector("[data-category-nav]");
 const searchInput = document.querySelector("[data-menu-search]");
@@ -53,11 +54,14 @@ function renderCategories() {
 }
 
 function makeMenuCard(item) {
-  const card = document.createElement("button");
-  card.type = "button";
+  // The whole card opens the details; a separate button adds the item to the order.
+  const card = document.createElement("article");
   card.className = "menu-item-card";
-  card.dataset.itemId = item.id;
-  card.setAttribute("aria-label", `View details for ${item.name}`);
+  const openButton = document.createElement("button");
+  openButton.type = "button";
+  openButton.className = "menu-item-open-btn";
+  openButton.dataset.itemId = item.id;
+  openButton.setAttribute("aria-label", `View details for ${item.name}`);
 
   const art = makeElement("span", `menu-item-art art-theme-${item.artTheme}`);
   art.setAttribute("aria-hidden", "true");
@@ -84,13 +88,14 @@ function makeMenuCard(item) {
   const name = makeElement("span", "menu-item-name", item.name);
   const description = makeElement("span", "menu-item-description", item.description);
   const footer = makeElement("span", "menu-item-footer");
-  footer.append(
-    makeElement("span", "menu-item-price", priceText(item.price)),
-    makeElement("span", "menu-item-open", "Details ↗")
-  );
+  const addButton = makeElement("button", "menu-item-add", "+ Add");
+  addButton.type = "button";
+  addButton.dataset.addId = item.id;
+  addButton.setAttribute("aria-label", `Add ${item.name} to your order`);
+  footer.append(makeElement("span", "menu-item-price", priceText(item.price)), addButton);
   details.append(category, name, description, footer);
 
-  card.append(art, details);
+  card.append(openButton, art, details);
   return card;
 }
 
@@ -175,6 +180,7 @@ function showFeatured(index) {
   featuredCarousel.querySelector("[data-featured-description]").textContent = item.description;
   featuredCarousel.querySelector("[data-featured-price]").textContent = priceText(item.price);
   featuredCarousel.querySelector("[data-featured-details]").dataset.itemId = item.id;
+  featuredCarousel.querySelector("[data-featured-add]").dataset.itemId = item.id;
   featuredCount.textContent = `${featuredIndex + 1} of ${featuredItems.length} · sample items`;
 
   featuredCarousel.querySelector("[data-featured-dots]").replaceChildren(
@@ -230,6 +236,7 @@ function openDetails(item) {
   featuredDialog.querySelector("[data-detail-name]").textContent = item.name;
   featuredDialog.querySelector("[data-detail-description]").textContent = item.description;
   featuredDialog.querySelector("[data-detail-price]").textContent = priceText(item.price);
+  featuredDialog.querySelector("[data-detail-add]").dataset.itemId = item.id;
 
   const notes = featuredDialog.querySelector("[data-detail-notes]");
   notes.replaceChildren();
@@ -288,6 +295,11 @@ document.querySelector("[data-clear-filters]").addEventListener("click", clearFi
 document.querySelector("[data-empty-clear]").addEventListener("click", clearFilters);
 
 menuGrid.addEventListener("click", (event) => {
+  const addButton = event.target.closest("[data-add-id]");
+  if (addButton) {
+    addToOrder(addButton.dataset.addId);
+    return;
+  }
   const card = event.target.closest("[data-item-id]");
   if (card) openDetails(mockMenuItems.find((item) => item.id === card.dataset.itemId));
 });
@@ -306,9 +318,17 @@ featuredCarousel.querySelector("[data-featured-details]").addEventListener("clic
   openDetails(mockMenuItems.find((item) => item.id === event.currentTarget.dataset.itemId));
 });
 
+featuredCarousel.querySelector("[data-featured-add]").addEventListener("click", (event) => {
+  addToOrder(event.currentTarget.dataset.itemId);
+});
+featuredDialog.querySelector("[data-detail-add]").addEventListener("click", (event) => {
+  addToOrder(event.currentTarget.dataset.itemId);
+  closeDetails();
+});
 featuredDialog.querySelector("[data-detail-close]").addEventListener("click", closeDetails);
 featuredDialog.addEventListener("click", (event) => {
   if (event.target === featuredDialog) closeDetails();
 });
+setupOrder(mockMenuItems.filter((item) => item.available !== false));
 renderMenu();
 showFeatured(0);

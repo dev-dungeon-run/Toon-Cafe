@@ -209,6 +209,7 @@ async function loadDashboard() {
     return;
   }
   currentUser = user;
+  if (user.demo) report("Demo control room: look around freely — edits, deletes, and role changes aren't saved.", "success");
 
   const [programResult] = await Promise.all([api("admin/programs"), loadUsers()]);
   programs = programResult.programs;

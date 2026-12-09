@@ -386,7 +386,9 @@ class ToonNavigation extends HTMLElement {
 
     if (user) {
       const displayName = typeof user.displayName === "string" ? user.displayName : "Toon Café member";
-      caption.textContent = `Signed in as ${displayName}`;
+      caption.textContent = user.demo
+        ? `Demo mode: signed in as ${displayName} (${user.role === "admin" ? "admin" : "member"}). Nothing here is saved to a server.`
+        : `Signed in as ${displayName}`;
       const name = this.querySelector("[data-account-name]");
       name.textContent = displayName;
       name.hidden = false;
@@ -415,7 +417,7 @@ class ToonNavigation extends HTMLElement {
         // Static hosting (e.g. GitHub Pages) has no account server: show the guest menu.
         this.accountUser = null;
         this.renderAccountMenu(null, currentPage);
-        this.querySelector("[data-account-caption]").textContent = "Accounts are offline on this preview. Come back when the café server is open!";
+        this.querySelector("[data-account-caption]").textContent = "The café server is offline on this preview. Log in to try a demo account!";
         return;
       }
       status.hidden = false;

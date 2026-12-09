@@ -82,6 +82,7 @@
               <p class="mn-board-description" data-featured-description></p>
               <div class="mn-board-bottom">
                 <span class="mn-price-tag" data-featured-price></span>
+                <button class="btn btn--yellow btn--sm" type="button" data-featured-add data-pow="YUM!">Add to order <span class="btn-icon" aria-hidden="true">+</span></button>
                 <button class="btn btn--pink btn--sm" type="button" data-featured-details>Peek at the details <span class="btn-icon" aria-hidden="true">↗</span></button>
               </div>
             </div>
@@ -152,7 +153,7 @@
       <section class="section mn-note-section" aria-label="A note about this sample menu">
         <div class="wrap mn-note reveal" data-reveal="pop">
           <span class="sticker mn-note-sticker" aria-hidden="true">JUST<br>FOR FUN</span>
-          <p>This menu is a design preview, not an order page. There’s no cart, checkout, or real product availability here.</p>
+          <p>This is a pretend café: build an order as a guest, then log in to place it. Prices are samples and nothing is ever charged.</p>
           <a class="btn btn--sky" href="../showTimes/showTimes.html">Need a cartoon break? Visit the guide <span class="btn-icon" aria-hidden="true">↗</span></a>
           <toon-cuppy class="mn-note-cuppy" wave band="pink"></toon-cuppy>
         </div>
@@ -171,9 +172,46 @@
           <p class="mn-dialog-category" data-detail-category></p>
           <h2 id="detail-name" data-detail-name></h2>
           <p class="mn-dialog-description" data-detail-description></p>
-          <p class="mn-price-tag mn-dialog-price" data-detail-price></p>
+          <div class="mn-dialog-buy">
+            <p class="mn-price-tag mn-dialog-price" data-detail-price></p>
+            <button class="btn btn--red btn--sm" type="button" data-detail-add data-pow="YUM!">Add to order <span class="btn-icon" aria-hidden="true">+</span></button>
+          </div>
           <div class="mn-dialog-notes" data-detail-notes></div>
           <p class="mn-dialog-disclaimer">Illustrative mock data only. This is not a real product or offer.</p>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ============ Pretend order ============ -->
+    <button class="mn-order-fab" type="button" data-order-open aria-haspopup="dialog">
+      <span aria-hidden="true">🧺</span> My order <span class="mn-order-count" data-order-count>0</span>
+    </button>
+    <p class="mn-toast" data-order-toast role="status" aria-live="polite"></p>
+
+    <dialog class="mn-order" data-order-dialog aria-labelledby="order-title">
+      <div class="mn-order-inner">
+        <button class="mn-dialog-close" type="button" data-order-close aria-label="Close your order">×</button>
+        <div data-order-body>
+          <p class="kicker kicker--pink"><span aria-hidden="true">✦</span> Pretend order</p>
+          <h2 id="order-title" class="mn-order-title">Your order</h2>
+          <ul class="mn-order-list" data-order-list></ul>
+          <p class="mn-order-empty" data-order-empty>Your tray is empty — add a treat from the menu!</p>
+          <div class="mn-order-total" data-order-total-row><span>Sample total</span><strong data-order-total>$0.00</strong></div>
+          <p class="mn-order-note">Pretend café: sample prices, nothing is charged, and sadly no snacks will arrive.</p>
+          <div class="mn-order-gate" data-order-gate hidden>
+            <p><strong>Almost there!</strong> Guests can browse and build an order for free. To place it, log in or make an account.</p>
+            <div class="mn-order-gate-links">
+              <a class="btn btn--red btn--sm" href="../auth/login.html" data-order-login>Log in</a>
+              <a class="btn btn--white btn--sm" href="../auth/register.html" data-order-register>Create account</a>
+            </div>
+          </div>
+          <button class="btn btn--red btn--lg mn-order-place" type="button" data-order-place data-pow="ORDER UP!">Place order <span class="btn-icon" aria-hidden="true">↗</span></button>
+        </div>
+        <div class="mn-order-done" data-order-done hidden>
+          <span class="burst mn-order-burst" aria-hidden="true">YUM!</span>
+          <h2 class="mn-order-title">Order <span data-order-number></span> is in the oven!</h2>
+          <p data-order-done-text></p>
+          <button class="btn btn--sky" type="button" data-order-close>Back to the menu</button>
         </div>
       </div>
     </dialog>

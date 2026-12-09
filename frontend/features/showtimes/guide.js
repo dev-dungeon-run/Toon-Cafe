@@ -1,17 +1,6 @@
 import { api, isApiUnavailable } from "../../shared/api.js";
 import { assetUrl, siteUrl } from "../../shared/paths.js";
-
-// The program catalog from database/seeds/001_programs.sql, used only when the
-// API is unreachable (for example on GitHub Pages) so the featured posters still
-// work. It deliberately carries no airing times.
-const OFFLINE_CATALOG = [
-  ["0f7608db-c3e5-4e1f-b2f6-39817600a001", "show", "Adventure Time", "images/showTimesImg/airingShows/AdventureTime2.jpg"],
-  ["0f7608db-c3e5-4e1f-b2f6-39817600a002", "show", "Amazing World of Gumball", "images/showTimesImg/theaterRoomShowsCarousel/AmazingWorldOfGumball.jpg"],
-  ["0f7608db-c3e5-4e1f-b2f6-39817600a003", "show", "Regular Show", "images/showTimesImg/fanFavoritsCarasoul/regularShow.jpg"],
-  ["0f7608db-c3e5-4e1f-b2f6-39817600a004", "movie", "Big Hero 6", "images/showTimesImg/theaterRoomMoviesCarousel/BigHero6.jpg"],
-  ["0f7608db-c3e5-4e1f-b2f6-39817600a005", "movie", "Incredibles 2", "images/showTimesImg/theaterRoomMoviesCarousel/Incedibles2.jpg"],
-  ["0f7608db-c3e5-4e1f-b2f6-39817600a006", "movie", "The Iron Giant", "images/showTimesImg/theaterRoomMoviesCarousel/TheIronGiant.jpg"]
-].map(([id, type, title, imageUrl]) => ({ id, type, title, imageUrl, description: "", genres: [], schedules: [] }));
+import { PROGRAM_CATALOG as OFFLINE_CATALOG } from "../../shared/catalog.js";
 
 const query = new URLSearchParams(window.location.search);
 const favoritesView = query.get("view") === "favorites";
@@ -47,6 +36,8 @@ let currentUser = null;
 let favoritesUnavailable = false;
 let programById = new Map();
 let guideOffline = false;
+// Demo mode serves the poster catalog without any airing times.
+let noLiveListings = false;
 
 function showGuideMessage(message) {
   if (!guideMessage) return;
@@ -266,7 +257,7 @@ function renderSchedule() {
   }
 
   if (results.length) return;
-  if (guideOffline) {
+  if (guideOffline || (noLiveListings && !favoritesView)) {
     emptyTitle.textContent = "The guide is off the air right now.";
     emptyMessage.textContent = favoritesView
       ? "Saved favorites live on the Toon Café server, which isn't connected on this preview."
@@ -447,6 +438,7 @@ async function initializeGuide() {
   try {
     const result = await api("programs");
     programs = result.programs;
+    noLiveListings = Boolean(result.demo);
     programById = new Map(programs.map((program) => [program.id, program]));
   } catch (error) {
     if (isApiUnavailable(error)) {

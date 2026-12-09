@@ -1,0 +1,95 @@
+// Creates the two starter accounts: one administrator and one regular member.
+//
+//   npm run db:seed-users
+//
+// Emails and passwords come from the environment (see .env.example). A missing
+// password is generated randomly and printed once, so no password is ever
+// stored in the repository. Accounts that already exist are left untouched.
+const { randomBytes, randomUUID } = require("node:crypto");
+const argon2 = require("argon2");
+const pool = require("../config/database");
+const { emailSchema, passwordSchema } = require("../validation/common");
+
+const ACCOUNTS = [
+  {
+    role: "admin",
+    label: "Administrator",
+    emailVar: "SEED_ADMIN_EMAIL",
+    passwordVar: "SEED_ADMIN_PASSWORD",
+    defaultEmail: "admin@tooncafe.test",
+    displayName: "Toon Café Admin",
+    username: "tooncafe_admin",
+    bio: "Keeper of the remote. Schedules the cartoons and keeps the guide tidy.",
+    avatarKey: "star"
+  },
+  {
+    role: "user",
+    label: "Member",
+    emailVar: "SEED_MEMBER_EMAIL",
+    passwordVar: "SEED_MEMBER_PASSWORD",
+    defaultEmail: "member@tooncafe.test",
+    displayName: "Toon Fan",
+    username: "toonfan",
+    bio: "Saturday-morning cartoons and a big cup of cocoa.",
+    avatarKey: "cat"
+  }
+];
+
+function readPassword(account) {
+  const supplied = process.env[account.passwordVar];
+  if (supplied) return { password: passwordSchema.parse(supplied), generated: false };
+  return { password: randomBytes(18).toString("base64url"), generated: true };
+}
+
+async function seedAccount(account) {
+  const email = emailSchema.parse(process.env[account.emailVar] || account.defaultEmail);
+  const existing = await pool.query("SELECT id FROM users WHERE LOWER(email) = LOWER($1)", [email]);
+  if (existing.rowCount) {
+    console.log(`${account.label}: ${email} already exists — left unchanged.`);
+    return null;
+  }
+
+  const { password, generated } = readPassword(account);
+  const passwordHash = await argon2.hash(password, {
+    type: argon2.argon2id,
+    memoryCost: 19456,
+    timeCost: 2,
+    parallelism: 1
+  });
+
+  // Fall back to a suffixed username if someone already took the friendly one.
+  const taken = await pool.query("SELECT 1 FROM users WHERE LOWER(username) = LOWER($1)", [account.username]);
+  const username = taken.rowCount ? `${account.username}_${randomBytes(3).toString("hex")}` : account.username;
+
+  await pool.query(`
+    INSERT INTO users (id, display_name, email, password_hash, role_id, username, bio, avatar_key)
+    SELECT $1, $2, $3, $4, roles.id, $5, $6, $7
+    FROM roles
+    WHERE roles.name = $8
+  `, [randomUUID(), account.displayName, email, passwordHash, username, account.bio, account.avatarKey, account.role]);
+
+  console.log(`${account.label}: created ${email} (@${username})`);
+  return generated ? { label: account.label, email, password } : null;
+}
+
+async function seedUsers() {
+  const generated = [];
+  for (const account of ACCOUNTS) {
+    const result = await seedAccount(account);
+    if (result) generated.push(result);
+  }
+
+  if (generated.length) {
+    console.log("\nGenerated passwords (shown only once — store them somewhere safe):");
+    for (const { label, email, password } of generated) {
+      console.log(`  ${label}  ${email}  ${password}`);
+    }
+  }
+}
+
+seedUsers()
+  .catch((error) => {
+    console.error("Could not create the starter accounts.", error.message);
+    process.exitCode = 1;
+  })
+  .finally(() => pool.end());

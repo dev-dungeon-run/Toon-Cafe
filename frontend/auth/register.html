@@ -15,6 +15,7 @@
     <script type="module" src="../shared/components/navigation.js"></script>
     <script type="module" src="../shared/toon-fx.js"></script>
     <script type="module" src="../features/auth/register.js"></script>
+    <script type="module" src="../features/auth/demo-panel.js"></script>
   </head>
   <body class="account-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -33,6 +34,7 @@
         <p class="kicker kicker--lime">Join the rewatch club</p>
         <h1 id="register-title" class="toon-title ac-title">Make an <span class="alt">account</span></h1>
         <p class="ac-intro">Save favorites and keep your Toon Café profile in one place.</p>
+        <p class="ac-guest-note"><span aria-hidden="true">✦</span> No account needed to look around — you only need one to place an order or save favorites.</p>
         <form class="ac-form" data-register-form>
           <label class="field">Display name
             <input name="displayName" autocomplete="name" minlength="2" maxlength="80" required>
@@ -51,6 +53,14 @@
           <a class="text-link" href="login.html">Already registered? Log in</a>
           <a class="text-link" href="../home/home.html">Back to home</a>
         </div>
+        <section class="ac-demo" data-demo-panel hidden aria-labelledby="demo-title">
+          <h2 class="ac-demo-title" id="demo-title"><span aria-hidden="true">🎬</span> Try a demo account</h2>
+          <p data-demo-text>The café server isn't running on this preview, so real logins are switched off. Hop in with a demo account instead — everything stays in your browser.</p>
+          <div class="ac-demo-buttons">
+            <button class="btn btn--sky btn--sm" type="button" data-demo-role="user">Member demo <span class="btn-icon" aria-hidden="true">☺</span></button>
+            <button class="btn btn--yellow btn--sm" type="button" data-demo-role="admin">Admin demo <span class="btn-icon" aria-hidden="true">★</span></button>
+          </div>
+        </section>
       </section>
     </main>
     <toon-footer></toon-footer>
