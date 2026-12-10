@@ -5,7 +5,9 @@ Update this file whenever an image is added, replaced or removed.
 
 ## Original artwork made for Toon Café
 
-These were drawn specifically for this project as hand-written vector illustrations (SVG).
+These were drawn specifically for this project as hand-written vector illustrations (SVG). The café
+illustrations each use a different style (watercolor, retro print, inked comic, gouache, stickers), the way
+different cartoons each have their own look.
 They contain no third-party material, so the project owner can use, edit and publish them freely.
 
 | File | Used on | Description |
@@ -14,11 +16,11 @@ They contain no third-party material, so the project owner can use, edit and pub
 | `backgrounds/picnic-meadow.svg` | Home (daily lineup), Menu (top) | A dusk picnic: checkered blanket, basket, cup and cake slice, apple tree, flowers |
 | `backgrounds/cafe-street-night.svg` | About (top) | The Toon Café storefront at night with a glowing cup sign, string lights and a street lamp |
 | `backgrounds/doodle-wall.svg` | Showtimes (top), About (rooms), Admin dashboard header | A wall of café and cartoon doodles: cups, TVs, stars, popcorn, film reels, donuts |
-| `illustrations/coffee-cup.svg` | About (hero, origin story), Menu (hero plate) | A smiling coffee cup on a saucer with latte art and steam |
-| `illustrations/coffee-beans.svg` | About (hero, café room), Menu (hero) | Three coffee-bean buddies |
-| `illustrations/cafe-cups-trio.svg` | About ("The vibe" TV) | Three smiling to-go cups on the café counter |
-| `illustrations/tiny-theater.svg` | About (hero TV, theater room) | The café's tiny theater: screen, curtains, seats, popcorn |
-| `illustrations/sticker-collection.svg` | About (sticker shop room) | A sticker sheet: star, cup, TV, ghost, donut, heart |
+| `illustrations/coffee-cup.svg` | About (hero, origin story), Menu (hero plate) | Watercolor storybook style: a smiling cup on a saucer with latte art, a cookie and a sugar cube |
+| `illustrations/coffee-beans.svg` | About (hero, café room), Menu (hero) | Retro two-color print style: three coffee-bean buddies with halftone shading |
+| `illustrations/cafe-cups-trio.svg` | About ("The vibe" TV) | Inked comic style: three to-go cups on the counter in front of a café shelf, chalkboard and night window |
+| `illustrations/tiny-theater.svg` | About (hero TV, theater room) | Gouache style: a ghost and a skeleton in 3D glasses sharing popcorn in the café's tiny theater |
+| `illustrations/sticker-collection.svg` | About (sticker shop room) | Glossy die-cut sticker sheet: cup, TV, star, popcorn, ghost, donut, cat, half-peeled heart |
 
 The site's other decorations (Cuppy the mascot, the TV logo, starbursts, stickers, clouds and patterns) are
 drawn in code (`frontend/shared/components/mascot.js`, `navigation.js` and the stylesheets) and are also original.
