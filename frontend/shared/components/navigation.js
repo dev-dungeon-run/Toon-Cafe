@@ -500,7 +500,7 @@ class ToonFooter extends HTMLElement {
           <toon-cuppy class="shared-footer-mascot" wave band="sky"></toon-cuppy>
         </div>
         <div class="shared-footer-bars color-bars" aria-hidden="true"></div>
-        <p class="shared-footer-legal">Toon Café is a fan-made, make-believe café. Shows and characters belong to their creators.</p>
+        <p class="shared-footer-legal">Toon Café is a fan-made, make-believe café. Shows and characters belong to their creators.<br><strong>Image advisory:</strong> pictures on this site are temporary placeholders collected from the web and belong to their original artists. They will be replaced before launch.</p>
       </footer>`;
 
     this.querySelector(".shared-footer-brand").append(createBrandLink());

@@ -83,7 +83,7 @@
   overflow: hidden;
   place-items: center;
   border-radius: 18px;
-  background: url("../images/backgrounds/campfire-night.svg") center 40% / cover;
+  background: url("../images/showTimesImg/campfireBackground.jpg") center 40% / cover;
   box-shadow: 0 0 0 3px #000;
 }
 

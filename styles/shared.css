@@ -497,14 +497,14 @@ main {
   content: "";
 }
 
-.scene--campfire { --scene-image: url("../images/backgrounds/campfire-night.svg"); --scene-position: center 35%; }
+.scene--campfire { --scene-image: url("../images/showTimesImg/campfireBackground.jpg"); --scene-position: center 35%; }
 .scene--meadow {
-  --scene-image: url("../images/backgrounds/picnic-meadow.svg");
+  --scene-image: url("../images/showTimesImg/timeOfDayBackgrounds/morning.jpg");
   --scene-overlay: linear-gradient(180deg, rgba(14, 11, 18, 0.74) 0%, rgba(22, 32, 26, 0.8) 45%, var(--tg-moss) 100%);
 }
-.scene--city { --scene-image: url("../images/backgrounds/cafe-street-night.svg"); --scene-position: center 60%; }
+.scene--city { --scene-image: url("../images/background-image-3.jpg"); --scene-position: center 30%; }
 .scene--doodle {
-  --scene-image: url("../images/backgrounds/doodle-wall.svg");
+  --scene-image: url("../images/cartoon-background-1.jpg");
   --scene-overlay: linear-gradient(180deg, rgba(27, 18, 48, 0.8) 0%, rgba(27, 18, 48, 0.72) 45%, rgba(14, 11, 18, 0.95) 100%);
 }
 
@@ -1570,12 +1570,18 @@ button.shared-account-item:hover {
   border-top: var(--line-thin) solid var(--white);
 }
 
+.shared-footer-legal strong {
+  color: var(--tg-glow);
+  font-weight: 600;
+}
+
 .shared-footer-legal {
   padding: 14px 20px 18px;
   background: #120a26;
   color: rgba(255, 253, 247, 0.65);
   font-size: 0.88rem;
   text-align: center;
+  line-height: 1.7;
 }
 
 @media (max-width: 860px) {
