@@ -1,6 +1,7 @@
 const express = require("express");
 const { rateLimit } = require("express-rate-limit");
 const authenticate = require("../middleware/authenticate");
+const env = require("../config/env");
 const { ensureCsrfToken } = require("../middleware/csrf");
 const authController = require("../controllers/auth-controller");
 
@@ -10,6 +11,7 @@ const authLimiter = rateLimit({
   limit: 10,
   standardHeaders: "draft-8",
   legacyHeaders: false,
+  skip: () => env.NODE_ENV === "test",
   handler: (req, res) => {
     res.status(429).json({
       error: {

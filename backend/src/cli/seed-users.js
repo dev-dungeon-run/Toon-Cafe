@@ -16,8 +16,9 @@ const { emailSchema, passwordSchema } = require("../validation/common");
 
 const ACCOUNTS = [
   {
-    role: "admin",
-    label: "Administrator",
+    // The README's "Admin" test account is the owner (super admin), so it can see everything.
+    role: "owner",
+    label: "Admin (owner)",
     emailVar: "SEED_ADMIN_EMAIL",
     passwordVar: "SEED_ADMIN_PASSWORD",
     defaultEmail: "admin@tooncafe.test",
@@ -62,11 +63,11 @@ function readPassword(account) {
   return { password: randomBytes(18).toString("base64url"), generated: true };
 }
 
-async function seedAccount(account) {
+async function seedAccount(account, log) {
   const email = emailSchema.parse(process.env[account.emailVar] || account.defaultEmail);
   const existing = await pool.query("SELECT id FROM users WHERE LOWER(email) = LOWER($1)", [email]);
   if (existing.rowCount) {
-    console.log(`${account.label}: ${email} already exists — left unchanged.`);
+    log(`${account.label}: ${email} already exists — left unchanged.`);
     return null;
   }
 
@@ -89,14 +90,15 @@ async function seedAccount(account) {
     WHERE roles.name = $8
   `, [randomUUID(), account.displayName, email, passwordHash, username, account.bio, account.avatarKey, account.role]);
 
-  console.log(`${account.label}: created ${email} (@${username})${testPassword ? " with the README test password" : ""}`);
+  log(`${account.label}: created ${email} (@${username})${testPassword ? " with the README test password" : ""}`);
   return generated ? { label: account.label, email, password } : null;
 }
 
-async function seedUsers() {
+async function seedUsers(options = {}) {
+  const log = options.quiet ? () => {} : console.log;
   const generated = [];
   for (const account of ACCOUNTS) {
-    const result = await seedAccount(account);
+    const result = await seedAccount(account, log);
     if (result) generated.push(result);
   }
 
@@ -108,9 +110,13 @@ async function seedUsers() {
   }
 }
 
-seedUsers()
-  .catch((error) => {
-    console.error("Could not create the starter accounts.", error.message);
-    process.exitCode = 1;
-  })
-  .finally(() => pool.end());
+module.exports = { seedUsers };
+
+if (require.main === module) {
+  seedUsers()
+    .catch((error) => {
+      console.error("Could not create the starter accounts.", error.message);
+      process.exitCode = 1;
+    })
+    .finally(() => pool.end());
+}

@@ -5,6 +5,7 @@ const { uuidSchema } = require("../validation/common");
 const { programPatchSchema, programSchema } = require("../validation/program-schemas");
 const programRepository = require("../repositories/program-repository");
 const programService = require("../services/program-service");
+const auditService = require("../services/audit-service");
 
 const listQuerySchema = z.object({
   type: z.enum(["show", "movie"]).optional(),
@@ -25,19 +26,34 @@ async function get(req, res) {
 
 async function create(req, res) {
   const input = parse(programSchema, req.body);
-  res.status(201).json({ program: await programService.create(input) });
+  const program = await programService.create(input);
+  await auditService.record({
+    actor: req.user, action: "program.created", entityType: "program",
+    entityId: program.id, entityLabel: program.title, details: { type: program.type }
+  });
+  res.status(201).json({ program });
 }
 
 async function update(req, res) {
   const id = parse(uuidSchema, req.params.id);
   const input = parse(programPatchSchema, req.body);
-  res.json({ program: await programService.update(id, input) });
+  const program = await programService.update(id, input);
+  await auditService.record({
+    actor: req.user, action: "program.updated", entityType: "program",
+    entityId: program.id, entityLabel: program.title, details: { fields: Object.keys(input) }
+  });
+  res.json({ program });
 }
 
 async function remove(req, res) {
   const id = parse(uuidSchema, req.params.id);
-  const removed = await programRepository.remove(id);
+  const program = await programRepository.findById(id);
+  const removed = program && await programRepository.remove(id);
   if (!removed) throw new AppError(404, "PROGRAM_NOT_FOUND", "The program was not found.");
+  await auditService.record({
+    actor: req.user, action: "program.deleted", entityType: "program",
+    entityId: id, entityLabel: program.title, details: { type: program.type }
+  });
   res.status(204).end();
 }
 

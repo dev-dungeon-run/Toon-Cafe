@@ -2,9 +2,10 @@ const { z } = require("zod");
 const parse = require("../validation/parse");
 const { uuidSchema } = require("../validation/common");
 const adminUserRepository = require("../repositories/admin-user-repository");
+const { ROLES } = require("../security/permissions");
 
 const updateSchema = z.object({
-  role: z.enum(["user", "admin"]).optional(),
+  role: z.enum(ROLES).optional(),
   isActive: z.boolean().optional()
 }).strict().refine(
   (value) => Object.keys(value).length > 0,
@@ -18,12 +19,12 @@ async function list(req, res) {
 async function update(req, res) {
   const id = parse(uuidSchema, req.params.id);
   const input = parse(updateSchema, req.body);
-  res.json({ user: await adminUserRepository.update(id, req.user.id, input) });
+  res.json({ user: await adminUserRepository.update(id, req.user, input) });
 }
 
 async function remove(req, res) {
   const id = parse(uuidSchema, req.params.id);
-  await adminUserRepository.remove(id, req.user.id);
+  await adminUserRepository.remove(id, req.user);
   res.status(204).end();
 }
 

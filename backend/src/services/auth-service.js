@@ -4,6 +4,8 @@ const pool = require("../config/database");
 const AppError = require("../errors/app-error");
 const userRepository = require("../repositories/user-repository");
 const { establishSession } = require("./session-service");
+const auditService = require("./audit-service");
+const { permissionsFor } = require("../security/permissions");
 
 const argonOptions = {
   type: argon2.argon2id,
@@ -31,6 +33,10 @@ async function register(req, input) {
   }
 
   await establishSession(req, userId, 0);
+  await auditService.recordSafely({
+    actor: { id: userId, displayName: input.displayName },
+    action: "auth.registered", entityType: "user", entityId: userId, entityLabel: input.displayName
+  });
   return userRepository.findPublicById(userId);
 }
 
@@ -39,10 +45,19 @@ async function login(req, input) {
   const passwordMatches = user ? await argon2.verify(user.password_hash, input.password) : false;
 
   if (!user || !user.is_active || !passwordMatches) {
+    await auditService.recordSafely({
+      action: "auth.login_failed", entityType: "user", entityId: user?.id ?? null,
+      entityLabel: user?.display_name ?? null,
+      details: { email: input.email, reason: !user ? "unknown_email" : !user.is_active ? "inactive_account" : "wrong_password" }
+    });
     throw new AppError(401, "INVALID_CREDENTIALS", "Email or password is incorrect.");
   }
 
   await establishSession(req, user.id, user.session_version);
+  await auditService.recordSafely({
+    actor: { id: user.id, displayName: user.display_name },
+    action: "auth.login", entityType: "user", entityId: user.id, entityLabel: user.display_name
+  });
   return userRepository.findPublicById(user.id);
 }
 
@@ -58,7 +73,8 @@ async function currentUser(req) {
     avatarKey: user.avatarKey,
     createdAt: user.createdAt,
     email: user.email,
-    role: user.role
+    role: user.role,
+    permissions: permissionsFor(user.role)
   };
 }
 

@@ -9,6 +9,7 @@ const {
 const authService = require("../services/auth-service");
 const { destroySession } = require("../services/session-service");
 const userRepository = require("../repositories/user-repository");
+const auditService = require("../services/audit-service");
 
 async function register(req, res) {
   const input = parse(registrationSchema, req.body);
@@ -23,6 +24,12 @@ async function login(req, res) {
 }
 
 async function logout(req, res) {
+  const user = await authService.currentUser(req);
+  if (user) {
+    await auditService.recordSafely({
+      actor: user, action: "auth.logout", entityType: "user", entityId: user.id, entityLabel: user.displayName
+    });
+  }
   await destroySession(req);
   res.clearCookie("toon.sid", { httpOnly: true, sameSite: "lax", secure: req.secure });
   res.status(204).end();

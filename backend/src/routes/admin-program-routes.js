@@ -1,11 +1,11 @@
 const express = require("express");
 const authenticate = require("../middleware/authenticate");
-const requireRole = require("../middleware/authorize");
+const requirePermission = require("../middleware/require-permission");
 const programController = require("../controllers/program-controller");
 
 const router = express.Router();
 
-router.use(authenticate, requireRole("admin"));
+router.use(authenticate, requirePermission("content:manage"));
 router.get("/", programController.list);
 router.post("/", programController.create);
 router.patch("/:id", programController.update);
