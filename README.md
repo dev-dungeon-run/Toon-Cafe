@@ -31,22 +31,27 @@ Guests never need an account to look around. They are only asked to log in or si
 
 > The menu and orders are pretend: prices are samples, there is no payment, and no food is made.
 
-## The two starter accounts
+## Test accounts
 
-The project comes with a command that creates one **admin** and one regular **member**:
+Use these to try the member and admin views:
 
-| Role | Default email | Username |
-| --- | --- | --- |
-| Admin | `admin@tooncafe.test` | `tooncafe_admin` |
-| Member | `member@tooncafe.test` | `toonfan` |
+| Role | Email | Password | Name |
+| --- | --- | --- | --- |
+| Admin | `admin@tooncafe.test` | `ToonCafeAdmin2026!` | Toon Café Admin |
+| Member 1 | `member@tooncafe.test` | `ToonCafeMember1!` | Toon Fan |
+| Member 2 | `member2@tooncafe.test` | `ToonCafeMember2!` | Popcorn Pal |
 
-Passwords are **not** stored in the repository. Set them in your private `.env` file (`SEED_ADMIN_PASSWORD`, `SEED_MEMBER_PASSWORD`, at least 12 characters each), or leave them blank and the command generates strong ones and prints them **once**. You can change the emails too (`SEED_ADMIN_EMAIL`, `SEED_MEMBER_EMAIL`).
+**On the live site (GitHub Pages)**, open [Log in](https://dev-dungeon-run.github.io/Toon-Cafe/frontend/auth/login.html) and type any of these, or press the **Member 1 / Member 2 / Admin** buttons. There's no server there, so these open browser-only demo accounts: profile edits, favorites and orders are kept in that browser, and the admin dashboard is look-only.
+
+**On your own computer**, `npm.cmd run db:seed-users` creates them as real accounts in the database:
 
 ```powershell
 npm.cmd run db:seed-users
 ```
 
-Running it again is safe: accounts that already exist are left unchanged. New sign-ups through the Register page are always regular members; only an admin (or the setup commands) can make someone an admin.
+> ⚠️ These passwords are public, so they're for testing only. The command only uses them when `NODE_ENV` isn't `production`. On a real server, set your own passwords in `.env` (`SEED_ADMIN_PASSWORD`, `SEED_MEMBER_PASSWORD`, `SEED_MEMBER2_PASSWORD`), or leave them blank and the command generates strong ones and prints them once.
+
+Running the command again is safe: accounts that already exist are left unchanged. New sign-ups through the Register page are always regular members; only an admin (or the setup commands) can make someone an admin.
 
 ## Running it locally (full version with accounts)
 
@@ -60,7 +65,7 @@ Running it again is safe: accounts that already exist are left unchanged. New si
    ```
 
 4. Edit `.env`: set `DATABASE_URL`, a random `SESSION_SECRET` of at least 32 characters, and optionally the starter account settings. Never commit `.env`.
-5. Create the tables, add the show catalog and create the two accounts:
+5. Create the tables, add the show catalog and create the test accounts:
 
    ```powershell
    npm.cmd run db:migrate
@@ -83,9 +88,9 @@ Other commands:
 
 The site is also published as static files on **GitHub Pages**. Pages can't run the Express server or a database, so the site notices the server is missing and switches to **demo mode**:
 
-- Everything still looks and moves the same, and all links work (every path is relative, so it runs from a project folder like `/cartoonCafe/`).
-- The log-in page shows **Member demo** and **Admin demo** buttons. They let visitors try the member and admin views right in their browser. Profile edits, favorites and orders are remembered in that browser only (localStorage). Nothing is sent anywhere, and demo accounts can't change email or password.
-- The demo admin dashboard is look-only: it shows the catalog and the two demo users, but edits aren't saved.
+- Everything still looks and moves the same, and all links work (every path is relative, so it runs from a project folder like `/Toon-Cafe/`).
+- Logging in with a [test account](#test-accounts), or with the **Member 1 / Member 2 / Admin** buttons, opens a demo account right in the browser. Profile edits, favorites and orders are remembered in that browser only (localStorage). Nothing is sent anywhere, and demo accounts can't change email or password.
+- The demo admin dashboard is look-only: it shows the catalog and the three test users, but edits aren't saved.
 - The home-page lineup uses a **sample weekly schedule** (clearly labeled) until real airing times are added in the admin dashboard on a server.
 
 To publish: push to `main` and, in the repository's **Settings → Pages**, deploy from the `main` branch root.

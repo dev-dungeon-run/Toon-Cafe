@@ -1,10 +1,14 @@
-// Creates the two starter accounts: one administrator and one regular member.
+// Creates the three starter accounts: one administrator and two regular members.
 //
 //   npm run db:seed-users
 //
-// Emails and passwords come from the environment (see .env.example). A missing
-// password is generated randomly and printed once, so no password is ever
-// stored in the repository. Accounts that already exist are left untouched.
+// Emails and passwords come from the environment (see .env.example). When a
+// password is left blank:
+//   - in development, the test password listed in the README is used, so the
+//     README credentials work locally;
+//   - in production (NODE_ENV=production), a random password is generated and
+//     printed once, because the README passwords are public.
+// Accounts that already exist are left untouched.
 const { randomBytes, randomUUID } = require("node:crypto");
 const argon2 = require("argon2");
 const pool = require("../config/database");
@@ -17,6 +21,7 @@ const ACCOUNTS = [
     emailVar: "SEED_ADMIN_EMAIL",
     passwordVar: "SEED_ADMIN_PASSWORD",
     defaultEmail: "admin@tooncafe.test",
+    testPassword: "ToonCafeAdmin2026!",
     displayName: "Toon Café Admin",
     username: "tooncafe_admin",
     bio: "Keeper of the remote. Schedules the cartoons and keeps the guide tidy.",
@@ -24,20 +29,36 @@ const ACCOUNTS = [
   },
   {
     role: "user",
-    label: "Member",
+    label: "Member 1",
     emailVar: "SEED_MEMBER_EMAIL",
     passwordVar: "SEED_MEMBER_PASSWORD",
     defaultEmail: "member@tooncafe.test",
+    testPassword: "ToonCafeMember1!",
     displayName: "Toon Fan",
     username: "toonfan",
     bio: "Saturday-morning cartoons and a big cup of cocoa.",
     avatarKey: "cat"
+  },
+  {
+    role: "user",
+    label: "Member 2",
+    emailVar: "SEED_MEMBER2_EMAIL",
+    passwordVar: "SEED_MEMBER2_PASSWORD",
+    defaultEmail: "member2@tooncafe.test",
+    testPassword: "ToonCafeMember2!",
+    displayName: "Popcorn Pal",
+    username: "popcornpal",
+    bio: "Movie nights, extra butter, and every animated film ever made.",
+    avatarKey: "ghost"
   }
 ];
+
+const isProduction = process.env.NODE_ENV === "production";
 
 function readPassword(account) {
   const supplied = process.env[account.passwordVar];
   if (supplied) return { password: passwordSchema.parse(supplied), generated: false };
+  if (!isProduction) return { password: account.testPassword, generated: false, testPassword: true };
   return { password: randomBytes(18).toString("base64url"), generated: true };
 }
 
@@ -49,7 +70,7 @@ async function seedAccount(account) {
     return null;
   }
 
-  const { password, generated } = readPassword(account);
+  const { password, generated, testPassword } = readPassword(account);
   const passwordHash = await argon2.hash(password, {
     type: argon2.argon2id,
     memoryCost: 19456,
@@ -68,7 +89,7 @@ async function seedAccount(account) {
     WHERE roles.name = $8
   `, [randomUUID(), account.displayName, email, passwordHash, username, account.bio, account.avatarKey, account.role]);
 
-  console.log(`${account.label}: created ${email} (@${username})`);
+  console.log(`${account.label}: created ${email} (@${username})${testPassword ? " with the README test password" : ""}`);
   return generated ? { label: account.label, email, password } : null;
 }
 

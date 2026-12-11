@@ -29,8 +29,32 @@ const DEMO_USERS = {
     bio: "Saturday-morning cartoons and a big cup of cocoa.",
     avatarKey: "cat",
     createdAt: "2026-03-02T12:00:00.000Z"
+  },
+  user2: {
+    id: "demo-member-2",
+    role: "user",
+    displayName: "Popcorn Pal",
+    email: "member2@tooncafe.test",
+    username: "popcornpal",
+    bio: "Movie nights, extra butter, and every animated film ever made.",
+    avatarKey: "ghost",
+    createdAt: "2026-05-20T12:00:00.000Z"
   }
 };
+
+// The test credentials listed in the README. They are public on purpose: on the
+// static site they only open a demo account that lives in this browser. The same
+// emails and passwords are what `npm run db:seed-users` uses for local development.
+const DEMO_LOGINS = {
+  "admin@tooncafe.test": { password: "ToonCafeAdmin2026!", account: "admin" },
+  "member@tooncafe.test": { password: "ToonCafeMember1!", account: "user" },
+  "member2@tooncafe.test": { password: "ToonCafeMember2!", account: "user2" }
+};
+
+export function demoAccountFor(email, password) {
+  const login = DEMO_LOGINS[String(email || "").trim().toLowerCase()];
+  return login && login.password === password ? login.account : null;
+}
 
 const AVATAR_KEYS = new Set(["coffee", "star", "cat", "ghost", "alien", "berry"]);
 
@@ -52,8 +76,8 @@ function write(key, value) {
 }
 
 export function demoRole() {
-  const role = read(SESSION_KEY, null);
-  return role === "admin" || role === "user" ? role : null;
+  const account = read(SESSION_KEY, null);
+  return Object.hasOwn(DEMO_USERS, account) ? account : null;
 }
 
 export const isDemoActive = () => demoRole() !== null;
@@ -73,7 +97,7 @@ export function endDemo() {
 
 function demoUser(role = demoRole()) {
   if (!role) return null;
-  return { ...DEMO_USERS[role], ...read(profileKey(role), {}), role, demo: true, isActive: true };
+  return { ...DEMO_USERS[role], ...read(profileKey(role), {}), role: DEMO_USERS[role].role, demo: true, isActive: true };
 }
 
 const readOnly = (message = "This is a demo, so changes like this aren't saved.") =>
@@ -134,7 +158,7 @@ export function demoRequest(path, method, body) {
     if (method !== "GET") throw readOnly("The demo control room is look-only: changes aren't saved.");
     if (route === "admin/programs") return { programs: PROGRAM_CATALOG };
     if (route === "admin/schedules") return { schedules: [] };
-    if (route === "admin/users") return { users: [demoUser("admin"), demoUser("user")] };
+    if (route === "admin/users") return { users: Object.keys(DEMO_USERS).map((account) => demoUser(account)) };
   }
 
   throw new ApiError(503, "API_UNAVAILABLE", "This part needs the Toon Café server, which isn't connected on this preview.");
